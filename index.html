@@ -4371,3 +4371,1515 @@ renderLessonList();
    KẾT THÚC PHẦN 4
    Chưa đóng thẻ </script>, </body>, </html>.
 ========================================================= */
+// =====================================================
+// PHẦN 5: DỮ LIỆU BÀI 5 VÀ BÀI 6
+// =====================================================
+
+// -------------------------
+// BÀI 5
+// -------------------------
+
+const DATA_BAI_5 = [
+
+  taoCauDon("B5", 1,
+    "Hợp đồng cung ứng dịch vụ được biết có bao nhiêu đặc điểm?",
+    [
+      {id:"A",text:"Ba đặc điểm"},
+      {id:"B",text:"Bốn đặc điểm"},
+      {id:"C",text:"Năm đặc điểm"},
+      {id:"D",text:"Sáu đặc điểm"}
+    ], ["A"]),
+
+  taoCauDon("B5", 2,
+    "Xác định đối tượng của hợp đồng cung ứng dịch vụ?",
+    [
+      {id:"A",text:"Tài sản"},
+      {id:"B",text:"Hàng hóa"},
+      {id:"C",text:"Lợi nhuận"},
+      {id:"D",text:"Dịch vụ"}
+    ], ["D"]),
+
+  taoCauDon("B5", 3,
+    "Hợp đồng dịch vụ được hiểu là:",
+    [
+      {id:"A",text:"Sự thỏa thuận giữa các bên về một dịch vụ nào đó"},
+      {id:"B",text:"Sự thỏa thuận giữa các bên, theo đó bên làm dịch vụ thực hiện một công việc cho bên thuê dịch vụ, còn bên thuê dịch vụ phải trả tiền công cho bên làm dịch vụ"},
+      {id:"C",text:"Sự bắt buộc giữa các bên, theo đó bên làm dịch vụ thực hiện một công việc cho bên thuê dịch vụ, còn bên thuê dịch vụ phải trả tiền công cho bên làm dịch vụ"},
+      {id:"D",text:"Quy định của pháp luật về quyền và nghĩa vụ liên quan đến dịch vụ"}
+    ], ["B"]),
+
+  taoCauDon("B5", 4,
+    "Xác định nội dung cơ bản của hợp đồng cung ứng dịch vụ?",
+    [
+      {id:"A",text:"Dịch vụ"},
+      {id:"B",text:"Quyền và nghĩa vụ"},
+      {id:"C",text:"Giải quyết tranh chấp"},
+      {id:"D",text:"Giá và phương thức thanh toán"}
+    ], ["B"]),
+
+  taoCauDon("B5", 5,
+    "Công ty TNHH Ban Mai ký hợp đồng với anh Nguyễn Văn Bách, theo đó anh Bách sẽ thiết kế website cho công ty Ban Mai. Trong hợp đồng có quy định về giá trị hợp đồng, thực hiện xác định đồng tiền hai bên sử dụng trong hợp đồng?",
+    [
+      {id:"A",text:"VND"},
+      {id:"B",text:"USD"},
+      {id:"C",text:"VND hoặc USD"},
+      {id:"D",text:"Do hai bên tự thỏa thuận"}
+    ], ["A"]),
+
+  taoCauDon("B5", 6,
+    "Công ty TNHH Ban Mai ký hợp đồng với anh Nguyễn Văn Bách, theo đó anh Bách sẽ thiết kế website cho công ty Ban Mai. Trong hợp đồng có quy định: \"Mọi tranh chấp phát sinh từ hợp đồng sẽ được giải quyết thông qua thương lượng. Nếu không thương lượng được, tranh chấp sẽ được giải quyết tại Tòa án có thẩm quyền. Thực hiện xác định nội dung trên quy định về điều khoản nào?",
+    [
+      {id:"A",text:"Giải quyết tranh chấp"},
+      {id:"B",text:"Quy định chung"},
+      {id:"C",text:"Phòng ngừa rủi ro"},
+      {id:"D",text:"Giải quyết vi phạm"}
+    ], ["A"]),
+
+  taoCauDon("B5", 7,
+    "Công ty TNHH Ban Mai ký hợp đồng với anh Nguyễn Văn Bách, theo đó anh Bách sẽ thiết kế website cho công ty Ban Mai. Trong hợp đồng có quy định: \"Hợp đồng có hiệu lực kể từ ngày ký và sẽ hết hiệu lực sau khi các bên hoàn thành đầy đủ các nghĩa vụ của mình. \"Thực hiện xác định nội dung trên quy định ở đâu trong hợp đồng?",
+    [
+      {id:"A",text:"Phần quy định điều khoản chung"},
+      {id:"B",text:"Phân quy định nghĩa vụ các bên"},
+      {id:"C",text:"Phần mở đầu"},
+      {id:"D",text:"Phần nội dung"}
+    ], ["A"]),
+
+  taoCauDon("B5", 8,
+    "Công ty TNHH Ban Mai ký hợp đồng với anh Nguyễn Văn Bách, theo đó anh Bách sẽ thiết kế website cho công ty Ban Mai. Trong hợp đồng có nội dung: “Lần 1: Thanh toán 50% giá trị hợp đồng ngay sau khi ký hợp đồng.Lần 2: Thanh toán 50% còn lại sau khi nghiệm thu và chấp nhận website hoàn chỉnh”. Thực hiện xác định nội dung trên quy định về điều khoản nào?",
+    [
+      {id:"A",text:"Thời hạn hợp đồng"},
+      {id:"B",text:"Thời hạn thanh toán"},
+      {id:"C",text:"Thời hạn thực hiện hợp đồng"},
+      {id:"D",text:"Thời hạn chấm dứt hợp đồng"}
+    ], ["B"]),
+
+  taoCauDon("B5", 9,
+    "Anh Phạm Văn Hùng ký hợp đồng cung cấp dịch vụ sửa chữa và bảo trì hệ thống máy tính cho Công ty TNHH Kỹ thuật số VDC. Dự đoán nếu anh Hùng không hoàn thành nghĩa vụ của mình thì xảy ra tình huống nào sau đâỵ?",
+    [
+      {id:"A",text:"Hợp đồng bị hủy bỏ"},
+      {id:"B",text:"Công ty TNHH Kỹ thuật số VDC có quyền yêu cầu bồi thường thiệt hại"},
+      {id:"C",text:"Không xảy ra tình huống gì"},
+      {id:"D",text:"Anh Hùng có quyền gia hạn thời gian thực hiện"}
+    ], ["B"]),
+
+  taoCauDon("B5", 10,
+    "Anh Phạm Văn Hùng ký hợp đồng cung cấp dịch vụ sửa chữa và bảo trì hệ thống máy tính cho Công ty TNHH Kỹ thuật số VDC. Thực hiện xác định nghĩa vụ của anh Hùng trong hợp đồng?",
+    [
+      {id:"A",text:"Từ chối thực hiện dịch vụ nếu không có lợi"},
+      {id:"B",text:"Tăng giá theo thị trường"},
+      {id:"C",text:"Thực hiện dịch vụ khi Công ty VDC thanh toán 100% giá trị hợp đồng"},
+      {id:"D",text:"Cung cấp dịch vụ theo đúng yêu cầu và thời hạn quy định"}
+    ], ["D"]),
+
+  taoCauDon("B5", 11,
+    "Anh Phạm Văn Hùng ký hợp đồng cung cấp dịch vụ sửa chữa và bảo trì hệ thống máy tính cho Công ty TNHH Kỹ thuật số VDC, thực hiện xác định đại diện ký hợp đồng của công ty VDC đế hợp đồng có hiệu lực?",
+    [
+      {id:"A",text:"Trưởng phòng kinh doanh"},
+      {id:"B",text:"Chủ tịch công ty"},
+      {id:"C",text:"Giám đốc công ty"},
+      {id:"D",text:"Nhân viên phụ trách trao đổi với anh Hùng"}
+    ], ["C"]),
+
+  taoCauDon("B5", 12,
+    "Anh Phạm Văn Hùng ký hợp đồng cung cấp dịch vụ sửa chữa và bảo trì hệ thống máy tính cho Công ty TNHH Kỹ thuật số VDC, trong hợp đồng có quy định về phạt vi phạm hợp đồng. Lựa chọn quyền chủ thế mà Công ty TNHH VDC thực hiện nếu anh Hùng vi phạm nghĩa vụ?",
+    [
+      {id:"A",text:"Không có quyền gì"},
+      {id:"B",text:"Yêu cầu bồi thường thiệt hại"},
+      {id:"C",text:"Phạt vi phạm hợp đồng và yêu cầu bồi thường thiệt hại"},
+      {id:"D",text:"Phạt vi phạm hợp đồng"}
+    ], ["C"]),
+
+  taoCauDon("B5", 13,
+    "Xác định chủ thể chủ yếu của hoạt động xúc tiến thương mại?",
+    [
+      {id:"A",text:"Cá nhân"},
+      {id:"B",text:"Tổ chức"},
+      {id:"C",text:"Thương nhân"},
+      {id:"D",text:"Cả 3 đáp án trên"}
+    ], ["C"]),
+
+  taoCauDon("B5", 14,
+    "Công ty Cổ phần Bình Minh, một doanh nghiệp chuyên sản xuất và kinh doanh các sản phẩm đồ gia dụng, quyết định tổ chức các hoạt động giảm giá, tặng quà và các sự kiện bán hàng đặc biệt từ 01/6/2024 đến 30/6/2024 nhằm tăng cường doanh số bán hàng và thu hút khách hàng mới. Lựa chọn hình thức xúc tiến thương mại cho các hoạt động trên?",
+    [
+      {id:"A",text:"Hội chợ, triển lãm thương mại"},
+      {id:"B",text:"Quảng cáo"},
+      {id:"C",text:"Khuyến mại"},
+      {id:"D",text:"Trưng bày, giới thiệu sản phẩm"}
+    ], ["C"]),
+
+  taoCauDon("B5", 15,
+    "Công ty Cổ phần Bình Minh, một doanh nghiệp chuyên sản xuất và kinh doanh các sản phẩm đồ gia dụng, quyết định tổ chức các hoạt động giảm giá, tặng quà và các sự kiện bán hàng đặc biệt từ 01/6/2024 đến 30/6/2024 nhằm tăng cường doanh số bán hàng và thu hút khách hàng mới. Lựa chọn đối tượng mà công ty Bình Minh thực hiện hoạt động xúc tiến thương mại hướng tới?",
+    [
+      {id:"A",text:"Tổ chức tín dụng"},
+      {id:"B",text:"Thương nhân"},
+      {id:"C",text:"Người tiêu dùng"},
+      {id:"D",text:"Cơ quan quản lý thị trường"}
+    ], ["C"]),
+
+  taoCauDon("B5", 16,
+    "Công ty Cổ phần Bình Minh, một doanh nghiệp chuyên sản xuất và kinh doanh các sản phẩm đồ gia dụng, quyết định tổ chức các hoạt động giảm giá, tặng quà và các sự kiện bán hàng đặc biệt từ 01/6/2024 đến 30/6/2024 nhằm tăng cường doanh số bán hàng và thu hút khách hàng mới. Lựa chọn mục đích của Công ty Bình Minh khi thực hiện các hoạt động xúc tiến thương mại trên?",
+    [
+      {id:"A",text:"Tăng lợi nhuận cho công ty"},
+      {id:"B",text:"Hạn chế việc mua sắm của khách hàng"},
+      {id:"C",text:"Giảm số lượng hàng hóa bán ra"},
+      {id:"D",text:"Giảm chi phí sản xuất"}
+    ], ["A"]),
+
+  taoCauDon("B5", 17,
+    "Công ty TNHH Thời trang Seven đã ký hợp đồng với Công ty Cổ phần Truyền thông Media, theo đó công ty Media sẽ giới thiệu các sản phẩm thời trang của công ty Seven qua các video trên truyền hình và các mạng xã hội. Thực hiện xác định hình thức xúc tiến thương mại mà Công ty Media làm cho Công ty Senven?",
+    [
+      {id:"A",text:"Hội chợ, triển lãm thương mại"},
+      {id:"B",text:"Trưng bày, giới thiệu sản phẩm"},
+      {id:"C",text:"Khuyến mại"},
+      {id:"D",text:"Quảng cáo"}
+    ], ["D"]),
+
+  taoCauDon("B5", 18,
+    "Công ty TNHH Thời trang Seven đã ký hợp đồng với Công ty Cổ phần Truyền thông Media, theo đó công ty Media sẽ giới thiệu các sản phẩm thời trang của công ty Seven qua các video trên truyền hình và các mạng xã hội. Lựa chọn chủ thể thực hiện dịch vụ xúc tiến thương mại?",
+    [
+      {id:"A",text:"Không có đáp án nào đúng"},
+      {id:"B",text:"Công ty TNHH Thời trang Seven"},
+      {id:"C",text:"Công ty Cổ phần Truyền thông Media"},
+      {id:"D",text:"Giám đốc truyền hình, chủ các mạng xã hội"}
+    ], ["C"]),
+
+  taoCauDon("B5", 19,
+    "Công ty TNHH Thời trang Seven đã ký hợp đồng với Công ty Cổ phần Truyền thông Media, theo đó công ty Media sẽ giới thiệu các sản phẩm thời trang của công ty Seven qua các video trên truyền hình và các mạng xã hội. Lựa chọn mục đích của Công ty Seven khi thuê Công ty Media?",
+    [
+      {id:"A",text:"Giới thiệu về hàng hóa"},
+      {id:"B",text:"Giới thiệu về hàng hóa và đạt được lợi nhuận"},
+      {id:"C",text:"Công bố bộ sưu tập mới"},
+      {id:"D",text:"Hạn chế cạnh tranh trên thị trường"}
+    ], ["B"]),
+
+  taoCauDon("B5", 20,
+    "Ngày 26/4/2024 đến ngày 01/5/2024, Sở Công thương Thái Nguyên đã tổ chức sự kiện \"Công thương - OCOP Thái Nguyên 2024\" tại Quảng trường Võ Nguyên Giáp với quy mô từ 150-250 gian hàng để quảng bá, giới thiệu các sản phẩm đặc trưng, tiêu biểu của các huyện, thành phố trong tỉnh. Lựa chọn hoạt động thương mại mà các chủ thể có thế thực hiện tại sự kiện?",
+    [
+      {id:"A",text:"Mua bán hàng hóa"},
+      {id:"B",text:"Trưng bày, giới thiệu sản phẩm"},
+      {id:"C",text:"Khuyến mại"},
+      {id:"D",text:"Cả ba đáp án trên"}
+    ], ["D"]),
+
+  taoCauDon("B5", 21,
+    "Ngày 26/4/2024 đến ngày 01/5/2024, Sở Công thương Thái Nguyên đã tổ chức sự kiện \"Công thương - OCOP Thái Nguyên 2024\" tại Quảng trường Võ Nguyên Giáp với quy mô từ 150-250 gian hàng để quảng bá, giới thiệu các sản phẩm đặc trưng, tiêu biểu của các huyện, thành phố trong tỉnh. Lựa chọn hình thức xúc tiến thương mại phù hợp với sự kiện trên?",
+    [
+      {id:"A",text:"Khuyến mại"},
+      {id:"B",text:"Trưng bày, giới thiệu sản phẩm"},
+      {id:"C",text:"Quảng cáo"},
+      {id:"D",text:"Hội chợ, triển lãm thương mại"}
+    ], ["D"]),
+
+  taoCauDon("B5", 22,
+    "Ngày 26/4/2024 đến ngày 01/5/2024, Sở Công thương Thái Nguyên đã tổ chức sự kiện \"Công thương - OCOP Thái Nguyên 2024\" tại Quảng trường Võ Nguyên Giáp với quy mô từ 150-250 gian hàng để quảng bá, giới thiệu các sản phẩm đặc trưng, tiêu biểu của các huyện, thành phố trong tỉnh. Lựa chọn hoạt động thương mại mà Sở Công thương Thái Nguyên thực hiện ở sự kiện trên?",
+    [
+      {id:"A",text:"Hoạt động thương mại khác"},
+      {id:"B",text:"Xúc tiến thương mại"},
+      {id:"C",text:"Cung ứng dịch vụ"},
+      {id:"D",text:"Mua bán hàng hóa"}
+    ], ["B"]),
+
+  taoCauDon("B5", 23,
+    "Tháng 11 năm 2023, tỉnh Thái Nguyên đã tổ chức Festival nông sản, theo đó các Hợp tác xã trong tỉnh sẽ bày sản phẩm của Hợp tác xã mình và giới thiệu thông tin về hàng hóa cho khách hàng. Lựa chọn mục đích chính của việc các Hợp tác xã giới thiệu sản phẩm của minh?",
+    [
+      {id:"A",text:"Người tiêu dùng biết đến Hợp tác xã của mình"},
+      {id:"B",text:"Tham dự theo giấy mời"},
+      {id:"C",text:"Quảng cáo Hợp tác xã"},
+      {id:"D",text:"Thúc đẩy hoạt động mua bán sản phẩm của Hợp tác xã của mình"}
+    ], ["D"]),
+
+  taoCauDon("B5", 24,
+    "Tháng 11 năm 2023, tỉnh Thái Nguyên đã tổ chức Festival nông sản, theo đó các Hợp tác xã trong tỉnh sẽ bày sản phẩm của Hợp tác xã mình và giới thiệu thông tin về hàng hóa cho khách hàng. Lựa chọn hình thức xúc tiến thương mại mà Hợp tác xã thực hiện?",
+    [
+      {id:"A",text:"Khuyến mại"},
+      {id:"B",text:"Trưng bày, giới thiệu sản phẩm"},
+      {id:"C",text:"Quảng cáo"},
+      {id:"D",text:"Hội chợ, triển lãm thương mại"}
+    ], ["B"]),
+
+  taoCauDon("B5", 25,
+    "Nhằm kích thích người tiêu dùng mua sắm nhiều hơn, Siêu thị Thành Đô đã quyết định phát hành phiếu giảm giá cho khách hàng thường xuyên. Lựa chọn hình thức xúc tiến thương mại mà Siêu thị Thành Đô đã thực hiện?",
+    [
+      {id:"A",text:"Quảng cáo"},
+      {id:"B",text:"Trưng bày, giới thiệu sản phẩm"},
+      {id:"C",text:"Hội chợ, triển lãm thương mại"},
+      {id:"D",text:"Khuyến mại"}
+    ], ["D"]),
+
+  taoCauDon("B5", 26,
+    "Khái niệm hợp đồng dịch vụ được chỉ ra trong văn bản pháp luật nào?",
+    [
+      {id:"A",text:"Không được quy định tại văn bản nào"},
+      {id:"B",text:"Luật Giao dịch điện từ năm 2005"},
+      {id:"C",text:"Bộ luật Dân sự năm 2015"},
+      {id:"D",text:"Luật Thương mại năm 2005"}
+    ], ["C"]),
+
+  taoCauDon("B5", 27,
+    "Bên cạnh sự thỏa thuận của các bên, quyền và nghĩa vụ của các bên trong hợp đồng cung ứng dịch vụ còn được chỉ ra và ghi nhận ở đâu?",
+    [
+      {id:"A",text:"Luật Thương mại năm 2005"},
+      {id:"B",text:"Không được ghi nhận ở đâu, hoàn toàn do các bên thỏa thuận"},
+      {id:"C",text:"Luật Thương mại năm 2005 và Bộ luật Dân sự năm 2015"},
+      {id:"D",text:"Bộ luật Dân sự năm 2015"}
+    ], ["C"]),
+
+  taoCauDon("B5", 28,
+    "Xác định mục đích của hoạt động xúc tiến thương mại?",
+    [
+      {id:"A",text:"Tìm kiếm, thúc đẩy cơ hội mua bán hàng hóa"},
+      {id:"B",text:"Tìm kiếm, thúc đầy cơ hội cung ứng dịch vụ"},
+      {id:"C",text:"Đạt được lợi nhuận"},
+      {id:"D",text:"Cả 3 đáp án trên"}
+    ], ["D"]),
+
+  taoCauDon("B5", 29,
+    "Xác định các hình thức mà hợp đồng cung ứng dịch vụ được thành lập?",
+    [
+      {id:"A",text:"Lời nói"},
+      {id:"B",text:"Hành vi"},
+      {id:"C",text:"Văn bản"},
+      {id:"D",text:"Cả 3 đáp án trên"}
+    ], ["D"]),
+
+  taoCauDon("B5", 30,
+    "Dịch vụ xúc tiến thương mại được hiểu là:",
+    [
+      {id:"A",text:"Thương nhân thực hiện đế kiếm lời"},
+      {id:"B",text:"Thương nhân thực hiện một hoặc một số hành vi nhằm tìm kiếm, thúc đẩy cơ hội thương mại cho thương nhân khác để kiếm lời"},
+      {id:"C",text:"Thương nhân thực hiện một hoặc một số hành vi nhằm tìm kiếm, thúc đẩy cơ hội thương mại"},
+      {id:"D",text:"Thương nhân thực hiện tìm kiếm, thúc đẩy cơ hội thương mại"}
+    ], ["B"]),
+
+  taoCauNhieu("B5", 31,
+    "Xác định đặc điểm phân biệt giữa cung ứng dịch vụ và mua bán hàng hóa?\nHãy chọn 2 đáp án đúng nhất !",
+    [
+      {id:"A",text:"Hợp đồng dịch vụ chỉ có thể xác lập bằng văn bản có công chứng"},
+      {id:"B",text:"Dịch vụ luôn có đối tượng là chuyển quyền sở hữu hàng hóa"},
+      {id:"C",text:"Dịch vụ gắn với việc thực hiện công việc cho bên sử dụng"},
+      {id:"D",text:"Bên sử dụng phải trả tiền dịch vụ theo căn cứ áp dụng"}
+    ], ["C","D"]),
+
+  taoCauNhieu("B5", 32,
+    "Shop N thuê thiết kế gian hàng với phí 20 triệu đồng. N dừng dự án vì chuyển ngành kinh doanh; bên thiết kế không vi phạm, đã hoàn thành phần công việc được xác nhận trị giá 8 triệu đồng. N muốn gửi thông báo chấm dứt theo quyền luật định. Hai nội dung nào cần xem xét?\nHãy chọn 2 đáp án đúng nhất !",
+    [
+      {id:"A",text:"Yêu cầu bên thiết kế giao toàn bộ phần đã làm miễn phí chỉ vì dự án không còn có lợi cho N"},
+      {id:"B",text:"Báo trước trong một thời gian hợp lý theo quy định áp dụng"},
+      {id:"C",text:"Chỉ thông báo không dùng kết quả là đủ miễn mọi nghĩa vụ thanh toán và bồi thường"},
+      {id:"D",text:"Thanh toán phần đã thực hiện và xem xét bồi thường thiệt hại theo điều kiện luật định"}
+    ], ["B","D"]),
+
+  taoCauGhep("B5", 33,
+    "Ghép hoạt động vào hình thức xúc tiến phù hợp nhất.",
+    [
+      {left:"1. Video giới thiệu công dụng sản phẩm",right:"Quảng cáo thương mại"},
+      {left:"2. Tặng thêm hàng khi mua đủ lượng",right:"Khuyến mại"},
+      {left:"3. Tổ chức sự kiện nhiều gian hàng giới thiệu và tìm cơ hội giao dịch",right:"Hội chợ triển lãm thương mại"}
+    ]),
+
+  taoCauDungSai("B5", 34,
+    "Shop Sách X muốn tăng lượng mua và dự kiến chương trình \"mua 3 cuốn được tặng 1 túi vải\", lợi ích tặng thêm do shop tài trợ. Nhân viên gọi đây chỉ là thông báo bán hàng, không phải khuyến mại. Xác định đúng hoặc sai cho từng nhận định?",
+    [
+      {text:"Việc tặng túi gắn với mua hàng có dấu hiệu của hình thức khuyến mại",answer:"Đúng"},
+      {text:"Chương trình không thể là khuyến mại vì túi không cùng loại với sách",answer:"Sai"},
+      {text:"Shop cần xem quy định áp dụng cho hình thức tặng hàng hóa để xúc tiến mua bán trước khi triển khai",answer:"Đúng"},
+      {text:"Chỉ cần không dùng từ khuyến mại trong bài đăng là shop không phải xem quy định về khuyến mại",answer:"Sai"}
+    ]),
+
+  taoCauNhieu("B5", 35,
+    "Công ty Phân phối A triển khai chương trình hợp pháp: đại lý mua 10 thùng nước được tặng 1 thùng, A tài trợ hàng tặng. Đại lý B mua để bán lại. Nhân viên A muốn loại B khỏi chương trình với lý do B không phải người tiêu dùng cuối cùng. Xác định đáp án đúng?\nHãy chọn 2 đáp án đúng nhất !",
+    [
+      {id:"A",text:"Chương trình chỉ có thể là khuyến mại khi người nhận dùng nước cho sinh hoạt gia đình"},
+      {id:"B",text:"Đại lý nhận thêm 1 thùng làm A chuyền từ khuyến mại sang cho vay hàng hóa"},
+      {id:"C",text:"Điều kiện tặng thêm hàng và đối tượng của chương trình cần được đối chiếu trước khi từ chối B"},
+      {id:"D",text:"Mục đích mua để bán lại không tự loại B khỏi khái niệm khách hàng được khuyến mại"}
+    ], ["C","D"]),
+
+  taoCauDungSai("B5", 36,
+    "Công ty Quảng cáo A thiết kế website cho shop B, hạn giao 30/10/2025. Hợp đồng yêu cầu B gửi ảnh và bảng sản phẩm trước 10/10/2025; đến 18/10/2025 B chưa gửi dù A đã nhắn bằng email. Hai bên đang sửa phụ lục tiến độ. Xác định đúng hoặc sai cho từng nhận định?",
+    [
+      {text:"Nên ghi A phải chịu mọi chậm trễ kể cả phần do B không cung cấp tài liệu đã cam kết",answer:"Sai"},
+      {text:"B có thể bỏ nghĩa vụ cung cấp ảnh, bảng sản phẩm vì đã ứng trước phí dịch vụ",answer:"Sai"},
+      {text:"Phụ lục nên quy định rõ tài liệu B phải cung cấp và thời hạn bàn giao",answer:"Đúng"},
+      {text:"Phụ lục nên làm rõ cách điều chỉnh tiến độ khi thiếu tài liệu từ B, dựa trên ảnh hưởng thực tế",answer:"Đúng"}
+    ]),
+
+  taoCauNhieu("B5", 37,
+    "Hợp tác xã Trà X muốn người xem biết nguồn gốc và hương vị trà, chưa tổ chức giảm giá hay tặng hàng. X thuê Công ty M làm và đăng video giới thiệu sản phẩm trên mạng xã hội thanh toán phí truyền thông. Hai cách nhận diện nào phù hợp?\nSinh viên chọn 2 phương án đúng nhất.",
+    [
+      {id:"A",text:"M tự trở thành chủ sở hữu lô trà chỉ vì thực hiện video có thu phí"},
+      {id:"B",text:"Hoạt động hướng tới tìm kiếm, thúc đẩy cơ hội bán trà thuộc phạm vi xúc tiến thương mại"},
+      {id:"C",text:"Video phải có nút thanh toán trực tiếp mới được xem là quảng cáo thương mại"},
+      {id:"D",text:"Hoạt động thuê giới thiệu trà có cơ sở nhận diện là dịch vụ quảng cáo thương mại"}
+    ], ["B","D"]),
+
+  taoCauGhep("B5", 38,
+    "Ba doanh nghiệp lập kế hoạch bán hàng tháng 11: hiệu sách tặng túi khi mua đủ sách; công ty thiết kế thuê đăng video giới thiệu dịch vụ, cơ sở gốm đăng ký gian hàng tại triển lãm thương mại để giới thiệu mẫu. Ghép mỗi kế hoạch với hình thức thể hiện trực tiếp nhất?",
+    [
+      {left:"Cơ sở gốm tham gia gian hàng trong triển lãm thương mại",right:"Tham gia hội chợ, triển lãm thương mại"},
+      {left:"Công ty thiết kế thuê đăng video giới thiệu dịch vụ",right:"Quảng cáo thương mại"},
+      {left:"Hiệu sách tặng túi cho khách khi mua đủ 3 cuốn",right:"Khuyến mại"}
+    ]),
+
+  taoCauNhieu("B5", 39,
+    "Công ty Dịch vụ M nhận danh sách khách của shop N để chạy chiến dịch theo hợp đồng có nghĩa vụ bảo mật. M đề nghị được giữ và bán danh sách sau chiến địch. N cần chọn hai nội dung nào để làm rõ trong điều khoản sử dụng tài liệu?\nSinh viên chọn 2 phương án đúng nhất.",
+    [
+      {id:"A",text:"Chỉ được dùng danh sách cho mục đích, phạm vi phục vụ công việc đã thỏa thuận"},
+      {id:"B",text:"Hoàn thành chiến dịch tư làm mắt nghĩa vụ bảo mặt với tài liệu đã nhận"},
+      {id:"C",text:"M được tự bản danh sách vi đã trực tiếp xử lý dữ liệu trong chiến dịch"},
+      {id:"D",text:"Quy định trách nhiệm bảo mặt và việc hoàn trả, xóa hoặc lưu giữ theo căn cứ hợp pháp khi kết thúc"}
+    ], ["A","D"]),
+
+  taoCauDungSai("B5", 40,
+    "Đơn vị bảo trì đang khôi phục hệ thống đặt hàng của cửa hàng T. Phát hiện lỗi có thể xóa đơn trong vài phút, không thể chờ xin ý kiến mà không gây thiệt hại, đơn vị đổi biện pháp kỹ thuật cần thiết vì lợi ích T và báo ngay: Hợp đồng không có thỏa thuận khác trái với cách xử lý này. Xác định đúng hoặc sai cho từng nhận định?",
+    [
+      {text:"Đã đổi biện pháp vì khẩn cấp thì không cần thông báo hay giải trình với T",answer:"Sai"},
+      {text:"Phát hiện rủi ro cho phép bên bảo trì tự tăng phí và thay toàn bộ phạm vi dịch vụ",answer:"Sai"},
+      {text:"Phải đối chiếu tình trạng khẩn cấp và mục đích bảo vệ lợi ích T khi đánh giá việc đổi biện pháp",answer:"Đúng"},
+      {text:"Việc báo ngay cho T là nghĩa vụ cần kiểm tra trong cách xử lý",answer:"Đúng"}
+    ]),
+
+  taoCauDungSai("B5", 41,
+    "Hãy phân biệt quảng cáo và khuyến mại và đánh giá từng nhận định đúng hoặc sai?",
+    [
+      {text:"Mọi video quảng cáo đều là khuyến mại dù không có lợi ích cho khách",answer:"Sai"},
+      {text:"Khuyến mại chỉ có thể dành cho người tiêu dùng cuối cùng",answer:"Sai"},
+      {text:"Khuyến mại gắn với lợi ích dành cho khách theo hình thức hợp pháp",answer:"Đúng"},
+      {text:"Quảng cáo thương mại hướng tới giới thiệu hàng hoá dịch vụ",answer:"Đúng"}
+    ]),
+
+  taoCauDungSai("B5", 42,
+    "Hãy phân biệt nghĩa vụ theo kết quả và nghĩa vụ theo nỗ lực trong dịch vụ và đánh giá từng nhận định đúng hoặc sai?",
+    [
+      {text:"Chỉ cần đã cố gắng thì luôn hoàn thành nghĩa vụ đạt kết quả",answer:"Sai"},
+      {text:"Có thể thỏa thuận dịch vụ phải đạt kết quả xác định",answer:"Đúng"},
+      {text:"Mọi dịch vụ đều có cùng một tiêu chí nghiệm thu",answer:"Sai"},
+      {text:"Phải đọc nội dung nghĩa vụ để xác định tiêu chí hoàn thành",answer:"Đúng"}
+    ]),
+
+  taoCauDungSai("B5", 43,
+    "Công ty Đồ gỗ H dự hội chợ để trưng bày 5 mẫu bàn, nhắn thông tin khách và hẹn thương lượng đơn sản xuất. H chưa bán được bàn tại hội chợ. Khi tổng hợp chi phí, nhân viên nói đây không thể là xúc tiến thương mại vì chưa có doanh thu. Xác định đúng hoặc sai cho từng nhận định?",
+    [
+      {text:"Nhận thông tin khách tại gian trưng bày tự làm hình thành hợp đồng bán 5 mẫu bàn",answer:"Sai"},
+      {text:"Chưa bán được bàn không tự loại hoạt động hội chợ khỏi xúc tiến thương mại",answer:"Đúng"},
+      {text:"Chỉ hoạt động tạo hợp đồng ngay tại gian hàng mới được coi là tham gia hội chợ thương mại",answer:"Sai"},
+      {text:"Trưng bày mẫu để tìm khách có mục đích tìm kiếm cơ hội mua bán",answer:"Đúng"}
+    ])
+];
+
+
+// -------------------------
+// BÀI 6
+// -------------------------
+
+const DATA_BAI_6 = [
+
+  taoCauDon("B6", 1,
+    "Khái niệm hợp đồng điện tử được quy định tại văn bản pháp luật nào?",
+    [
+      {id:"A",text:"Bộ luật Dân sự 2015"},
+      {id:"B",text:"Không được quy định tại văn bản pháp luật nào"},
+      {id:"C",text:"Luật Giao dịch điện tử 2005"},
+      {id:"D",text:"Luật Thương mại 2005"}
+    ], ["C"]),
+
+  taoCauDon("B6", 2,
+    "Chỉ ra đặc điểm nào không phải đặc điểm của hợp đồng thương mại điện tử?",
+    [
+      {id:"A",text:"Chủ thể tham gia vào quá trình giao kết hợp đồng gồm có ba bên"},
+      {id:"B",text:"Hợp đồng được thể hiện bằng văn bản"},
+      {id:"C",text:"Cách thức giao kết hợp đồng hoàn toàn do các phương tiện điện tử tạo ra, truyền gửi và lưu trữ"},
+      {id:"D",text:"Phạm vi ký kết hợp đồng thương mại điện tử rất rộng"}
+    ], ["B"]),
+
+  taoCauDon("B6", 3,
+    "Chỉ ra hình thức của hợp đồng điện tử?",
+    [
+      {id:"A",text:"Bằng văn bản"},
+      {id:"B",text:"Bằng lời nói"},
+      {id:"C",text:"Bằng hành vi"},
+      {id:"D",text:"Bằng thông điệp dữ liệu"}
+    ], ["D"]),
+
+  taoCauDon("B6", 4,
+    "Liệt kê các chủ thể tối thiểu của hợp đồng điện tử?",
+    [
+      {id:"A",text:"Người bán hoặc bên cung ứng dịch vụ"},
+      {id:"B",text:"Người bán hoặc bên cung ứng dịch vụ; Khách hàng; Nhà cung cấp dịch vụ mạng, các cơ quan chứng thực hợp đồng điện tử"},
+      {id:"C",text:"Người bán hoặc bên cung ứng dịch vụ; khách hàng;"},
+      {id:"D",text:"Khách hàng"}
+    ], ["B"]),
+
+  taoCauDon("B6", 5,
+    "Xác định chủ thể chủ yếu của hợp đồng thương mại điện tử?",
+    [
+      {id:"A",text:"Tổ chức"},
+      {id:"B",text:"Pháp nhân"},
+      {id:"C",text:"Cá nhân"},
+      {id:"D",text:"Thương nhân"}
+    ], ["D"]),
+
+  taoCauDon("B6", 6,
+    "Xác định cách thức mà một chủ thể có thể giao kết hợp đồng điện tử với khách hàng?",
+    [
+      {id:"A",text:"Thông qua sàn giao dịch thương mại điện tử"},
+      {id:"B",text:"Thông qua website thương mại điện tử bán hàng"},
+      {id:"C",text:"Thông qua website thương mại điện tử bán hàng, website cung cấp dịch vụ thương mại điện tử"},
+      {id:"D",text:"Thông qua website thương mại điện tử bán hàng, sàn giao dịch thương mại điện tử"}
+    ], ["C"]),
+
+  taoCauDon("B6", 7,
+    "Chủ thể nào không được tham gia vào hợp đồng điện tử?",
+    [
+      {id:"A",text:"Anh Tiến (32 tuổi, trí óc bình thường)"},
+      {id:"B",text:"Công ty TNHH Vạn Thịnh"},
+      {id:"C",text:"Chị Hoa (40 tuổi, bị bệnh tâm thần)"},
+      {id:"D",text:"Trường Đại học Công nghệ Thông tin và Truyền thông"}
+    ], ["C"]),
+
+  taoCauDon("B6", 8,
+    "Chị Lan đặt túi xách của shop Tuixinh qua Shopee. Lựa chọn chủ thể tham gia gián tiếp vào giao kết trên?",
+    [
+      {id:"A",text:"Người bán - Shop Tuixinh"},
+      {id:"B",text:"Nhà cung cấp dịch vụ mạng: Viettel, VNPT..."},
+      {id:"C",text:"Không có đáp án đúng"},
+      {id:"D",text:"Khách hàng - Chị Lan"}
+    ], ["B"]),
+
+  taoCauDon("B6", 9,
+    "Chị Lan đặt túi xách của shop Tuixinh qua Shopee. Lựa chọn chủ thể không tham gia trực tiếp vào giao kết trên?",
+    [
+      {id:"A",text:"Nhà cung cấp dịch vụ mạng: Viettel, VNPT..."},
+      {id:"B",text:"Tất cả các đáp án trên"},
+      {id:"C",text:"Người bán - Shop Tuixinh"},
+      {id:"D",text:"Khách hàng - chị Lan"}
+    ], ["A"]),
+
+  taoCauDon("B6", 10,
+    "Chị Loan không có đủ năng lực hành vi thương mại nhưng vẫn tiến hành giao kết hợp đồng điện tử, thực hiện xác định hiệu lực của hợp đồng?",
+    [
+      {id:"A",text:"Hợp đồng sẽ có hiệu lực nếu chuyển sang hợp đồng truyền thống"},
+      {id:"B",text:"Hợp đồng vân có hiệu lực và chị Loan sẽ bị phạt vi phạm hành chính"},
+      {id:"C",text:"Hợp đồng sẽ bị vô hiệu"},
+      {id:"D",text:"Hợp đồng sẽ vẫn có hiệu lực"}
+    ], ["C"]),
+
+  taoCauDon("B6", 11,
+    "Một bé trai 15 tuổi muốn trở thành chủ thể là bên mua trong giao kết mua bán hàng hóa trực tuyến thì chứng minh cần đáp ứng điều kiện nào?",
+    [
+      {id:"A",text:"Được sự đồng ý của cha, mẹ hoặc người giám hộ"},
+      {id:"B",text:"Chịu trách nhiệm được về hành vi của mình"},
+      {id:"C",text:"Nhận thức được hành vi của mình"},
+      {id:"D",text:"Không cần điều kiện gì"}
+    ], ["A"]),
+
+  taoCauDon("B6", 12,
+    "Chứng minh vì sao anh Nguyên Công Tâm (28 tuổi, Hà Nội) không nhận thức được hành động của mình lại không thể trở thành chủ thể của hợp đồng điện tử?",
+    [
+      {id:"A",text:"Vì anh Tâm không có năng lực hành vi thương mại"},
+      {id:"B",text:"Vì anh Tâm không có giấy phép kinh doanh"},
+      {id:"C",text:"Vì anh Tâm không có khả năng sử dụng công nghệ thông tin"},
+      {id:"D",text:"Vì anh Tâm không có đủ năng lực tài chính"}
+    ], ["A"]),
+
+  taoCauDon("B6", 13,
+    "Công ty Cổ phần An Bình muốn trở thành chủ thể của hợp đồng điện tử thì cần chứng minh đáp ứng điều kiện nào?",
+    [
+      {id:"A",text:"Công ty phải có giấy chứng nhận tham gia các khóa đào tạo về giao kết hợp đồng điện tử"},
+      {id:"B",text:"Công ty phải được thành lập ít nhất 05 năm"},
+      {id:"C",text:"Công ty phải có ít nhất 100 nhân viên"},
+      {id:"D",text:"Công ty phải có năng lực chủ thể"}
+    ], ["D"]),
+
+  taoCauDon("B6", 14,
+    "Công ty TNHH Hoa Mai muốn ký kết hợp đồng điện tử thông qua một nền tảng trực tuyến do FPT cung cấp. Thực hiện xác định vai trò của FPT?",
+    [
+      {id:"A",text:"Là bên mua của công ty TNHH Hoa Mai"},
+      {id:"B",text:"Là bên môi giới cho các giao dịch của Công ty TNHH Hoa Mai"},
+      {id:"C",text:"Là bên cung cấp dịch vụ mạng và cơ quan chứng thực hợp đồng điện tử của công ty TNHH Hoa Mai"},
+      {id:"D",text:"Là bên chịu trách nhiệm chính về mọi giao dịch của công ty TNHH Hoa Mai"}
+    ], ["C"]),
+
+  taoCauDon("B6", 15,
+    "Xác định ý định mà đề nghị giao kết hợp đồng điện tử thể hiện?",
+    [
+      {id:"A",text:"Thể hiện câu trả lời chấp thuận của bên đề nghị"},
+      {id:"B",text:"Thể hiện rõ ý định giao kết hợp đồng của bên nhận được đề nghị"},
+      {id:"C",text:"Thể hiện rõ ý định giao kết hợp đồng của bên đề nghị"},
+      {id:"D",text:"Thể hiện câu trả lời chấp thuận của bên nhận được đề nghị"}
+    ], ["C"]),
+
+  taoCauDon("B6", 16,
+    "Xác định ý định mà chấp nhận đề nghị giao kết hợp đồng thương mại điện tử thể hiện?",
+    [
+      {id:"A",text:"Thể hiện ý chí của người đề nghị về việc ký kết hợp đồng"},
+      {id:"B",text:"Thể hiện rõ ý định giao kết hợp đồng của bên đề nghị"},
+      {id:"C",text:"Thể hiện ý chí của người được đề nghị về việc đồng ý một phần hoặc toàn bộ đề nghị giao kết"},
+      {id:"D",text:"Thể hiện rõ ý chí của người được đề nghị về việc đồng ý toàn bộ đề nghị giao kết hợp đồng"}
+    ], ["D"]),
+
+  taoCauDon("B6", 17,
+    "Ngày 03/4/2024, anh Nam (24 tuổi, Nam Định) gửi đề nghị giao kết hợp đồng mua bán phụ tùng ô tô đến Gara ô tô Trung Anh với thời hạn trả lời trong vòng 07 ngày kể từ ngày gửi đề nghị. Ngày 06/4/2024, Gara ô tô Trung Anh nhận được đề nghị giao kết và đã gửi fax phản hồi điều chỉnh về giá của một số phụ tùng. Ngày 11/4/2024, anh Nam đồng ý với giá của Gara ô tô Trung Anh đưa ra. Thực hiện xác định thời điểm hình thành giao kết hợp đồng điện tử?",
+    [
+      {id:"A",text:"Không hình thành giao kết hợp đồng"},
+      {id:"B",text:"03/4/2024"},
+      {id:"C",text:"11/4/2024"},
+      {id:"D",text:"06/4/2024"}
+    ], ["C"]),
+
+  taoCauDon("B6", 18,
+    "Ngày 03/4/2024, anh Nam (24 tuổi, Nam Định) gửi đề nghị giao kết hợp đồng mua bán phụ tùng ô tô đến Gara ô tô Trung Anh với thời hạn trả lời trong vòng 07 ngày kể từ ngày gửi đề nghị. Ngày 06/4/2024, Gara ô tô Trung Anh nhận được đề nghị giao kết và đã gửi fax phản hồi điều chỉnh về giá của một số phụ tùng. Ngày 11/4/2024, anh Nam đồng ý với giá của Gara ô tô Trung Anh đưa ra. Thực hiện xác định đối tượng của giao kết trên nếu hình thành?",
+    [
+      {id:"A",text:"Lợi nhuận"},
+      {id:"B",text:"Anh Nam và Gara ô tô Trung Anh"},
+      {id:"C",text:"Dịch vụ"},
+      {id:"D",text:"Hàng hóa"}
+    ], ["D"]),
+
+  taoCauDon("B6", 19,
+    "Ngày 03/4/2024, anh Nam (24 tuổi, Nam Định) gửi đề nghị giao kết hợp đồng mua bán phụ tùng ô tô đến Gara ô tô Trung Anh với thời hạn trả lời trong vòng 07 ngày kể từ ngày gửi đề nghị. Ngày 06/4/2024, Gara ô tô Trung Anh nhận được đề nghị giao kết và đã gửi fax phản hồi điều chỉnh về giá của một số phụ tùng. Ngày 11/4/2024, anh Nam đồng ý với giá của Gara ô tô Trung Anh đưa ra. Thực hiện xác định ý định khi Gara ô tô Trung Anh gửi fax?",
+    [
+      {id:"A",text:"Đàm phán giao kết hợp đồng"},
+      {id:"B",text:"Thỏa thuận về giá"},
+      {id:"C",text:"Chấp nhận đề nghị giao kết hợp đồng"},
+      {id:"D",text:"Đề nghị giao kết hợp đồng mới"}
+    ], ["D"]),
+
+  taoCauDon("B6", 20,
+    "Ngày 03/4/2024, anh Nam (24 tuổi, Nam Định) gửi đề nghị giao kết hợp đồng mua bán phụ tùng ô tô đến Gara ô tô Trung Anh với thời hạn trả lời trong vòng 07 ngày kể từ ngày gửi đề nghị. Ngày 06/4/2024, Gara ô tô Trung Anh nhận được đề nghị giao kết và đã gửi fax phản hồi điều chỉnh về giá của một số phụ tùng. Ngày 11/4/2024, anh Nam đồng ý với giá của Gara ô tô Trung Anh đưa ra. Thực hiện xác định bên chấp nhận đề nghị giao kết hợp đồng?",
+    [
+      {id:"A",text:"Anh Nam"},
+      {id:"B",text:"Anh Nam hoặc Gara ô tô Trung Anh"},
+      {id:"C",text:"Anh Nam và Gara ô tô Trung Anh"},
+      {id:"D",text:"Gara ô tô Trung Anh"}
+    ], ["A"]),
+
+  taoCauDon("B6", 21,
+    "Ngày 03/4/2024, anh Nam (24 tuổi, Nam Định) lần đầu gửi đề nghị giao kết hợp đồng mua bán phụ tùng ô tô đến Gara ô tô Trung Anh với thời hạn trả lời trong vòng 07 ngày kể từ ngày gửi đề nghị, trong đề nghị có quy định nếu quá thời hạn trên, bên Gara ô tô không phản hồi được hiểu là chấp nhận giao kết hợp đồng. Quá thời hạn 07 ngày, Gara ô tô Trung Anh không đưa ra bất kỳ phản hồi nào. Chứng minh sự im lặng có được coi là chấp nhận đề nghị giao kết hợp đồng thương mại không?",
+    [
+      {id:"A",text:"Là chấp nhận đề nghị giao kết hợp đồng nếu có tiền lệ trước đó"},
+      {id:"B",text:"Là chấp nhận đề nghị giao kết hợp đồng nếu có thỏa thuận hoặc tiền lệ trước đó"},
+      {id:"C",text:"Không được coi là chấp nhận đề nghị giao kết hợp đồng"},
+      {id:"D",text:"Là chấp nhận đề nghị giao kết hợp đồng nếu có thỏa thuận"}
+    ], ["C"]),
+
+  taoCauDon("B6", 22,
+    "Thực hiện xác định thời điểm đề nghị giao kết hợp đồng khi sử dụng chức năng đặt hàng trực tuyến trên website thương mại điện tử Lazada?",
+    [
+      {id:"A",text:"Thời điểm khách hàng nhận được hàng"},
+      {id:"B",text:"Thời điểm bên bán gửi hàng"},
+      {id:"C",text:"Thời điểm bên bán xác nhận đơn đặt hàng"},
+      {id:"D",text:"Thời điểm khách hàng đặt hàng"}
+    ], ["D"]),
+
+  taoCauDon("B6", 23,
+    "Thực hiện xác định thời điểm giao kết hợp đồng khi sử dụng chức năng đặt hàng trực tuyến trên website thương mại điện tử Tiki?",
+    [
+      {id:"A",text:"Thời điểm khách hàng đặt hàng"},
+      {id:"B",text:"Thời điểm khách hàng nhận được hàng"},
+      {id:"C",text:"Thời điểm khách hàng nhận được xác nhận chấp nhận đơn hàng"},
+      {id:"D",text:"Thời điểm bên bán gửi hàng"}
+    ], ["C"]),
+
+  taoCauDon("B6", 24,
+    "Thực hiện xác định thời điểm chấp nhận đề nghị giao kết hợp đồng khi sử dụng chức năng đặt hàng trực tuyến trên Tiktok shop?",
+    [
+      {id:"A",text:"Thời điểm khách hàng nhận được hàng"},
+      {id:"B",text:"Thời điểm bên bán gửi hàng"},
+      {id:"C",text:"Thời điểm bên bán xác nhận đơn đặt hàng"},
+      {id:"D",text:"Thời điểm khách hàng đặt hàng"}
+    ], ["C"]),
+
+  taoCauDon("B6", 25,
+    "Ngày 20/8/2023, anh Phi (30 tuổi, Hà Nội) gửi đề nghị giao kết hợp đồng mua bán laptop đến công ty Cổ phần Bình Định với đầy đủ nội dung giao kết và ấn định thời gian trả lời là 10 ngày kể từ ngày gửi đề nghị. Ngày 22/8/2023, công ty Bình Định nhận được đề nghị giao kết và chưa đưa ra phản hồi. Thực hiện xác định trách nhiệm của anh Phi trong thời gian chờ phía công ty Bình Định trả lời, anh Phi lại giao kết hợp đồng với người thứ ba?",
+    [
+      {id:"A",text:"Phải bồi thường thiệt hại và phạt vi phạm"},
+      {id:"B",text:"Phải bồi thường thiệt hại cho bên được đề nghị mà không được giao kết hợp đồng nếu có thiệt hại phát sinh"},
+      {id:"C",text:"Phải bồi thường thiệt hại cho bên được đề nghị mà không được giao kết hợp đồng"},
+      {id:"D",text:"Bị phạt vi phạm"}
+    ], ["B"]),
+
+  taoCauDon("B6", 26,
+    "Ngày 20/8/2023, anh Phi (30 tuổi, Hà Nội) gửi đề nghị giao kết hợp đồng mua bán laptop đến công ty Cổ phần Bình Định với đầy đủ nội dung giao kết. Ngày 22/8/2023, công ty Bình Định nhận được đề nghị giao kết và ngày 25/8/2023 công ty đã gửi email chấp nhận đề nghị giao kết hợp đồng với anh Phi. Thực hiện xác định thời điểm hình thành giao kết giữa anh Phi và công ty Bình Định?",
+    [
+      {id:"A",text:"Ngày 22/8/2023"},
+      {id:"B",text:"Ngày 25/8/2023"},
+      {id:"C",text:"Ngày 20/8/2023"},
+      {id:"D",text:"Không hình thành giao kết hợp đồng điện tử"}
+    ], ["B"]),
+
+  taoCauDon("B6", 27,
+    "Ngày 20/8/2023, anh Phi (30 tuổi, Hà Nội) gửi đề nghị giao kết hợp đồng mua bán laptop đến công ty Cổ phần Bình Định với đầy đủ nội dung giao kết. Ngày 22/8/2023, công ty Bình Định nhận được đề ng kết và ngày 25/8/2023 công ty đã gửi email chấp nhận đề nghị giao kết hợp đồng với anh Phi. Thực hiện xác định đối tượng của giao kết hợp đồng điện tử trên?",
+    [
+      {id:"A",text:"Dịch vụ"},
+      {id:"B",text:"Hàng hóa"},
+      {id:"C",text:"Lợi nhuận"},
+      {id:"D",text:"Anh Phi và công ty Bình Định"}
+    ], ["B"]),
+
+  taoCauDon("B6", 28,
+    "Ngày 20/8/2023, anh Phi (30 tuổi, Hà Nội) gửi đề nghị giao kết hợp đồng mua bán laptop đến công ty Cổ phần Bình Định với đầy đủ nội dung. Thực hiện xác định thời điểm hình thành giao kết hợp đồng giữa anh Phi và Công ty Cổ phần Bình Định?",
+    [
+      {id:"A",text:"Khi công ty Bình Định không trả lời"},
+      {id:"B",text:"Khi công ty Bình Định phản hồi về việc chấp nhận đề nghị của anh Phi"},
+      {id:"C",text:"Khi công ty Bình Định nhận được đề nghị giao kết hợp đồng"},
+      {id:"D",text:"Cả B và C"}
+    ], ["B"]),
+
+  taoCauDon("B6", 29,
+    "Xác định bản chất của hợp đồng điện tử?",
+    [
+      {id:"A",text:"Sự thỏa thuận của các bên làm phát sinh, thay đổi quyền và nghĩa vụ"},
+      {id:"B",text:"Sự thỏa thuận của các bên làm phát sinh quyền và nghĩa vụ"},
+      {id:"C",text:"Sự thỏa thuận của các bên làm phát sinh, thay đổi, chấm dứt quyền và nghĩa vụ"},
+      {id:"D",text:"Sự thỏa thuận của các bên"}
+    ], ["C"]),
+
+  taoCauDon("B6", 30,
+    "Chỉ ra điểm khác biệt giữa hợp đồng thương mại điện tử với hợp đồng thương mại truyền thống?",
+    [
+      {id:"A",text:"Nội dung; Cách thức giao kết; Chủ thế; Phạm vi"},
+      {id:"B",text:"Hình thức; Cách thức giao kết; Chủ thể; Phạm Vi"},
+      {id:"C",text:"Hình thức; Nội dung; Cách thức giao kết; Chủ thể; Phạm vi"},
+      {id:"D",text:"Hình thức; Nội dung, Cách thức giao kết"}
+    ], ["B"]),
+
+  taoCauNhieu("B6", 31,
+    "Đề bài: Điểm phân biệt hợp đồng điện tử và hợp đồng theo bản giấy? (Hãy chọn 2 đáp án đúng nhất!)",
+    [
+      {id:"A",text:"Hợp đồng điện tử luôn phải có ba bên giao kết"},
+      {id:"B",text:"Phương thức điện tử không loại bỏ điều kiện hiệu lực của giao dịch"},
+      {id:"C",text:"Thiếu bản giấy luôn làm hợp đồng vô hiệu"},
+      {id:"D",text:"Hợp đồng điện tử được thiết lập dưới dạng thông điệp dữ liệu"}
+    ], ["B","D"]),
+
+  taoCauDungSai("B6", 32,
+    "Đề bài: Đánh giá các nhận định sau đúng hay sai về sự phân biệt phương tiện giao kết và bản chất hợp đồng điện tử?",
+    [
+      {text:"Phải xác định ý chí thỏa thuận từ nội dung dữ liệu.",answer:"Đúng"},
+      {text:"Email có thể là phương tiện thể hiện đề nghị và chấp nhận.",answer:"Đúng"},
+      {text:"Mọi bên cung cấp kết nối đều là bên mua trong hợp đồng.",answer:"Sai"},
+      {text:"Có đường truyền Internet là đủ chứng minh đã giao kết.",answer:"Sai"}
+    ]),
+
+  taoCauDungSai("B6", 33,
+    "Đề bài: Hà đặt tai nghe qua website của Shop M, M xác nhận đơn và thu tiền. Công ty V chỉ bán gói Internet cho Hà theo hợp đồng riêng, không đứng tên bán hay cam kết giao tai nghe. Khi đơn chậm giao, Hà định yêu cầu V thực hiện nghĩa vụ của bên bán. Xác định đúng hoặc sai cho từng nhận định?",
+    [
+      {text:"Shop M và Hà là các bên của hợp đồng mua tai nghe đã mô tả.",answer:"Đúng"},
+      {text:"Hợp đồng điện tử không thể tồn tại nếu đơn vị mạng không cùng ký vào đơn hàng.",answer:"Sai"},
+      {text:"Không thể yêu cầu V giao tai nghe chỉ vì kết nối của V được dùng để đặt hàng.",answer:"Đúng"},
+      {text:"Dịch vụ Internet khiến V đương nhiên trở thành đồng bên bán trong đơn của M.",answer:"Sai"}
+    ]),
+
+  taoCauDungSai("B6", 34,
+    "Đề bài: Shop Ánh Dương bán máy xay cho Hoa qua ứng dụng. Đơn ghi shop là bên bán; Công ty G chỉ nhận vận chuyển theo hợp đồng riêng và không nhận nghĩa vụ bán hàng. Khi có tranh chấp bảo hành, shop nói đã giao cho G nên G thay shop làm bên bán. Xác định đúng hoặc sai cho từng nhận định?",
+    [
+      {text:"Có bên vận chuyển thì hợp đồng mua máy luôn bắt buộc ba bên cùng giao kết.",answer:"Sai"},
+      {text:"Nghĩa vụ vận chuyển của G cần được xem trong quan hệ riêng đã thỏa thuận.",answer:"Đúng"},
+      {text:"G không tự thay shop thành bên bán chỉ vì nhận vận chuyển.",answer:"Đúng"},
+      {text:"Shop có thể chuyển toàn bộ nghĩa vụ bảo hành sang G chỉ bằng việc bàn giao kiện hàng.",answer:"Sai"}
+    ]),
+
+  taoCauGhep("B6", 35,
+    "Đề bài: Ghép dữ kiện với vấn đề cần xem xét?",
+    [
+      {left:"1. Tin chấp nhận toàn bộ",right:"Ý chí chấp nhận đề nghị"},
+      {left:"2. Mốc khách nhận tin chấp nhận",right:"Thời điểm giao kết theo quy tắc nhận chấp nhận"},
+      {left:"3. Tin đang kiểm tra tồn kho",right:"Thông báo nhận chưa đương nhiên chấp nhận"}
+    ]),
+
+  taoCauNhieu("B6", 36,
+    "Đề bài: Mai gửi đề nghị mua một laptop, còn hạn đến 17 giờ ngày 22/6/2025. Shop gửi email chấp nhận toàn bộ lúc 14 giờ ngày 22/6/2025; email vào hộp thư Mai đã chỉ định và truy cập được lúc 14 giờ 02 ngày 22/6/2025. Mai mở đọc lúc 18 giờ ngày 22/6/2025. Không có thỏa thuận khác về thời điểm giao kết. Phương án nào đúng? (Hãy chọn 2 đáp án đúng nhất!)",
+    [
+      {id:"A",text:"Hợp đồng hình thành lúc 14 giờ ngày 22/6/2025 chỉ vì shop đã bấm gửi, dù email chưa đến hệ thống nhận"},
+      {id:"B",text:"Không cần chờ Mai mở đọc lúc 18 giờ ngày 22/6/2025 nếu việc nhận hợp lệ đã xảy ra lúc 14 giờ 02 ngày 22/6/2025"},
+      {id:"C",text:"Hợp đồng chỉ hình thành khi laptop được giao và Mai thanh toán"},
+      {id:"D",text:"Mốc 14 giờ 02 ngày 22/6/2025 là thời điểm cần áp dụng để xác định giao kết theo việc nhận chấp nhận"}
+    ], ["B","D"]),
+
+  taoCauDungSai("B6", 37,
+    "Đề bài: Hương chọn 1 máy xay giá 900.000 đồng. Website tự lưu số lượng thành 10 nhưng không hiển thị lại số lượng, tổng tiền, không có bước sửa trước gửi; Hương chỉ phát hiện khi nhận xác nhận 9 triệu đồng. Bộ phận quản trị chuẩn bị sửa quy trình. Xác định đúng hoặc sai cho từng nhận định?",
+    [
+      {text:"Cần hiển thị số lượng và tổng giá trị để người mua xác nhận đúng nội dung.",answer:"Đúng"},
+      {text:"Chỉ thêm âm báo sau khi gửi đơn đủ thay cơ chế rà soát trước gửi.",answer:"Sai"},
+      {text:"Cần bổ sung khả năng rà soát và sửa thông tin trước khi gửi đề nghị đặt hàng.",answer:"Đúng"},
+      {text:"Có nút mua ngay là đủ để quy toàn bộ nhầm lẫn cho Hương mà không xét hệ thống.",answer:"Sai"}
+    ]),
+
+  taoCauNhieu("B6", 38,
+    "Lan 16 tuổi đặt bộ sách học 350.000 đồng qua website, dùng tiền riêng; đây là giao dịch Lan được tự xác lập theo quy định pháp luật, không thuộc trường hợp cần người đại diện đồng ý. Nhận định nào đúng?",
+    [
+      {id:"A",text:"Với dữ kiện đã nêu, không thể phủ nhận khả năng giao kết của Lan chỉ vì chưa đủ 18 tuổi."},
+      {id:"B",text:"Giao dịch đã chuyển sang điện tử thì quy định năng lực theo độ tuổi và loại giao dịch không còn áp dụng."},
+      {id:"C",text:"Không thể dùng điều kiện trở thành thương nhân để đánh giá tư cách người mua sách của Lan."},
+      {id:"D",text:"Lan phải đăng ký hộ kinh doanh trước khi được tự mua sách học."}
+    ], ["A","C"]),
+
+  taoCauNhieu("B6", 39,
+    "Lan 16 tuổi đặt bộ sách học 350.000 đồng qua website, dùng tiền riêng; đây là giao dịch Lan được tự xác lập theo quy định, không thuộc trường hợp cần người đại diện đồng ý. Shop từ chối vì mọi người mua qua mạng phải đủ điều kiện thành thương nhân. Nhận định nào đúng? (Chọn 2 phương án đúng nhất)",
+    [
+      {id:"A",text:"Giao dịch đã chuyển sang điện tử thì quy định năng lực theo độ tuổi và loại giao dịch không còn áp dụng."},
+      {id:"B",text:"Lan phải đăng ký hộ kinh doanh trước khi được tự mua sách học."},
+      {id:"C",text:"Không thể dùng điều kiện trở thành thương nhân để đánh giá tư cách người mua sách của Lan."},
+      {id:"D",text:"Với dữ kiện đã nêu, không thể phủ nhận khả năng giao kết của Lan chỉ vì chưa đủ 18 tuổi."}
+    ], ["C","D"]),
+
+  taoCauNhieu("B6", 40,
+    "Công ty giao Bình tài khoản mua sắm để tìm nhà cung cấp và hỏi giá, chưa cho phép ký mua. Bình dùng tài khoản chấp nhận đơn 50 máy in. Công ty chưa chấp thuận, không biết/không có thói quen giao dịch đã xác định. Hai nhận định nào phù hợp?",
+    [
+      {id:"A",text:"Quyền mở tài khoản mua sắm gồm quyền chấp nhận mọi đơn hàng trong cùng hệ thống."},
+      {id:"B",text:"Chưa thể chỉ dựa email chấp nhận của Bình để buộc công ty thanh toán toàn bộ."},
+      {id:"C",text:"Nhà cung cấp được bỏ qua phạm vi ủy quyền vì tài khoản đăng nhập có tên công ty."},
+      {id:"D",text:"Việc có tài khoản không thay được quyền đại diện giao kết."}
+    ], ["B","D"]),
+
+  taoCauDon("B6", 41,
+    "Ngày 03/4/2024, Công ty TNHH Bình Minh - hệ thống phân phối máy vi tính DELL đã ký kết hợp đồng mua bán máy vi tính với anh Nguyễn Minh Tiến trị giá 100.000.000đ và giao hàng một lần, trong đó có điều khoản về phạt vi phạm như sau:\n- Phạt vi phạm: Nếu một trong hai bên vi phạm điều khoản trong hợp đồng sẽ bị phạt 10% giá trị vi phạm.\nCông ty TNHH Bình Minh giao hàng muộn so với quy định trong hợp đồng. Thực hiện xác định mức phạt vi phạm hợp đồng mà Công ty TNHH Bình Minh giao hàng muộn bị phạt?",
+    [
+      {id:"A",text:"Không bị phạt"},
+      {id:"B",text:"100.000.000đ"},
+      {id:"C",text:"10.000.000đ"},
+      {id:"D",text:"8.000.000đ"}
+    ], ["D"]),
+
+  taoCauDien("B6", 42,
+    "Bấm gửi đơn có thể tạo …..; phản hồi đồng ý toàn bộ còn hạn có thể là …..",
+    [
+      ["Đề nghị giao kết"],
+      ["Chấp nhận đề nghị"]
+    ]),
+
+  taoCauDungSai("B6", 43,
+    "Lúc 10 giờ, Nam gửi đơn mua máy ảnh. Lúc 10 giờ 01, website trả lời: \"Đã nhận yêu cầu; chưa xác nhận bán, đang kiểm tra tồn kho\". Shop chưa gửi thông báo nào khác. Nam cho rằng hợp đồng đã giao kết vì có mã tiếp nhận. Xác định đúng hoặc sai cho từng nhận định?",
+    [
+      {text:"Chỉ mã tiếp nhận chưa đủ kết luận đã có hợp đồng trong tình huống này.",answer:"Đúng"},
+      {text:"Thông báo 10 giờ 01 chưa thể hiện việc shop chấp nhận bán theo nội dung đơn.",answer:"Đúng"},
+      {text:"Đã gửi đơn thành công thì việc kiểm tra tồn kho không còn ý nghĩa với quá trình giao kết.",answer:"Sai"},
+      {text:"Mọi mã tiếp nhận đơn là chấp nhận toàn bộ đề nghị của người mua.",answer:"Sai"}
+    ]),
+
+  taoCauDungSai("B6", 44,
+    "Công ty X gửi email cho Y đề nghị mua 100 bộ bàn ghế, tự ghi “nếu không phản hồi trong 24 giờ thì coi như đã đồng ý”. Hai bên chưa có thỏa thuận về im lặng, không có thói quen giao dịch đã xác định. Đúng hoặc sai cho từng nhận định?",
+    [
+      {text:"Không đủ căn cứ từ sự im lặng này để coi Y đã chấp nhận.",answer:"Đúng"},
+      {text:"Hết 24 giờ Y phải giao hàng vì đã nhận được email.",answer:"Sai"},
+      {text:"Điều kiện do X đơn phương ghi chưa thay thế được thỏa thuận hoặc thói quen về im lặng.",answer:"Đúng"},
+      {text:"Y phải gửi văn bản từ chối thì mới tránh phát sinh hợp đồng trong tình huống đã nêu.",answer:"Sai"}
+    ]),
+
+  taoCauNhieu("B6", 45,
+    "Công ty A gửi đề nghị mua 10 máy tính giá 15 triệu đồng/máy. B trả lời bằng email: \"Đồng ý giá và giao hàng, nhưng số lượng phải là 20 máy\". A chưa trả lời. Hai kết luận nào phù hợp? (Chọn 2 phương án đúng nhất)",
+    [
+      {id:"A",text:"Từ đồng ý trong email của B đủ hình thành hợp đồng 20 máy."},
+      {id:"B",text:"Chưa thể kết luận A phải nhận 20 máy chỉ từ email của B."},
+      {id:"C",text:"Phản hồi của B thay đổi nội dung số lượng, cần được xem như đề nghị mới."},
+      {id:"D",text:"Giá không đổi khiến B đã chấp nhận toàn bộ đề nghị mua 10 máy của A."}
+    ], ["B","C"]),
+
+  taoCauDon("B6", 46,
+    "Giao kết hợp đồng mua bán hàng hóa được hiểu là quá trình bao gồm:",
+    [
+      {id:"A",text:"Đề nghị giao kết hợp đồng; Chấp nhận đề nghị giao kết hợp đồng."},
+      {id:"B",text:"Đề nghị giao kết hợp đồng; Thỏa thuận giao kết hợp đồng; Đăng ký giao kết hợp đồng; Thực hiện giao kết hợp đồng."},
+      {id:"C",text:"Đề nghị giao kết hợp đồng; Thỏa thuận giao kết hợp đồng; Chấp nhận đề nghị giao kết hợp đồng."},
+      {id:"D",text:"Đề nghị giao kết hợp đồng; Thỏa thuận giao kết hợp đồng; Điều kiện giao kết hợp đồng; Đăng ký giao kết hợp đồng."}
+    ], ["A"]),
+
+  taoCauDien("B6", 47,
+    "Điền vào chỗ trống nhận định sau:\nBên (1) … thực hiện công việc dịch vụ; bên (2) … thanh toán phí theo thỏa thuận.",
+    [
+      ["cung ứng dịch vụ"],
+      ["sử dụng dịch vụ"]
+    ]),
+
+  taoCauGhep("B6", 48,
+    "Ghép chủ thể vào vai trò theo dữ kiện:",
+    [
+      {left:"1. Khách mua cho sinh hoạt",right:"Bên mua trong hợp đồng mua bán"},
+      {left:"2. Công ty chỉ cung cấp đường truyền",right:"Bên hỗ trợ kỹ thuật theo dịch vụ"},
+      {left:"3. Shop bán hàng của mình",right:"Bên bán trong hợp đồng mua bán"}
+    ]),
+
+  taoCauDungSai("B6", 50,
+    "Tình huống mua hàng trực tuyến – Xác định đúng hoặc sai:\nLúc 10 giờ, Nam gửi đơn mua máy ảnh. Lúc 10 giờ 01, website trả lời: “Đã nhận yêu cầu, chưa xác nhận bán, đang kiểm tra tồn kho”.",
+    [
+      {text:"Đã gửi đơn thành công thì việc kiểm tra tồn kho không còn ý nghĩa với quá trình giao kết.",answer:"Sai"},
+      {text:"Chỉ mã tiếp nhận đơn chưa đủ kết luận đã có hợp đồng trong tình huống này.",answer:"Đúng"},
+      {text:"Thông báo 10 giờ 01 chưa thể hiện việc shop chấp nhận bán theo nội dung đơn.",answer:"Đúng"},
+      {text:"Mọi mã tiếp nhận đơn là chấp nhận toàn bộ đề nghị của người mua.",answer:"Sai"}
+    ]),
+
+  taoCauDungSai("B6", 51,
+    "Tình huống im lặng trong giao kết hợp đồng – Xác định đúng hoặc sai:\nCông ty X lần đầu gửi email cho Y đề nghị mua 100 bộ bàn ghế, tự ghi “nếu không phản hồi trong 24 giờ thì coi như đã đồng ý”. Hai bên chưa có thói quen giao dịch trước đó.",
+    [
+      {text:"Hết 24 giờ Y phải giao hàng vì đã nhận được email.",answer:"Sai"},
+      {text:"Điều kiện do X đơn phương ghi chưa thay được thỏa thuận giữa hai bên về việc im lặng được coi là đồng ý.",answer:"Đúng"},
+      {text:"Không đủ căn cứ từ sự im lặng này để coi Y đã chấp nhận.",answer:"Đúng"},
+      {text:"Y phải gửi văn bản từ chối thì mới tránh phát sinh hợp đồng.",answer:"Sai"}
+    ]),
+
+  taoCauGhep("B6", 52,
+    "Ghép dữ kiện vào nhóm điều kiện cần kiểm tra:",
+    [
+      {left:"1. Hàng thuộc danh mục cấm",right:"Mục đích, nội dung hợp pháp"},
+      {left:"2. Người ký thay công ty",right:"Đại diện đúng thẩm quyền"},
+      {left:"3. Luật yêu cầu hình thức riêng",right:"Hình thức giao dịch"},
+      {left:"4. Doanh thu của người giao hàng",right:""}
+    ]),
+
+  taoCauGhep("B6", 53,
+    "Ghép nội dung với nhóm điều khoản hợp đồng mua bán tương ứng:",
+    [
+      {left:"1. Giá hàng hóa",right:"Điều khoản về giá"},
+      {left:"2. Thuộc tính hàng hóa và mức độ phù hợp",right:"Điều khoản về chất lượng"},
+      {left:"3. Thời điểm phải giao hàng",right:"Điều khoản về thời hạn giao hàng"},
+      {left:"4. Nơi thực hiện việc giao hàng",right:"Điều khoản về địa điểm giao hàng"},
+      {left:"5. Cách thức trả tiền",right:"Điều khoản về phương thức thanh toán"}
+    ]),
+
+  taoCauGhep("B6", 54,
+    "Ghép công việc với nghĩa vụ tương ứng:",
+    [
+      {left:"1. Trả phí khi đến hạn",right:"Bên sử dụng thanh toán"},
+      {left:"2. Đưa hồ sơ đủ cho đơn vị thiết kế",right:"Bên sử dụng cung cấp thông tin"},
+      {left:"3. Trả lại tài liệu sau hoàn thành",right:"Bên cung ứng bảo quản và giao trả tài liệu"}
+    ])
+
+];
+
+QUESTIONS.push(...DATA_BAI_5, ...DATA_BAI_6);
+renderLessonList();
+// =====================================================
+// PHẦN 6: DỮ LIỆU BÀI 7 VÀ BÀI 8
+// =====================================================
+
+// -------------------------
+// BÀI 7
+// -------------------------
+
+const DATA_BAI_7 = [
+
+  taoCauDon("B7", 1,
+    "Khi mua hàng trên mạng nhưng khi nhận hàng, sản phẩm không giống như cam kết trong quảng cáo. Xác định quyền mà người tiêu dùng thực hiện?",
+    [
+      {id:"A",text:"Yêu cầu tư vấn hàng hóa"},
+      {id:"B",text:"Yêu cầu bồi thường thiệt hại"},
+      {id:"C",text:"Góp ý với người bán"},
+      {id:"D",text:"Yêu cầu đảm bảo tài sản"}
+    ], ["B"]),
+
+  taoCauDon("B7", 2,
+    "Chị Minh (25 tuổi, Long An) đã đặt mua một chiếc áo trên Facebook shop với mô tả áo được làm từ 100% cotton. Khi nhận được hàng, chị Minh phát hiện áo được làm từ chất liệu tổng hợp, không giống như mô tả. Thực hiện xác định quyền tiêu dùng mà chị Minh bị vi phạm do shop không giao hàng đúng mô tả?",
+    [
+      {id:"A",text:"Quyền được thông tin kịp thời, chính xác, đầy đủ về sản phẩm"},
+      {id:"B",text:"Quyền được cung cấp sản phẩm, hàng hóa, dịch vụ đúng với nội dung đã giao kết"},
+      {id:"C",text:"Quyền được bảo đảm tài sản"},
+      {id:"D",text:"Quyền được lựa chọn sản phẩm"}
+    ], ["B"]),
+
+  taoCauDon("B7", 3,
+    "Anh Toàn trong quá trình mua máy in của shop Tuấn Vũ trên Shopee nhưng nhận thấy giá sản phẩm trên website khác với giá khi thanh toán. Quyền tiêu dùng nào mà anh Toàn sẽ thực hiện?",
+    [
+      {id:"A",text:"Yêu cầu thông tin kịp thời, đầy đủ về sản phẩm và nội dung giao dịch"},
+      {id:"B",text:"Chấp nhận thanh toán mà không khiếu nại"},
+      {id:"C",text:"Từ chối mua sản phẩm và yêu cầu shop Tuấn Vũ bồi thường"},
+      {id:"D",text:"Yêu cầu bồi thường thiệt hại"}
+    ], ["A"]),
+
+  taoCauDon("B7", 4,
+    "Chị Hạnh (23 tuổi, Hà Nội) phát hiện một shop quần áo trên Facebook đã tự ý lấy thông tin và hình ảnh của chị để quảng cáo sản phẩm mà chưa hỏi ý kiến của chị Hạnh. Thực hiện xác định quyền tiêu dùng mà chị Hạnh bị vi phạm?",
+    [
+      {id:"A",text:"Quyền được bảo đảm giao dịch giữa chị và shop"},
+      {id:"B",text:"Quyền được bảo đảm danh dự"},
+      {id:"C",text:"Quyền được bảo vệ thông tin"},
+      {id:"D",text:"Quyền được bảo đảm uy tín"}
+    ], ["C"]),
+
+  taoCauDon("B7", 5,
+    "Khi nhận hàng túi xách đặt trên mạng từ người giao hàng, chị Mây (26 tuổi, Hòa Bình) đã yêu cầu kiểm tra đơn hàng trước khi ký nhận. Hành vi mà chị Mây thực hiện ở trên đúng theo quy định nào?",
+    [
+      {id:"A",text:"Nghĩa vụ kiểm tra sản phẩm trước khi nhận"},
+      {id:"B",text:"Quy định về tiêu dùng bền vững theo quy định của pháp luật"},
+      {id:"C",text:"Tiêu dùng không vi phạm pháp luật"},
+      {id:"D",text:"Quyền kiểm tra sản phẩm trước khi nhận"}
+    ], ["A"]),
+
+  taoCauDon("B7", 6,
+    "Chị Hòa (34 tuổi, Hồ Chí Minh) đặt mua thực phẩm chức năng của một shop trên mạng nhưng khi nhận hàng, chị thấy sản phẩm này không có nguồn gốc xuất xứ rõ ràng, có thành phần gây hại cho sức khỏe. Theo Luật Bảo vệ quyền lợi người tiêu dùng, chị Hòa phải thực hiện như thế nào?",
+    [
+      {id:"A",text:"Tuân thủ sử dụng sản phẩm theo hướng dẫn"},
+      {id:"B",text:"Yêu cầu cung cấp thông tin đầy đủ về sản phẩm"},
+      {id:"C",text:"Thông tin kịp thời cho cơ quan nhà nước, cá nhân có liên quan"},
+      {id:"D",text:"Yêu cầu bồi thường thiệt hại khi giao hàng không rõ nguồn gốc"}
+    ], ["C"]),
+
+  taoCauDon("B7", 7,
+    "Chị Hòa (34 tuổi, Hồ Chí Minh) đặt mua thực phẩm chức năng của một shop trên mạng nhưng khi nhận hàng, chị thấy sản phẩm này không có nguồn gốc xuất xứ rõ ràng, có thành phần gây hại cho sức khỏe. Theo Luật Bảo vệ quyền lợi người tiêu dùng, lựa chọn quyền mà chị Hòa bị xâm hại?",
+    [
+      {id:"A",text:"Quyền được cung cấp đầy đủ, chính xác về nguồn gốc, xuất xứ của sản phẩm"},
+      {id:"B",text:"Quyền được cung cấp sản phẩm đúng với nội dung đã giao kết"},
+      {id:"C",text:"Quyền được góp ý về chất lượng sản phẩm"},
+      {id:"D",text:"Quyền được bảo đảm an toàn sức khỏe, cung cấp đầy đủ thông tin về sản phẩm"}
+    ], ["D"]),
+
+  taoCauDon("B7", 8,
+    "Tài sản trí tuệ được biết là:",
+    [
+      {id:"A",text:"Tài sản vô hình"},
+      {id:"B",text:"Tài sản hữu hình"},
+      {id:"C",text:"Vật hữu hình"},
+      {id:"D",text:"Vật vô hình"}
+    ], ["A"]),
+
+  taoCauDon("B7", 9,
+    "Quyền tác giả được hiểu là:",
+    [
+      {id:"A",text:"Quyền của tổ chức, cá nhân đối với tác phẩm do mình sở hữu"},
+      {id:"B",text:"Quyền của tổ chức, cá nhân đối với tác phẩm do mình sáng tạo ra"},
+      {id:"C",text:"Quyền của cá nhân đối với tác phẩm"},
+      {id:"D",text:"Quyền của tổ chức, cá nhân đối với tác phẩm do mình sáng tạo ra hoặc sở hữu"}
+    ], ["D"]),
+
+  taoCauDon("B7", 10,
+    "Liệt kê điều kiện bảo hộ đối với nhãn hiệu:",
+    [
+      {id:"A",text:"Dấu hiệu nhìn thấy được; Có khả năng phân biệt; Sự sáng tạo"},
+      {id:"B",text:"Dấu hiệu nhìn thấy được; Có khả năng phân biệt"},
+      {id:"C",text:"Dấu hiệu nhìn thấy được; Sự sáng tạo"},
+      {id:"D",text:"Dấu hiệu nhìn thấy được"}
+    ], ["B"]),
+
+  taoCauDon("B7", 11,
+    "Liệt kê nội dung quyền tác giả?",
+    [
+      {id:"A",text:"Quyền nhân thân, quyền sở hữu"},
+      {id:"B",text:"Quyền nhân thân, quyền tài sản"},
+      {id:"C",text:"Quyền tài sản, quyền sở hữu"},
+      {id:"D",text:"Quyền tài sản"}
+    ], ["B"]),
+
+  taoCauDon("B7", 12,
+    "Website “vuicahat.com” đã đăng tải nhạc của nhiều nhạc sĩ và ca sĩ Việt Nam cũng như nước ngoài, đồng thời website cho phép người dùng tải nhạc hoặc video với phí là 1.000vnđ/lượt tải mà không có giấy phép hay sự đồng ý từ phía nghệ sĩ hay công ty sản xuất. Thực hiện xác định hành vi trên vi phạm quyền nào?",
+    [
+      {id:"A",text:"Truyền đạt tác phẩm đến công chúng"},
+      {id:"B",text:"Sao chép tác phẩm"},
+      {id:"C",text:"Làm tác phẩm phái sinh"},
+      {id:"D",text:"Phân phối bản gốc hoặc bản sao tác phẩm"}
+    ], ["D"]),
+
+  taoCauDon("B7", 13,
+    "Một trang thương mại điện tử bán các bản sao sách điện tử trái phép, đồng thời xóa tên tác giả trên bản sao sách điện tử mà không có sự đồng ý của tác giả hay nhà xuất bản. Thực hiện xác định hành vi trên vi phạm quyền nào?",
+    [
+      {id:"A",text:"Quyền đứng tên tác giả trên tác phẩm; Quyền phân phối bản sao tác phẩm"},
+      {id:"B",text:"Quyền công bố tác phẩm; Quyền phân phối bản sao tác phẩm"},
+      {id:"C",text:"Quyền đứng tên tác giả trên tác phẩm; Quyền công bố tác phẩm"},
+      {id:"D",text:"Quyền công bố tác phẩm"}
+    ], ["A"]),
+
+  taoCauDon("B7", 14,
+    "Một doanh nghiệp tạo website thương mại điện tử với tên miền “amaz0n.com” để bán sản phẩm tương tự hoặc dịch vụ khác như website “amazon.com”. Lựa chọn đối tượng sở hữu trí tuệ mà cửa hàng này vi phạm?",
+    [
+      {id:"A",text:"Website"},
+      {id:"B",text:"Tên miền"},
+      {id:"C",text:"Nhãn hiệu"},
+      {id:"D",text:"Quyền tác giả"}
+    ], ["C"]),
+
+  taoCauDon("B7", 15,
+    "Công ty Cổ phần Lúa Xanh là một thương hiệu trong lĩnh vực sản xuất và phân phối sản phẩm chăm sóc da tự nhiên. Nhãn hiệu “Lúa xanh” đã được đăng ký và bảo hộ độc quyền. Phát hiện Doanh nghiệp tư nhân Mai Hạnh đã sử dụng tên “Lúa xanh” để bán sản phẩm tương tự trên các website thương mại điện tử, công ty Lúa Xanh đã yêu cầu công ty ngừng việc sử dụng nhãn hiệu của mình. Lựa chọn quyền sở hữu trí tuệ với nhãn hiệu mà công ty Lúa Xanh thực hiện?",
+    [
+      {id:"A",text:"Quyền định đoạt"},
+      {id:"B",text:"Quyền sử dụng"},
+      {id:"C",text:"Quyền chuyển quyền"},
+      {id:"D",text:"Quyền chiếm hữu"}
+    ], ["B"]),
+
+  taoCauDon("B7", 16,
+    "Khi đang phân vân chọn mua một sản phẩm, xác định quyền mà người tiêu dùng có thể thực hiện?",
+    [
+      {id:"A",text:"Quyền bồi thường thiệt hại"},
+      {id:"B",text:"Quyền được tư vấn, hỗ trợ về sản phẩm"},
+      {id:"C",text:"Quyền khiếu nại"},
+      {id:"D",text:"Quyền yêu cầu đổi trả hàng sau khi sử dụng"}
+    ], ["B"]),
+
+  taoCauDon("B7", 17,
+    "Chị Hoa mua một chiếc điện thoại từ một website thương mại điện tử có tiếng. Sau khi nhận được hàng, chị Hoa phát hiện chiếc điện thoại bị hỏng nút nguồn và không thể khởi động. Chị Hoa đã liên hệ với bộ phận chăm sóc khách hàng để đổi trả hàng. Việc chị Hoa yêu cầu đổi trả hàng là đang thực hiện quyền nào?",
+    [
+      {id:"A",text:"Được tư vấn, hỗ trợ về sản phẩm"},
+      {id:"B",text:"Thông tin kịp thời, chính xác, đầy đủ về sản phẩm"},
+      {id:"C",text:"Lựa chọn sản phẩm theo nhu cầu, điều kiện thực tế của mình"},
+      {id:"D",text:"Yêu cầu bồi thường thiệt hại khi sản phẩm không đảm bảo chất lượng theo đúng thông báo, quảng cáo"}
+    ], ["D"]),
+
+  taoCauDon("B7", 18,
+    "Xác định bản chất của quyền tác giả thuộc ngành luật nào?",
+    [
+      {id:"A",text:"Hành chính"},
+      {id:"B",text:"Hình sự"},
+      {id:"C",text:"Dân sự"},
+      {id:"D",text:"Cả 3 đáp án trên"}
+    ], ["C"]),
+
+  taoCauDon("B7", 19,
+    "Website “nhacmixonline.com” phối lại các ca khúc nổi tiếng của các ca sĩ nổi tiếng trên thế giới mà chưa xin phép ca sĩ hoặc tác giả. Website cho phép thành viên đăng ký tài khoản tại website mình được tải nhạc miễn phí. Thực hiện xác định hành vi trên vi phạm quyền nào?",
+    [
+      {id:"A",text:"Bảo vệ sự toàn vẹn tác phẩm"},
+      {id:"B",text:"Làm tác phẩm phái sinh"},
+      {id:"C",text:"Không vi phạm"},
+      {id:"D",text:"Phân phối bản sao tác phẩm"}
+    ], ["A"]),
+
+  taoCauDon("B7", 20,
+    "Công ty Cổ phần Blue One với nhãn hiệu “Blue One” rất phổ biến và được biết đến rộng rãi trên thị trường về lĩnh vực sản xuất đồ gia dụng thông minh, đặc biệt là trên các nền tảng thương mại điện tử. Sau một thời gian, công ty quyết định chuyển nhượng toàn bộ quyền sở hữu nhãn hiệu “Blue Ocean” cho một công ty khác. Hai bên tiến hành ký kết một hợp đồng chuyển nhượng quyền sở hữu nhãn hiệu “Blue Ocean”. Thực hiện xác định hợp đồng chuyển nhượng thể hiện quyền nào?",
+    [
+      {id:"A",text:"Quyền chiếm hữu nhãn hiệu"},
+      {id:"B",text:"Quyền chuyển quyền nhãn hiệu"},
+      {id:"C",text:"Quyền định đoạt nhãn hiệu"},
+      {id:"D",text:"Quyền sử dụng nhãn hiệu"}
+    ], ["C"]),
+
+  taoCauDon("B7", 21,
+    "Chị Minh (25 tuổi, Long An) đã đặt mua một chiếc áo trên Facebook shop với mô tả áo được làm từ 100% cotton. Khi nhận được hàng, chị Minh phát hiện áo được làm từ chất liệu tổng hợp, không giống như mô tả. Các quyền tiêu dùng mà chị Minh có thể thực hiện?",
+    [
+      {id:"A",text:"Quyền được bồi thường và quyền được lựa chọn sản phẩm"},
+      {id:"B",text:"Quyền được bảo đảm tài sản đã giao kết"},
+      {id:"C",text:"Quyền được thông tin kịp thời, chính xác, đầy đủ về sản phẩm"},
+      {id:"D",text:"Quyền được cung cấp sản phẩm đúng với nội dung đã giao kết hoặc khiếu nại lên cơ quanbảo vệ quyền lợi người tiêu dùng"}
+    ], ["D"]),
+
+  taoCauDon("B7", 22,
+    "Chị Giang (32 tuổi, Hà Nội) đặt một đôi găng tay màu đỏ trên Tiktok Shop nhưng khi nhận hàng, chị nhận thấy găng tay không đúng với màu mà chị đặt. Hành vi mà chị Giang được thực hiện theo Luật Bảo vệ quyền lợi người tiêu dùng?",
+    [
+      {id:"A",text:"Bốc phốt shop lên Facebook"},
+      {id:"B",text:"Chấp nhận sản phẩm"},
+      {id:"C",text:"Yêu cầu thông tin về nội dung giao dịch"},
+      {id:"D",text:"Yêu cầu đổi hàng theo đúng màu đã đặt"}
+    ], ["D"]),
+
+  taoCauDon("B7", 23,
+    "Sau khi mua quyển từ điển Tiếng Anh trên Sendo, anh Tuấn nhận thấy thông tin cá nhân của mình đã bị chia sẻ với các bên Trung tâm Tiếng Anh mà không có sự đồng ý của anh Tuấn. Thực hiện xác định hành vi chia sẻ trên đã vi phạm quyền tiêu dùng nào của anh Tuấn?",
+    [
+      {id:"A",text:"Thỏa thuận các nội dung giao dịch với Sendo"},
+      {id:"B",text:"Được tạo điều kiện lựa chọn môi trường tiêu dùng lành mạnh"},
+      {id:"C",text:"Quyền khác theo quy định của pháp luật"},
+      {id:"D",text:"Được bảo vệ thông tin"}
+    ], ["D"]),
+
+  taoCauDon("B7", 24,
+    "Nhãn hiệu được hiểu là:",
+    [
+      {id:"A",text:"Dấu hiệu dùng để phân biệt hàng hóa, dịch vụ của các tổ chức khác nhau"},
+      {id:"B",text:"Dấu hiệu dùng để phân biệt hàng hóa, dịch vụ của các cá nhân khác nhau"},
+      {id:"C",text:"Dấu hiệu dùng để phân biệt hàng hóa, dịch vụ của các tổ chức, cá nhân khác nhau"},
+      {id:"D",text:"Dấu hiệu dùng để phân biệt hàng hóa của các tổ chức khác nhau"}
+    ], ["C"]),
+
+  taoCauDon("B7", 25,
+    "Shop Quanaoxinh – một cửa hàng bán quần áo trực tuyến trên Lazada đã lấy hình ảnh của một cửa hàng bán quần áo trực tuyến khác mà không xin phép. Thực hiện xác định hành vi trên vi phạm quyền nào?",
+    [
+      {id:"A",text:"Quyền tác giả về bảo vệ sự toàn vẹn của tác phẩm"},
+      {id:"B",text:"Quyền tác giả về sao chép tác phẩm"},
+      {id:"C",text:"Quyền tác giả về phân phối bản sao tác phẩm"},
+      {id:"D",text:"Quyền tác giả về làm tác phẩm phái sinh"}
+    ], ["B"]),
+
+  taoCauDon("B7", 26,
+    "Chị Hoa mua một chiếc điện thoại từ một website thương mại điện tử có tiếng. Sau khi nhận được hàng, chị Hoa phát hiện chiếc điện thoại bị hỏng nút nguồn và không thể khởi động. Chị Hoa đã liên hệ với bộ phận chăm sóc khách hàng nhưng họ từ chối đổi trả với lý do điện thoại hỏng do lỗi của chị Hoa. Quyền mà chị Hoa được thực hiện tiếp theo?",
+    [
+      {id:"A",text:"Mua điện thoại mới"},
+      {id:"B",text:"Đăng tải thông tin lên các diễn đàn để cảnh báo người khác"},
+      {id:"C",text:"Chấp nhận kết quả và không làm gì thêm"},
+      {id:"D",text:"Khiếu nại lên cơ quan có thẩm quyền để bảo vệ quyền lợi của mình"}
+    ], ["D"]),
+
+  taoCauDon("B7", 27,
+    "Sau khi mua quyển từ điển Tiếng Anh trên Sendo, anh Tuấn nhận thấy thông tin cá nhân của mình đã bị chia sẻ với các bên Trung tâm Tiếng Anh mà không có sự đồng ý của anh Tuấn. Theo Nghị định 52/2013/NĐ-CP, anh Tuấn sẽ được thực hiện hành vi nào?",
+    [
+      {id:"A",text:"Chấp nhận vì anh Tuấn đã cung cấp thông tin cho Sendo khi đăng ký tài khoản"},
+      {id:"B",text:"Yêu cầu ngừng chia sẻ thông và bồi thường thiệt hại nếu có"},
+      {id:"C",text:"Yêu cầu ngừng chia sẻ thông tin"},
+      {id:"D",text:"Khởi kiện ra Tòa án"}
+    ], ["B"]),
+
+  taoCauDon("B7", 28,
+    "Khi tham gia giao dịch mua bán hàng hóa trực tuyến, người tiêu dùng phát hiện thông tin nguồn gốc của hàng hóa không rõ ràng. Xác định quyền mà người tiêu dùng yêu cầu người bán đảm bảo?",
+    [
+      {id:"A",text:"Quyền được đảm vệ thông tin"},
+      {id:"B",text:"Quyền được cung cấp thông tin chính xác, đầy đủ về hàng hóa"},
+      {id:"C",text:"Quyền góp ý với người bán hàng"},
+      {id:"D",text:"Quyền được lựa chọn sản phẩm"}
+    ], ["B"]),
+
+  taoCauDon("B7", 29,
+    "Liệt kê nội dung quyền sở hữu với nhãn hiệu?",
+    [
+      {id:"A",text:"Quyền sử dụng; Quyền chuyển quyền"},
+      {id:"B",text:"Quyền chuyển quyền; Quyền định đoạt"},
+      {id:"C",text:"Quyền sử dụng; Quyền định đoạt"},
+      {id:"D",text:"Quyền sử dụng; Quyền chuyển quyền; Quyền định đoạt"}
+    ], ["D"]),
+
+  taoCauDon("B7", 30,
+    "Cửa hàng “Chuyendothethao” trên Shoppe bán quần áo gắn hình ảnh của Nike, Adidas mà không phải là sản phẩm chính hãng. Lựa chọn đối tượng sở hữu trí tuệ mà cửa hàng này vi phạm?",
+    [
+      {id:"A",text:"Quyền tác giá"},
+      {id:"B",text:"Quyền sở hữu trí tuệ"},
+      {id:"C",text:"Quyền liên quan đến quyền tác giả"},
+      {id:"D",text:"Nhãn hiệu"}
+    ], ["D"]),
+
+  taoCauDungSai("B7", 31,
+    "Linh mua áo online, đơn xác nhận chất liệu 100% cotton. Áo giao có nhãn polyester, Linh giữ video mở hàng và đơn. Shop viện dẫn dòng “hàng đã mua không đổi trả” để từ chối xem xét. Xác định đúng hoặc sai cho từng nhận định?",
+    [
+      {text:"Điều khoản không đổi trả không tự loại mọi quyền khiếu nại hợp pháp của Linh về chất liệu.",answer:"Đúng"},
+      {text:"Linh phải bỏ quyền phản ánh vì đã nhận bưu kiện trước khi đọc nhãn áo.",answer:"Sai"},
+      {text:"Màu áo giống ảnh làm nghĩa vụ giao đúng chất liệu đã hoàn thành.",answer:"Sai"},
+      {text:"Linh có thể dùng đơn xác nhận và chứng cứ hàng nhận để yêu cầu xử lý việc giao không đúng mô tả.",answer:"Đúng"}
+    ]),
+
+  taoCauNhieu("B7", 32,
+    "Cùng đặt trà trên một ứng dụng, Hà mua 2 hộp để gia đình sử dụng; Công ty K mua 200 hộp làm hàng bán lại. Khi giao sai loại, cả hai đều muốn xác định tư cách người tiêu dùng. Hai phương án nào phù hợp? (Chọn 2 đáp án)",
+    [
+      {id:"A",text:"Không thể chỉ vì dùng cùng ứng dụng mà xác định K mua để bán lại cũng có tư cách người tiêu dùng như Hà."},
+      {id:"B",text:"Hà có cơ sở thuộc khái niệm người tiêu dùng trong giao dịch đã nêu."},
+      {id:"C",text:"K được xác định là người tiêu dùng chỉ vì số lượng mua lớn hơn Hà."},
+      {id:"D",text:"Hà chỉ là người tiêu dùng nếu thanh toán tiền mặt khi nhận hàng."}
+    ], ["A","B"]),
+
+  taoCauNhieu("B7", 33,
+    "Ứng dụng M yêu cầu khách cung cấp số điện thoại để giao hàng. M tự gộp vào đó việc gửi quảng cáo, nói “không phản hồi sau 3 ngày là đồng ý”, không có sự chấp thuận kiểm chứng được và không có căn cứ hợp pháp khác cho mục đích quảng cáo. Việc nào M cần thực hiện? (Chọn 2 đáp án)",
+    [
+      {id:"A",text:"Thiết kế cách thể hiện, kiểm chứng sự đồng ý phù hợp thay vì chỉ suy từ im lặng."},
+      {id:"B",text:"Cung cấp rõ thông tin về mục đích quảng cáo và căn cứ xử lý tương ứng."},
+      {id:"C",text:"Chỉ thêm câu “tiếp tục sử dụng là tự chịu trách nhiệm” để thay việc xác lập căn cứ xử lý."},
+      {id:"D",text:"Giữ cơ chế mặc định vì nhu cầu giao hàng đã bao gồm mọi hình thức tiếp thị về sau."}
+    ], ["A","B"]),
+
+  taoCauDungSai("B7", 34,
+    "Shop Hoa thu số điện thoại của An để giao hoa, chỉ thông báo mục đích đó. Sau giao hàng, shop bán số này cho bên quảng cáo; An không đồng ý và không có căn cứ xử lý hợp pháp khác cho việc chuyển bán. An nhận nhiều cuộc gọi mời vay tiền. Xác định đúng hoặc sai cho từng nhận định?",
+    [
+      {text:"Shop có thể coi tiền An trả mua hoa là sự chấp thuận cho mọi mục đích dùng dữ liệu.",answer:"Sai"},
+      {text:"Việc An cung cấp số để nhận hoa không tự cho phép shop bán số cho bên quảng cáo.",answer:"Đúng"},
+      {text:"Xóa đơn giao hoa trên ứng dụng làm việc bán số trước đó đương nhiên hợp pháp.",answer:"Sai"},
+      {text:"Khi xem phản ánh, phải đối chiếu mục đích, căn cứ xử lý và việc chuyển cho bên thứ ba.",answer:"Đúng"}
+    ]),
+
+  taoCauNhieu("B7", 35,
+    "Điểm phân biệt quyền tác giả và nhãn hiệu? (Chọn 2 đáp án)",
+    [
+      {id:"A",text:"Nhãn hiệu dùng để phân biệt hàng hóa, dịch vụ của các chủ thể."},
+      {id:"B",text:"Quyền tác giả gắn với tác phẩm văn học, nghệ thuật, khoa học."},
+      {id:"C",text:"Mọi nhãn hiệu chỉ có thể là dấu hiệu nhìn thấy được."},
+      {id:"D",text:"Tên miền tự động thay giấy chứng nhận đăng ký nhãn hiệu."}
+    ], ["A","B"]),
+
+  taoCauGhep("B7", 36,
+    "Ghép đối tượng và việc khai thác vào nhóm quyền phù hợp?",
+    [
+      {left:"Cho người khác dùng nhãn hiệu theo hợp đồng vẫn giữ sở hữu",right:"Chuyển quyền sử dụng nhãn hiệu"},
+      {left:"Sử dụng dấu hiệu đã được bảo hộ để phân biệt hàng",right:"Quyền đối với nhãn hiệu"},
+      {left:"Sao chép ảnh sáng tạo được bảo hộ",right:"Quyền tài sản thuộc quyền tác giả"}
+    ]),
+
+  taoCauNhieu("B7", 37,
+    "Shop B tải nguyên ảnh sản phẩm đang được bảo hộ của nhiếp ảnh gia A, đưa vào banner bán hàng. A chưa cho phép, không có ngoại lệ áp dụng; B chỉ thêm dòng “ảnh của A” dưới banner. Nhận định nào đúng? (Chọn 2 đáp án)",
+    [
+      {id:"A",text:"Việc ghi tên A chưa thay được sự cho phép đối với quyền sao chép trong tình huống."},
+      {id:"B",text:"A có cơ sở xem xét hành vi sử dụng bản sao để bảo vệ quyền tài sản đối với tác phẩm."},
+      {id:"C",text:"Dòng ghi tên làm B tự có quyền khai thác ảnh trong mọi quảng cáo thương mại."},
+      {id:"D",text:"B tải ảnh từ Internet nên không cần xác định tác giả, chủ sở hữu hoặc căn cứ sử dụng."}
+    ], ["A","B"]),
+
+  taoCauDungSai("B7", 38,
+    "Trang Sách M sao chép toàn bộ sách điện tử đang được bảo hộ để phát hành, xóa tên tác giả trên trang đầu. Không có sự cho phép hay ngoại lệ áp dụng. M nói phát miễn phí nên không cần gỡ. Xác định đúng hoặc sai cho từng nhận định?",
+    [
+      {text:"Chỉ cần khôi phục tên tác giả thì M đương nhiên được tiếp tục phát hành bản sao không phép.",answer:"Sai"},
+      {text:"Hành vi sao chép cần được đối chiếu quyền tài sản của chủ thể quyền.",answer:"Đúng"},
+      {text:"Việc xóa tên tác giả cần được xem xét riêng về quyền nhân thân.",answer:"Đúng"},
+      {text:"Phát miễn phí tự miễn mọi yêu cầu về quyền sao chép trong tình huống này.",answer:"Sai"}
+    ]),
+
+  taoCauDungSai("B7", 39,
+    "Công ty Trà An là chủ nhãn hiệu đã được bảo hộ, cho B sử dụng nhãn hiệu trên trà trong 12 tháng tại Việt Nam, không chuyển nhượng quyền sở hữu. B định đăng bán cà phê gắn nhãn hiệu đó và nói giấy phép dùng trà đã bao gồm cà phê. Xác định đúng hoặc sai cho từng nhận định?",
+    [
+      {text:"Hợp đồng cho sử dụng theo dữ kiện không tự làm B thành chủ sở hữu nhãn hiệu.",answer:"Đúng"},
+      {text:"An mất quyền sở hữu nhãn hiệu ngay khi B bắt đầu sử dụng theo hợp đồng.",answer:"Sai"},
+      {text:"Được dùng nhãn hiệu trên trà đủ cho B mở rộng sang cà phê không cần căn cứ khác.",answer:"Sai"},
+      {text:"Cần đối chiếu phạm vi sản phẩm, thời hạn và điều kiện hợp đồng trước khi B dùng cho cà phê.",answer:"Đúng"}
+    ]),
+
+  taoCauNhieu("B7", 40,
+    "Ứng dụng hiển thị giá 300.000 đồng và miễn phí giao hàng. Sau khi người mua đã xác nhận giao dịch, shop yêu cầu thêm 50.000 đồng phí đóng gói chưa từng thông báo, không có căn cứ thu thêm. Cách xử lý nào phù hợp?",
+    [
+      {id:"A",text:"Yêu cầu shop làm rõ căn cứ khoản phí và đối chiếu thông tin giá đã cung cấp khi giao kết."},
+      {id:"B",text:"Giá trên ứng dụng chỉ để tham khảo nên không thể dùng làm chứng cứ nội dung giao dịch."},
+      {id:"C",text:"Phải trả phí chỉ vì shop tự đặt tên là phí đóng gói sau xác nhận."},
+      {id:"D",text:"Lưu màn hình giá, miễn phí giao hàng và đơn xác nhận để phản ánh khoản thu thêm."}
+    ], ["A","D"]),
+
+  taoCauDungSai("B7", 41,
+    "Phân biệt quyền nhân thân và quyền tài sản của tác giả. Xác định đúng hoặc sai cho từng nhận định:",
+    [
+      {text:"Quyền sao chép là quyền tài sản.",answer:"Đúng"},
+      {text:"Mọi quyền nhân thân đều là quyền sao chép.",answer:"Sai"},
+      {text:"Công khai tác phẩm đồng nghĩa với việc từ bỏ toàn bộ quyền.",answer:"Sai"},
+      {text:"Quyền được nêu tên trên tác phẩm là quyền nhân thân.",answer:"Đúng"}
+    ]),
+
+  taoCauDien("B7", 42,
+    "Điền từ vào chỗ trống với nhận định sau:\nQuyền đứng tên thuộc nhóm (1) ...; quyền sao chép thuộc nhóm (2) ...",
+    [
+      ["Quyền nhân thân"],
+      ["Quyền tài sản"]
+    ]),
+
+  taoCauDungSai("B7", 43,
+    "Xác định đúng hoặc sai cho từng nhận định:",
+    [
+      {text:"Việc sao chép phải được xem xét đối chiếu với quyền tài sản của chủ thể quyền.",answer:"Đúng"},
+      {text:"Việc xóa tên tác giả phải được xem xét theo quyền nhân thân.",answer:"Đúng"},
+      {text:"Phát miễn phí các bản sao thì được miễn mọi yêu cầu về quyền sao chép trong tình huống này.",answer:"Sai"},
+      {text:"Khôi phục tên tác giả tự động cho phép M tiếp tục phân phối các bản sao không được phép.",answer:"Sai"}
+    ]),
+
+  taoCauDungSai("B7", 44,
+    "Minh tự chụp, sáng tạo và lưu bộ ảnh sản phẩm gốc, chưa đăng ký quyền tác giả. Shop Q lấy bộ ảnh đã được bảo hộ để quảng cáo, không được phép và không thuộc ngoại lệ, rồi từ chối phản ánh vì Minh chưa có giấy chứng nhận đăng ký. Xác định đúng hoặc sai cho từng nhận định:",
+    [
+      {text:"Minh nên lưu tệp gốc, thời điểm tạo và chứng cứ sao chép để làm căn cứ bảo vệ quyền.",answer:"Đúng"},
+      {text:"Minh chỉ có thể yêu cầu Q dừng dùng ảnh sau khi Q đồng ý công nhận mình là tác giả.",answer:"Sai"},
+      {text:"Đăng ảnh công khai làm mọi shop được mặc nhiên sao chép thương mại.",answer:"Sai"},
+      {text:"Không đăng ký không tự làm Minh mất quyền tác giả đã phát sinh từ sáng tạo và định hình.",answer:"Đúng"}
+    ])
+];
+
+
+// -------------------------
+// BÀI 8
+// -------------------------
+
+const DATA_BAI_8 = [
+
+  taoCauDon("B8", 1,
+    "Tội phạm được biết là hành vi vi phạm quy định pháp luật nào?",
+    [
+      {id:"A",text:"Lao động"},
+      {id:"B",text:"Hành chính"},
+      {id:"C",text:"Dân sự"},
+      {id:"D",text:"Hình sự"}
+    ], ["D"]),
+
+  taoCauDon("B8", 2,
+    "Vi phạm hành chính được hiểu là",
+    [
+      {id:"A",text:"Vi phạm hành chính là hành vi có lỗi do cá nhân, tổ chức thực hiện, vi phạm quy định của pháp luật dân sự và theo quy định của pháp luật phải bị xử phạt vi phạm"},
+      {id:"B",text:"Vi phạm hành chính là hành vi có lỗi do cá nhân, tổ chức thực hiện, vi phạm quy định của pháp luật hình sự và theo quy định của pháp luật phải bị xử phạt vi phạm"},
+      {id:"C",text:"Vi phạm hành chính là hành vi có lỗi do cá nhân, tổ chức thực hiện, vi phạm kỷ luật và bị xử lý"},
+      {id:"D",text:"Vi phạm hành chính là hành vi có lỗi do cá nhân, tổ chức thực hiện, vi phạm quy định của pháp luật hành chính và theo quy định của pháp luật phải bị xử phạt vi phạm"}
+    ], ["D"]),
+
+  taoCauDon("B8", 3,
+    "Tội phạm được hiểu là:",
+    [
+      {id:"A",text:"Hành vi nguy hiểm cho xã hội do người có năng lực trách nhiệm hình sự hoặc pháp nhân thương mại thực hiện một cách cố ý hoặc vô ý, xâm phạm các quy định của Bộ luật Hình sự"},
+      {id:"B",text:"Hành vi do người có năng lực trách nhiệm hình sự hoặc pháp nhân thương mại thực hiện một cách cố ý hoặc vô ý, xâm phạm các quy định của Bộ luật Hình sự"},
+      {id:"C",text:"Hành vi nguy hiểm cho xã hội xâm phạm các quy định của Bộ luật Hình sự"},
+      {id:"D",text:"Hành vi nguy hiểm cho xã hội do người có năng lực trách nhiệm hình sự hoặc pháp nhân thương mại thực hiện"}
+    ], ["A"]),
+
+  taoCauDon("B8", 4,
+    "Nguyễn Văn An và anh Lê Văn Bình là bạn bè chơi thân thiết với nhau. Mỗi lần Bình sử dụng điện thoại vào phần mềm Internet Banking để thực hiện các giao dịch ngân hàng, An để ý và nhớ được mật khẩu của Bình. Ngày 01/01/2023, do cần tiền để chi tiêu, An đã nói dối anh Bình cho mượn điện thoại để liên hệ với người thân. Sau đó An đã nhập mật khẩu vào phần mềm và chuyển số tiền 10 triệu đồng từ tài khoản của anh Bình sang tài khoản của chị Cúc (sau đó nhờ chị Cúc rút tiền để đưa cho mình). Sau khi chuyển xong, An đã xóa các tin nhắn liên quan đến việc chuyển tiền. Thực hiện xác định hành vi vi phạm pháp luật trong tình huống trên?",
+    [
+      {id:"A",text:"An nói dối Bình để mượn điện thoại"},
+      {id:"B",text:"An nói dối Bình cho mượn điện thoại để nhập mật khẩu và chuyển 10 triệu đồng từ tài khoản Bình sang chị Cúc"},
+      {id:"C",text:"Chị Cúc rút tiền đưa cho An"},
+      {id:"D",text:"Cả B và C"}
+    ], ["B"]),
+
+  taoCauDon("B8", 5,
+    "Xác định hình thức xử lý vi phạm hành chính khi vi phạm về quyền lợi người tiêu dùng trong thương mại điện tử?",
+    [
+      {id:"A",text:"Buộc nộp lại số lợi bất hợp pháp"},
+      {id:"B",text:"Phạt tiền"},
+      {id:"C",text:"Cảnh cáo"},
+      {id:"D",text:"Buộc thu hồi tên miền"}
+    ], ["B"]),
+
+  taoCauDon("B8", 6,
+    "Chị Dương bán hàng trên sàn thương mại điện tử Shopee đã cung cấp thông tin sản phẩm không đúng với thực tế và gây hiểu lầm cho người tiêu dùng. Thực hiện xác định cơ quan áp dụng hình thức xử phạt hành vi vi phạm hành chính trên?",
+    [
+      {id:"A",text:"Cơ quan thi hành án"},
+      {id:"B",text:"Viện kiểm sát"},
+      {id:"C",text:"Cơ quan quản lý hành chính nhà nước"},
+      {id:"D",text:"Tòa án"}
+    ], ["C"]),
+
+  taoCauDon("B8", 7,
+    "Công ty TNHH Thái Dương ký hợp đồng điện tử về mua bán hoa tươi với chị Nhung, sau đó Công ty Thái Dương tự ý thay đổi các điều khoản trong hợp đồng mà không thông báo cho chị Nhung. Thực hiện xác định hành vi này vi phạm quy định pháp luật nào trong giao kết hợp đồng thương mại điện tử?",
+    [
+      {id:"A",text:"Cảnh cáo"},
+      {id:"B",text:"Tước quyền sử dụng giấy phép kinh doanh"},
+      {id:"C",text:"Phạt tiền"},
+      {id:"D",text:"Buộc sửa đổi lại hợp đồng đã giao kết hoặc buộc sửa đổi hợp đồng theo mẫu, điều kiện giao dịch chung theo đúng quy định"}
+    ], ["D"]),
+
+  taoCauDon("B8", 8,
+    "Doanh nghiệp Hà Thuận bán hàng trên sàn thương mại điện tử và tự ý đăng tải các sản phẩm giả mạo thương hiệu nổi tiếng để thu hút khách hàng. Thực hiện xác định biện pháp khắc phục hậu quả có thể áp dụng đối với hành vi vi phạm trên?",
+    [
+      {id:"A",text:"Đình chỉ hoạt động có thời hạn"},
+      {id:"B",text:"Cảnh cáo"},
+      {id:"C",text:"Buộc tiêu hủy hàng hóa"},
+      {id:"D",text:"Phạt tiền"}
+    ], ["C"]),
+
+  taoCauDon("B8", 9,
+    "Website Bếp Gọn hiển thị tổng số tiền phải trả là 850.000 đồng. Sau khi khách đã xác nhận và thanh toán đơn hàng, cửa hàng mới gửi email thông báo khách phải trả thêm 50.000 đồng phí đóng gói bắt buộc. Khoản phí này chưa được thông báo ở bất kỳ bước nào trước đó.\nVì sao email gửi sau khi thanh toán không thay thế được việc thông báo khoản phí trước khi khách xác nhận đơn hàng?",
+    [
+      {id:"A",text:"Vì khách cần biết khoản phí bắt buộc trước khi quyết định mua để xác định tổng số tiền phải trả"},
+      {id:"B",text:"Vì thông tin về chi phí chỉ có giá trị khi được gửi kèm hóa đơn"},
+      {id:"C",text:"Vì nghĩa vụ thông báo chi phí chỉ áp dụng cho phí giao hàng"},
+      {id:"D",text:"Vì mọi khoản phí đóng gói trong giao dịch trực tuyến đều bị cấm"}
+    ], ["A"]),
+
+  taoCauDon("B8", 10,
+    "Công ty Chợ Nông Sản Việt chuẩn bị vận hành ứng dụng cho các hợp tác xã đăng ký tài khoản, đăng sản phẩm và nhận đơn trực tuyến. Mỗi hợp tác xã tự quyết định giá và đứng tên bán hàng. Công ty dự định chỉ làm thủ tục thông báo vì không trực tiếp bán nông sản.\nBộ phận pháp chế nên đề xuất phương án nào?",
+    [
+      {id:"A",text:"Vận hành trước và chỉ đăng ký sau khi ứng dụng phát sinh đơn hàng đầu tiên"},
+      {id:"B",text:"Để từng hợp tác xã thông báo gian hàng, công ty không cần làm thủ tục cho ứng dụng"},
+      {id:"C",text:"Đăng ký nền tảng trước khi vận hành vì ứng dụng cho các hợp tác xã bán hàng trên đó"},
+      {id:"D",text:"Thông báo trước khi vận hành vì công ty không trực tiếp bán hàng"}
+    ], ["C"]),
+
+  taoCauDon("B8", 11,
+    "Mạng xã hội Video Phố đã ẩn một phiên livestream bán đồ gia dụng khỏi trang công khai. Hai tháng sau, bộ phận kỹ thuật đề xuất xóa toàn bộ bản ghi hình ảnh và âm thanh vì phiên phát không còn xuất hiện trên ứng dụng.\nChủ quản Video Phố nên xử lý đề xuất này thế nào?",
+    [
+      {id:"A",text:"Chỉ lưu hình ảnh, xóa âm thanh vì phiên phát đã bị ẩn"},
+      {id:"B",text:"Xóa bản ghi và chỉ giữ danh sách đơn hàng phát sinh trong phiên"},
+      {id:"C",text:"Chỉ lưu bản ghi nếu đã có người mua gửi khiếu nại"},
+      {id:"D",text:"Giữ bản ghi hình ảnh, âm thanh và bảo đảm khả năng truy cập ít nhất 1 năm từ thời điểm bắt đầu truyền phát"}
+    ], ["D"]),
+
+  taoCauDon("B8", 12,
+    "Ứng dụng Đặt Vé Nhanh gửi thông báo xin phép dùng lịch sử mua vé để cá nhân hóa quảng cáo. Thông báo nêu: “Nếu không phản hồi trong 48 giờ, hệ thống sẽ ghi nhận quý khách đã đồng ý”. Với mục đích này, ứng dụng cần sự đồng ý của khách hàng và không thuộc trường hợp luật cho phép xử lý mà không cần sự đồng ý.\nỨng dụng nên sửa quy trình như thế nào?",
+    [
+      {id:"A",text:"Kéo dài thời hạn phản hồi lên 7 ngày rồi ghi nhận đồng ý với người không trả lời"},
+      {id:"B",text:"Chỉ ghi nhận đồng ý khi khách thể hiện sự đồng ý rõ ràng, có thể kiểm chứng đối với mục đích quảng cáo"},
+      {id:"C",text:"Ghi nhận đồng ý nếu khách đã mở thông báo nhưng không chọn từ chối"},
+      {id:"D",text:"Ghi nhận đồng ý nếu khách tiếp tục dùng ứng dụng để mua vé"}
+    ], ["B"]),
+
+  taoCauDon("B8", 13,
+    "Công ty Sách Mở mã hóa tệp chứa tên, số điện thoại và lịch sử mua hàng của khách. Công ty vẫn giữ khóa để giải mã khi cần. Trước khi gửi tệp cho một đối tác phân tích, nhân viên đề nghị bỏ bước rà soát nghĩa vụ bảo vệ dữ liệu vì đối tác không thể đọc tệp ngay.\nBộ phận pháp chế nên kết luận thế nào?",
+    [
+      {id:"A",text:"Tệp chỉ trở lại là dữ liệu cá nhân sau khi đối tác giải mã"},
+      {id:"B",text:"Có thể bỏ bước rà soát vì dữ liệu không hiển thị dưới dạng đọc được"},
+      {id:"C",text:"Chỉ cần rà soát nếu công ty gửi khóa giải mã trong cùng email với tệp"},
+      {id:"D",text:"Tệp đã mã hóa vẫn là dữ liệu cá nhân; công ty phải rà soát căn cứ và nghĩa vụ áp dụng trước khi chuyển giao"}
+    ], ["D"]),
+
+  taoCauDon("B8", 14,
+    "Công ty nước ngoài Urban Carry vận hành website urbancarry.vn, cho phép khách tại Việt Nam đặt mua va li trực tuyến và chọn địa chỉ giao hàng tại Việt Nam. Máy chủ đặt ở nước ngoài. Khi rà soát kế hoạch kinh doanh, nhân viên cho rằng chỉ cần căn cứ vào vị trí máy chủ là có thể loại website khỏi phạm vi điều chỉnh của pháp luật thương mại điện tử Việt Nam.\nBộ phận pháp chế nên đánh giá thế nào?",
+    [
+      {id:"A",text:"Website có dấu hiệu là nền tảng thương mại điện tử nước ngoài hoạt động tại Việt Nam vì dùng tên miền .vn và có chức năng đặt hàng trực tuyến; vị trí máy chủ không loại trừ việc áp dụng pháp luật Việt Nam"},
+      {id:"B",text:"Website nằm ngoài phạm vi điều chỉnh vì dữ liệu đặt hàng được xử lý trên máy chủ ở nước ngoài"},
+      {id:"C",text:"Website chỉ thuộc phạm vi điều chỉnh nếu công ty có kho hàng riêng tại Việt Nam"},
+      {id:"D",text:"Website chỉ thuộc phạm vi điều chỉnh khi công ty cho doanh nghiệp Việt Nam mở gian hàng trên đó"}
+    ], ["A"]),
+
+  taoCauDon("B8", 15,
+    "Anh Dũng đặt mua máy ảnh qua một trang bán hàng trực tuyến và chuyển 8 triệu đồng tiền đặt cọc. Trước khi nhận tiền, người bán gửi ảnh kho hàng và giấy tờ mang tên một cửa hàng máy ảnh. Sau đó, anh Dũng liên hệ với cửa hàng này và được xác nhận rằng trang bán hàng không thuộc cửa hàng, còn ảnh kho hàng đã bị sao chép. Tài khoản nhận tiền cũng chặn liên lạc ngay sau khi anh chuyển khoản.\nAnh Dũng nên làm gì trước các dấu hiệu trên?",
+    [
+      {id:"A",text:"Lưu tin nhắn, chứng từ chuyển tiền và tố giác vụ việc"},
+      {id:"B",text:"Coi việc tài khoản chặn liên lạc là đủ để kết luận có tội"},
+      {id:"C",text:"Chờ thêm vì chỉ có căn cứ xem xét việc chậm giao hàng"},
+      {id:"D",text:"Chỉ yêu cầu trang bán hàng hoàn cọc theo thỏa thuận"}
+    ], ["A"]),
+
+  taoCauDon("B8", 16,
+    "Xác định bản chất của hành vi vi phạm hành chính?",
+    [
+      {id:"A",text:"Hành vi vi phạm pháp luật về hình sự"},
+      {id:"B",text:"Hành vi vi phạm pháp luật về quản lý nhà nước"},
+      {id:"C",text:"Hành vi vi phạm pháp luật về dân sự"},
+      {id:"D",text:"Hành vi vi phạm pháp luật về tội phạm"}
+    ], ["B"]),
+
+  taoCauDon("B8", 17,
+    "Chị Dương bán hàng trên sàn thương mại điện tử Shopee đã cung cấp thông tin sản phẩm không đúng với thực tế và gây hiểu lầm cho người tiêu dùng. Thực hiện xác định hình thức xử phạt chính đối với hành vi vi phạm hành chính trên?",
+    [
+      {id:"A",text:"Đình chỉ hoạt động"},
+      {id:"B",text:"Buộc tiêu hủy hàng hóa"},
+      {id:"C",text:"Buộc cải chính thông tin"},
+      {id:"D",text:"Phạt tiền"}
+    ], ["D"]),
+
+  taoCauDon("B8", 18,
+    "Chị Ngân là người có ảnh hưởng trong lĩnh vực chăm sóc da. Nhãn hàng Mộc Sương trả phí để chị thực hiện video giới thiệu kem dưỡng. Chị cũng gắn đường dẫn tiếp thị liên kết dưới video. Bản dựng mở đầu bằng lời giới thiệu đây là “chia sẻ cá nhân”, không đề cập khoản tài trợ.\nTrước khi đăng video, chị Ngân cần điều chỉnh nội dung nào?",
+    [
+      {id:"A",text:"Giữ nguyên vì việc có gắn đường dẫn tiếp thị đã thay thế thông báo về tài trợ"},
+      {id:"B",text:"Chỉ thông báo về tài trợ cho những người đã mua hàng qua đường dẫn"},
+      {id:"C",text:"Chờ video có lượt mua đầu tiên rồi mới bổ sung thông tin về tài trợ"},
+      {id:"D",text:"Thông báo trước cho người tiêu dùng rằng chị được nhãn hàng tài trợ để giới thiệu sản phẩm"}
+    ], ["D"]),
+
+  taoCauDon("B8", 19,
+    "Nghĩa vụ bồi thường cho bên bị thiệt hại do vi phạm hợp đồng mua bán hàng hóa trực tuyến thuộc loại trách nhiệm pháp lý nào?",
+    [
+      {id:"A",text:"Trách nhiệm hành chính"},
+      {id:"B",text:"Trách nhiệm dân sự"},
+      {id:"C",text:"Trách nhiệm hình sự"},
+      {id:"D",text:"Trách nhiệm kỷ luật"}
+    ], ["B"]),
+
+  taoCauDon("B8", 20,
+    "Xác định tội danh liên quan đến thương mại điện tử được quy định tại luật nào?",
+    [
+      {id:"A",text:"Bộ luật Hình sự 2015"},
+      {id:"B",text:"Bộ luật Dân sự 2015"},
+      {id:"C",text:"Luật Giao dịch điện tử 2005"},
+      {id:"D",text:"Luật Thương mại 2005"}
+    ], ["A"]),
+
+  taoCauDon("B8", 21,
+    "Nguyễn Văn An và anh Lê Văn Bình là bạn bè chơi thân thiết với nhau. Mỗi lần Bình sử dụng điện thoại vào phần mềm Internet Banking để thực hiện các giao dịch ngân hàng, An để ý và nhớ được mật khẩu của Bình. Ngày 01/01/2023, do cần tiền để chi tiêu, An đã nói dối anh Bình cho mượn điện thoại để liên hệ với người thân. Sau đó An đã nhập mật khẩu vào phần mềm và chuyển số tiền 10 triệu đồng từ tài khoản của anh Bình sang tài khoản của chị Cúc (sau đó nhờ chị Cúc rút tiền để đưa cho mình). Sau khi chuyển xong, An đã xóa các tin nhắn liên quan đến việc chuyển tiền. Thực hiện xác định cơ quan áp dụng hình phạt đối với anh An?",
+    [
+      {id:"A",text:"Công an"},
+      {id:"B",text:"Viện kiểm sát"},
+      {id:"C",text:"Tòa án"},
+      {id:"D",text:"Cơ quan thi hành án"}
+    ], ["C"]),
+
+  taoCauDon("B8", 22,
+    "Trước đợt khuyến mại, cửa hàng Nhịp Sống Số thuê một nhóm người chưa từng mua hàng đăng nhận xét 5 sao với nội dung “đã mua và dùng tốt”. Cửa hàng cho rằng việc này không ảnh hưởng đến khách vì thông số kỹ thuật trên trang sản phẩm đều đúng.\nNhận định nào phù hợp nhất với tình huống?",
+    [
+      {id:"A",text:"Có thể tiếp tục hiển thị nếu cửa hàng không dùng các đánh giá này trong quảng cáo trả phí"},
+      {id:"B",text:"Chỉ phát sinh vấn đề nếu cửa hàng sao chép đánh giá từ một gian hàng khác"},
+      {id:"C",text:"Cửa hàng có thể giữ các đánh giá nếu giá bán và thông số sản phẩm đều đúng"},
+      {id:"D",text:"Việc tạo đánh giá giả dưới danh nghĩa người đã mua hàng có thể lừa dối khách về trải nghiệm thực tế và uy tín của gian hàng"}
+    ], ["D"]),
+
+  taoCauDon("B8", 23,
+    "Xác định hành vi vi phạm pháp luật trong thương mại điện tử có thể xâm hại quy định pháp luật nào?",
+    [
+      {id:"A",text:"Pháp luật về hành chính và hình sự"},
+      {id:"B",text:"Pháp luật về hành chính"},
+      {id:"C",text:"Pháp luật về hành chính hoặc hình sự"},
+      {id:"D",text:"Pháp luật về hình sự"}
+    ], ["C"])
+
+];
+
+
+// Đưa dữ liệu Bài 7 và Bài 8 vào ngân hàng câu hỏi
+QUESTIONS.push(...DATA_BAI_7, ...DATA_BAI_8);
+
+// Cập nhật danh sách bài học
+renderLessonList();
+
+// =====================================================
+// KẾT THÚC CHƯƠNG TRÌNH
+// =====================================================
+
+</script>
+</body>
+</html>
