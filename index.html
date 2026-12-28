@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ôn Tập Trắc Nghiệm - Pháp Luật Thương Mại Điện Tử (Bài 1)</title>
+  <title>Ôn Tập Trắc Nghiệm - Pháp Luật Thương Mại Điện Tử</title>
   <style>
     :root {
       --primary: #2563eb;
@@ -230,7 +230,46 @@
       border: 2px solid var(--border);
     }
     .btn-outline:hover { background: #f1f5f9; }
+    .btn-sm { padding: 6px 12px; font-size: 0.82rem; }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Question List (Palette) */
+    .palette-box {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .palette-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+      gap: 8px;
+    }
+    .palette-btn {
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .palette-btn:hover { border-color: var(--primary); }
+    .palette-btn.answered { background: #e0e7ff; border-color: #818cf8; color: #312e81; }
+    .palette-btn.correct { background: var(--success); border-color: var(--success); color: #fff; }
+    .palette-btn.wrong { background: var(--error); border-color: var(--error); color: #fff; }
+    .palette-btn.current { outline: 3px solid var(--primary); outline-offset: 1px; }
 
     /* Result Screen */
     .score-circle {
@@ -264,7 +303,7 @@
   <div class="container">
     <header>
       <h1>Ôn Tập Trắc Nghiệm: Pháp Luật TMĐT</h1>
-      <p>Đầy đủ 45 câu Bài 1 (1 đáp án, nhiều đáp án, ghép nối, điền từ)</p>
+      <p>Ôn tập theo bài, tráo đổi thứ tự câu hỏi và danh sách câu hỏi trực quan</p>
     </header>
 
     <!-- HOME SCREEN -->
@@ -274,27 +313,15 @@
         <label for="shuffle-toggle">Tráo đổi thứ tự câu hỏi khi bắt đầu</label>
       </div>
 
-      <h2 style="font-size: 1.1rem; margin-bottom: 8px;">Chọn chế độ ôn tập:</h2>
+      <h2 style="font-size: 1.1rem; margin-bottom: 8px;">Chọn bài ôn tập:</h2>
       <div class="mode-grid">
         <div class="mode-card" onclick="startQuiz('all')">
           <h3>Ôn tất cả (45 câu)</h3>
-          <p>Toàn bộ câu hỏi của Bài 1 theo đúng các dạng bài.</p>
+          <p>Toàn bộ câu hỏi hiện có.</p>
         </div>
         <div class="mode-card" onclick="startQuiz('bai1')">
-          <h3>Ôn theo bài: Bài 1</h3>
-          <p>Tập trung vào toàn bộ 45 câu hỏi của Bài 1.</p>
-        </div>
-        <div class="mode-card" onclick="startQuiz('single')">
-          <h3>Dạng 1 đáp án (30 câu)</h3>
-          <p>Từ Câu 1 đến Câu 30.</p>
-        </div>
-        <div class="mode-card" onclick="startQuiz('multi')">
-          <h3>Dạng nhiều đáp án (12 câu)</h3>
-          <p>Các câu chọn 2 phương án đúng nhất.</p>
-        </div>
-        <div class="mode-card" onclick="startQuiz('special')">
-          <h3>Ghép nối & Điền từ (3 câu)</h3>
-          <p>Câu 33, Câu 40 và Câu 41.</p>
+          <h3>Bài 1 (45 câu)</h3>
+          <p>Ôn tập đầy đủ 45 câu hỏi của Bài 1.</p>
         </div>
       </div>
     </div>
@@ -303,7 +330,10 @@
     <div id="quiz-screen" class="screen">
       <div class="quiz-meta">
         <span id="progress-text">Câu 1 / 45</span>
-        <span class="badge" id="q-type-badge">Trắc nghiệm 1 đáp án</span>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span class="badge" id="q-type-badge">Trắc nghiệm 1 đáp án</span>
+          <button class="btn btn-outline btn-sm" onclick="shuffleCurrentQuiz()">🔀 Tráo đổi câu hỏi</button>
+        </div>
       </div>
       <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
 
@@ -320,6 +350,17 @@
           <button class="btn btn-success" id="btn-check" onclick="checkAnswer()">Kiểm tra đáp án</button>
           <button class="btn btn-primary" id="btn-next" onclick="nextQuestion()">Câu tiếp →</button>
         </div>
+      </div>
+
+      <!-- DANH SÁCH CÂU HỎI -->
+      <div class="palette-box">
+        <div class="palette-title">
+          <span>Danh sách câu hỏi</span>
+          <span style="font-size:0.8rem; color:var(--muted); font-weight:normal;">
+            Xanh lá: Đúng | Đỏ: Sai | Tím nhạt: Đã chọn
+          </span>
+        </div>
+        <div class="palette-grid" id="question-palette"></div>
       </div>
     </div>
 
@@ -341,7 +382,7 @@
 
   <script>
     // Dữ liệu 45 câu hỏi Bài 1
-    // Bạn có thể chỉnh sửa trực tiếp thuộc tính "answer" nếu muốn đối chiếu lại với bản bôi vàng gốc
+    // Sau này nếu có thêm Bài 2, bạn chỉ cần thêm câu hỏi với lesson: 'bai2'
     const ALL_QUESTIONS = [
       { id: 1, lesson: 'bai1', type: 'single', q: 'Câu 1: Pháp luật thương mại điện tử điều chỉnh hoạt động nào?', options: ['A. Hoạt động thương mại', 'B. Hoạt động mua bán hàng hóa điện tử', 'C. Hoạt động cung ứng dịch vụ', 'D. Hoạt động thương mại điện tử'], answer: [3] },
       { id: 2, lesson: 'bai1', type: 'single', q: 'Câu 2: Đối chiếu đâu không phải là đặc điểm của pháp luật thương mại điện tử?', options: ['A. Điều chỉnh quan hệ xã hội liên quan', 'B. Do nhà nước ban hành hoặc thừa nhận', 'C. Có tính chất bắt buộc chung', 'D. Không được Nhà nước đảm bảo bằng sức mạnh cưỡng chế'], answer: [3] },
@@ -373,12 +414,8 @@
       { id: 28, lesson: 'bai1', type: 'single', q: 'Câu 28: Nghĩa vụ của chủ thể khi tham gia quan hệ pháp luật thương mại điện tử được hiểu là gì?', options: ['A. Yêu cầu bên kia thực hiện công việc của mình', 'B. Khả năng xử sự của chủ thể trong khuôn khổ pháp luật', 'C. Cách xử sự bắt buộc mà chủ thể buộc phải thực hiện', 'D. Yêu cầu cơ quan nhà nước có thẩm quyền can thiệp khi có vi phạm'], answer: [2] },
       { id: 29, lesson: 'bai1', type: 'single', q: 'Câu 29: Công ty TNHH Ánh Sáng đặt mua 100 tấn cà phê với giá 30 triệu đồng/tấn của Doanh nghiệp tư nhân Hà Nam... Lựa chọn đối tượng của quan hệ pháp luật thương mại điện tử trên?', options: ['A. Mối quan hệ làm ăn', 'B. Cà phê', 'C. Lợi nhuận', 'D. Ràng buộc giữa hai bên'], answer: [1] },
       { id: 30, lesson: 'bai1', type: 'single', q: 'Câu 30: Lựa chọn đặc điểm của nội dung của mối quan hệ mua bán hàng hóa qua website thương mại điện tử: Shopee, Tiki, Lazada...?', options: ['A. Chỉ một bên mang quyền', 'B. Mua bán hàng hóa', 'C. Chỉ một bên mang nghĩa vụ', 'D. Các bên mang quyền và nghĩa vụ'], answer: [3] },
-
-      // Multi choice
       { id: 31, lesson: 'bai1', type: 'multi', q: 'Câu 31: Phân biệt phạm vi của pháp luật thương mại điện tử?', hint: 'Sinh viên chọn 2 phương án đúng nhất.', options: ['A. Điều chỉnh quan hệ phát sinh trong hoạt động thương mại bằng phương tiện điện tử.', 'B. Có liên hệ với quy định về hợp đồng và bảo vệ người tiêu dùng.', 'C. Chỉ áp dụng khi mọi bên đều là doanh nghiệp.', 'D. Chỉ điều chỉnh mua bán thiết bị điện tử.'], answer: [0, 1] },
       { id: 32, lesson: 'bai1', type: 'multi', q: 'Câu 32: Trong đơn mua 2 máy in, bên bán phải giao đúng mẫu và bên mua phải trả tiền. Chọn các nhận định đúng.', hint: 'Sinh viên chọn 2 phương án đúng nhất.', options: ['A. Bản thân nút đặt hàng là một bên chủ thể.', 'B. Người mua là khách thể của quan hệ.', 'C. Nghĩa vụ trả tiền thuộc nội dung quan hệ pháp luật.', 'D. Quyền nhận đúng mẫu thuộc nội dung quan hệ pháp luật.'], answer: [2, 3] },
-
-      // Matching
       {
         id: 33, lesson: 'bai1', type: 'matching',
         q: 'Câu 33: Ghép khái niệm với nội dung phù hợp.',
@@ -390,23 +427,18 @@
           { left: '4. Nguồn của pháp luật thương mại điện tử', right: 'Các văn bản quy phạm pháp luật và nguồn pháp luật liên quan (quốc gia và quốc tế).' }
         ]
       },
-
       { id: 34, lesson: 'bai1', type: 'multi', q: 'Câu 34: Lan cho rằng khi đã có Luật Thương mại điện tử thì không cần áp dụng Bộ luật Dân sự khi xem xét hiệu lực hợp đồng. Nhận định nào sau đây là đúng?', hint: 'Sinh viên chọn 2 phương án đúng nhất.', options: ['A. Cần kết hợp luật chuyên ngành với luật chung phù hợp.', 'B. Bộ luật Dân sự vẫn cung cấp căn cứ về đại diện và hiệu lực.', 'C. Chỉ quy định dùng để giải quyết hợp đồng.', 'D. Luật Thương mại điện tử loại bỏ mọi quy định về hợp đồng dân sự.'], answer: [0, 1] },
       { id: 35, lesson: 'bai1', type: 'multi', q: 'Câu 35: Một bên khách hàng nước ngoài viện dẫn bản án tải trên mạng như án lệ để bỏ qua quy định trực tiếp áp dụng. Xác định các nhận định nào sau đây là đúng?', hint: 'Sinh viên chọn 2 phương án đúng nhất.', options: ['A. Án lệ được dùng để tùy ý bỏ qua quy định trực tiếp.', 'B. Bản án nào cũng có hiệu lực như luật ban hành.', 'C. Không phải mọi bản án đều là án lệ.', 'D. Cần kiểm tra điều kiện áp dụng án lệ.'], answer: [2, 3] },
       { id: 36, lesson: 'bai1', type: 'multi', q: 'Câu 36: Mai là sinh viên năm thứ nhất, để phục vụ mục đích học tập, Mai lên mạng và mua laptop của shop ABC. Hãy chọn các nhận định đúng?', hint: 'Sinh viên chọn 2 phương án đúng nhất.', options: ['A. Mục đích của Mai nhằm phục vụ nhu cầu cá nhân.', 'B. Các bên tham gia hoạt động thương mại điện tử đều bắt buộc có mục đích sinh lợi.', 'C. Mục đích của shop ABC là kiếm lời.', 'D. Mai phải là thương nhân mới được đặt hàng.'], answer: [0, 2] },
       { id: 37, lesson: 'bai1', type: 'multi', q: 'Câu 37: Một website được xác nhận đăng ký trước 01/07/2026 muốn mở rộng mô hình kinh doanh trong thời gian chuyển tiếp. Xác định nhận định nào sau đây là đúng?', hint: 'Sinh viên chọn 2 phương án đúng nhất.', options: ['A. Chuyển tiếp miễn toàn bộ nghĩa vụ pháp định mới.', 'B. Cần đối chiếu nội dung đã được xác nhận.', 'C. Chuyển tiếp không cho phép tùy ý mở rộng mô hình.', 'D. Đã được đăng ký thì không cần xét điều kiện hoạt động mới.'], answer: [1, 2] },
       { id: 38, lesson: 'bai1', type: 'multi', q: 'Câu 38: Một nhân viên ký hợp đồng cho công ty bằng tài khoản được giao, nhưng chưa rõ phạm vi ủy quyền. Hãy chọn các nhận định đúng?', hint: 'Sinh viên chọn 2 phương án đúng nhất.', options: ['A. Hợp đồng điện tử không cần xét năng lực chủ thể.', 'B. Cần đối chiếu quy định về chủ thể và đại diện.', 'C. Cần kiểm tra căn cứ đại diện của nhân viên.', 'D. Có tài khoản là đủ chứng minh mọi thẩm quyền.'], answer: [1, 2] },
       { id: 39, lesson: 'bai1', type: 'multi', q: 'Câu 39: Phân biệt đối tượng và phương pháp điều chỉnh và chọn các nhận định đúng dưới đây?', hint: 'Sinh viên chọn 2 phương án đúng nhất.', options: ['A. Phương pháp thể hiện cách pháp luật tác động lên quan hệ.', 'B. Mọi quan hệ thương mại điện tử đều chỉ dùng mệnh lệnh hành chính.', 'C. Đối tượng điều chỉnh đồng nhất với danh sách hàng hóa.', 'D. Đối tượng là các quan hệ xã hội thuộc phạm vi điều chỉnh.'], answer: [0, 3] },
-
-      // Fill in the blank
       {
         id: 40, lesson: 'bai1', type: 'fill',
         q: 'Câu 40: Thỏa thuận giữa các bên gắn với phương pháp (1) …; yêu cầu quản lý theo thẩm quyền gắn với phương pháp (2) …',
         hint: 'Nhập cụm từ thích hợp vào 2 ô trống dưới đây.',
         blanks: ['Bình đẳng, thỏa thuận', 'Quyền uy, bắt buộc']
       },
-
-      // Matching
       {
         id: 41, lesson: 'bai1', type: 'matching',
         q: 'Câu 41: Ghép các đặc điểm phù hợp?',
@@ -417,7 +449,6 @@
           { left: 'Cơ quan kiểm tra theo luật', right: 'Quyền uy bắt buộc' }
         ]
       },
-
       { id: 42, lesson: 'bai1', type: 'multi', q: 'Câu 42: Hai công ty ký hợp đồng xuất khẩu qua email và viện dẫn Hiệp định Đối tác Toàn diện và Tiến bộ xuyên Thái Bình Dương. Xác định các nhận định đúng?', hint: 'Sinh viên chọn 2 phương án đúng nhất.', options: ['A. Hợp đồng qua email tự động thuộc mọi điều khoản Hiệp định Đối tác Toàn diện và Tiến bộ xuyên Thái Bình Dương.', 'B. Cần kiểm tra phạm vi và điều kiện áp dụng cam kết.', 'C. Mọi điều ước được nhắc tên đều trực tiếp áp dụng.', 'D. Phương thức điện tử không tự quyết định pháp luật áp dụng.'], answer: [1, 3] },
       { id: 43, lesson: 'bai1', type: 'multi', q: 'Câu 43: Một shop bán hàng đã viện dẫn điều khoản quy chế cho phép giao hàng khác mô tả và cho rằng quy chế có hiệu lực cao hơn luật bảo vệ người mua. Xác định các nhận định đúng?', hint: 'Sinh viên chọn 2 phương án đúng nhất.', options: ['A. Quy chế nền tảng luôn thay toàn bộ luật.', 'B. Không thể chỉ dựa vào việc khách bấm đồng ý để bỏ quyền luật định.', 'C. Phải kiểm tra quy chế theo quy định pháp luật bắt buộc.', 'D. Một điều khoản nội bộ tự trở thành điều ước quốc tế.'], answer: [1, 2] },
       { id: 44, lesson: 'bai1', type: 'multi', q: 'Câu 44: Hai công ty dẫn chiếu Incoterms trong hợp đồng xuất khẩu qua email nhưng không ghi biên bản và điều kiện cụ thể, đang bất đồng chi phí vận chuyển. Hãy đánh giá và xác định các nhận định nào sau đây là đúng?', hint: 'Sinh viên chọn 2 phương án đúng nhất.', options: ['A. Cần kiểm tra dẫn chiếu và thỏa thuận cụ thể', 'B. Chỉ có email thì mọi tập quán thương mại đều bị loại', 'C. Không thể mặc định Incoterms điều chỉnh mọi vấn đề hiệu lực hợp đồng', 'D. Incoterms tự áp dụng giống nhau cho mọi giao dịch nội địa'], answer: [0, 2] },
@@ -427,8 +458,8 @@
     let currentMode = 'all';
     let quizList = [];
     let currentIndex = 0;
-    let userAnswers = {}; // Lưu câu trả lời theo question id
-    let checkedStatus = {}; // Lưu trạng thái đã kiểm tra { id: true/false (đúng hay sai) }
+    let userAnswers = {};
+    let checkedStatus = {};
 
     function shuffleArray(arr) {
       const a = [...arr];
@@ -453,10 +484,8 @@
       if (customList) {
         quizList = [...customList];
       } else {
-        if (mode === 'all' || mode === 'bai1') quizList = [...ALL_QUESTIONS];
-        else if (mode === 'single') quizList = ALL_QUESTIONS.filter(q => q.type === 'single');
-        else if (mode === 'multi') quizList = ALL_QUESTIONS.filter(q => q.type === 'multi');
-        else if (mode === 'special') quizList = ALL_QUESTIONS.filter(q => q.type === 'matching' || q.type === 'fill');
+        if (mode === 'all') quizList = [...ALL_QUESTIONS];
+        else quizList = ALL_QUESTIONS.filter(q => q.lesson === mode);
       }
 
       if (document.getElementById('shuffle-toggle').checked && !customList) {
@@ -470,12 +499,45 @@
       renderQuestion();
     }
 
+    function shuffleCurrentQuiz() {
+      quizList = shuffleArray(quizList);
+      currentIndex = 0;
+      renderQuestion();
+    }
+
+    function jumpToQuestion(index) {
+      currentIndex = index;
+      renderQuestion();
+    }
+
     function getTypeLabel(type) {
       if (type === 'single') return 'Trắc nghiệm 1 đáp án';
       if (type === 'multi') return 'Trắc nghiệm nhiều đáp án';
       if (type === 'matching') return 'Ghép nối';
       if (type === 'fill') return 'Điền từ';
       return 'Câu hỏi';
+    }
+
+    function renderPalette() {
+      const palette = document.getElementById('question-palette');
+      let html = '';
+      quizList.forEach((q, idx) => {
+        let cls = 'palette-btn';
+        if (checkedStatus[q.id] === true) cls += ' correct';
+        else if (checkedStatus[q.id] === false) cls += ' wrong';
+        else if (hasUserAnswer(q.id)) cls += ' answered';
+
+        if (idx === currentIndex) cls += ' current';
+        html += `<button class="${cls}" onclick="jumpToQuestion(${idx})">${idx + 1}</button>`;
+      });
+      palette.innerHTML = html;
+    }
+
+    function hasUserAnswer(qId) {
+      const ans = userAnswers[qId];
+      if (!ans) return false;
+      if (Array.isArray(ans)) return ans.some(v => v !== '' && v !== null && v !== undefined);
+      return false;
     }
 
     function renderQuestion() {
@@ -531,7 +593,6 @@
 
       container.innerHTML = html;
 
-      // Reset / show feedback if already checked
       const fb = document.getElementById('feedback-box');
       if (checkedStatus[q.id] !== undefined) {
         showFeedback(q, checkedStatus[q.id]);
@@ -539,6 +600,8 @@
         fb.className = 'feedback';
         fb.innerHTML = '';
       }
+
+      renderPalette();
     }
 
     function onOptionChange(qId, type, idx) {
@@ -553,6 +616,7 @@
         userAnswers[qId] = arr;
         document.getElementById(`opt-label-${idx}`).classList.toggle('selected', arr.includes(idx));
       }
+      renderPalette();
     }
 
     function onMatchChange(qId, idx, val) {
@@ -560,6 +624,7 @@
       let arr = Array.isArray(userAnswers[qId]) ? [...userAnswers[qId]] : q.pairs.map(() => '');
       arr[idx] = val;
       userAnswers[qId] = arr;
+      renderPalette();
     }
 
     function onFillChange(qId, idx, val) {
@@ -567,6 +632,7 @@
       let arr = Array.isArray(userAnswers[qId]) ? [...userAnswers[qId]] : q.blanks.map(() => '');
       arr[idx] = val;
       userAnswers[qId] = arr;
+      renderPalette();
     }
 
     function normalizeText(str) {
@@ -592,6 +658,7 @@
 
       checkedStatus[q.id] = isCorrect;
       showFeedback(q, isCorrect);
+      renderPalette();
     }
 
     function showFeedback(q, isCorrect) {
@@ -612,7 +679,6 @@
         fb.innerHTML = `<strong>❌ Chưa chính xác!</strong>Đáp án đúng là:${rightText}`;
       }
 
-      // Highlight options for single/multi
       if (q.type === 'single' || q.type === 'multi') {
         q.options.forEach((_, idx) => {
           const el = document.getElementById(`opt-label-${idx}`);
