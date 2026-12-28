@@ -1,732 +1,1512 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ôn Tập Trắc Nghiệm - Pháp Luật Thương Mại Điện Tử</title>
-  <style>
-    :root {
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --success: #16a34a;
-      --success-bg: #dcfce7;
-      --error: #dc2626;
-      --error-bg: #fee2e2;
-      --warning: #d97706;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#173b67">
+<title>Ôn tập Pháp luật Thương mại điện tử</title>
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      padding: 16px;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-    }
+<style>
+:root {
+  --navy: #173b67;
+  --blue: #2463a6;
+  --blue2: #eaf2fc;
+  --ink: #1f2937;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --bg: #f4f7fb;
+  --green: #16834a;
+  --greenbg: #eaf8f0;
+  --red: #c0392b;
+  --redbg: #fff0ee;
+  --yellow: #fff3bf;
+}
 
-    .container {
-      width: 100%;
-      max-width: 820px;
-      background: var(--card);
-      border-radius: 16px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
-      overflow: hidden;
-      margin-top: 10px;
-    }
+* {
+  box-sizing: border-box;
+}
 
-    header {
-      background: var(--primary);
-      color: #fff;
-      padding: 20px 24px;
-    }
-    header h1 { font-size: 1.35rem; margin-bottom: 4px; }
-    header p { font-size: 0.9rem; opacity: 0.9; }
+body {
+  margin: 0;
+  background: var(--bg);
+  font-family: Arial, sans-serif;
+  color: var(--ink);
+  line-height: 1.55;
+}
 
-    .screen { padding: 24px; display: none; }
-    .screen.active { display: block; }
+header {
+  background: linear-gradient(120deg, #173b67, #245f9c);
+  color: white;
+  padding: 24px 18px;
+}
 
-    /* Home screen */
-    .mode-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin: 20px 0;
-    }
-    .mode-card {
-      border: 2px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      cursor: pointer;
-      transition: all 0.2s;
-      background: #fff;
-    }
-    .mode-card:hover { border-color: var(--primary); background: #eff6ff; }
-    .mode-card h3 { font-size: 1.05rem; margin-bottom: 6px; color: var(--primary-dark); }
-    .mode-card p { font-size: 0.85rem; color: var(--muted); }
+.wrap {
+  max-width: 1000px;
+  margin: auto;
+}
 
-    .options-bar {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 20px;
-      padding: 12px 16px;
-      background: #f8fafc;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-    .options-bar input { width: 18px; height: 18px; cursor: pointer; }
-    .options-bar label { cursor: pointer; font-weight: 500; font-size: 0.95rem; }
+header h1 {
+  margin: 0;
+  font-size: clamp(22px, 4vw, 32px);
+}
 
-    /* Progress & meta */
-    .quiz-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      font-size: 0.9rem;
-      color: var(--muted);
-      font-weight: 600;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .badge {
-      background: #e0e7ff;
-      color: #3730a3;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-    }
-    .progress-bar {
-      width: 100%;
-      height: 8px;
-      background: var(--border);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 20px;
-    }
-    .progress-fill {
-      height: 100%;
-      background: var(--primary);
-      width: 0%;
-      transition: width 0.3s ease;
-    }
+header p {
+  color: #dbeafe;
+}
 
-    /* Question */
-    .question-text {
-      font-size: 1.1rem;
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-    .question-hint {
-      font-size: 0.88rem;
-      color: var(--warning);
-      margin-bottom: 16px;
-      font-style: italic;
-    }
+main {
+  max-width: 1000px;
+  margin: 22px auto;
+  padding: 0 16px 42px;
+}
 
-    /* Options (Single / Multi) */
-    .choices { display: flex; flex-direction: column; gap: 10px; }
-    .choice-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 14px 16px;
-      border: 2px solid var(--border);
-      border-radius: 10px;
-      cursor: pointer;
-      transition: all 0.15s;
-      background: #fff;
-    }
-    .choice-item:hover { border-color: #93c5fd; background: #f8fafc; }
-    .choice-item.selected { border-color: var(--primary); background: #eff6ff; }
-    .choice-item.correct { border-color: var(--success); background: var(--success-bg); }
-    .choice-item.wrong { border-color: var(--error); background: var(--error-bg); }
-    .choice-item input { margin-top: 3px; width: 18px; height: 18px; flex-shrink: 0; }
+.panel {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 18px #0f172a0a;
+}
 
-    /* Matching */
-    .match-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      align-items: center;
-      padding: 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      margin-bottom: 10px;
-      background: #f8fafc;
-    }
-    @media (max-width: 600px) {
-      .match-row { grid-template-columns: 1fr; }
-    }
-    .match-row select {
-      width: 100%;
-      padding: 10px;
-      border-radius: 8px;
-      border: 1px solid #cbd5e1;
-      font-size: 0.92rem;
-      background: #fff;
-    }
+.hidden {
+  display: none !important;
+}
 
-    /* Fill in the blank */
-    .fill-group { margin-bottom: 14px; }
-    .fill-group label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.95rem; }
-    .fill-group input {
-      width: 100%;
-      padding: 12px;
-      border: 2px solid var(--border);
-      border-radius: 8px;
-      font-size: 1rem;
-    }
-    .fill-group input:focus { outline: none; border-color: var(--primary); }
+.muted {
+  color: var(--muted);
+}
 
-    /* Feedback */
-    .feedback {
-      margin-top: 18px;
-      padding: 14px 16px;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      display: none;
-    }
-    .feedback.show { display: block; }
-    .feedback.correct { background: var(--success-bg); color: #14532d; border: 1px solid #86efac; }
-    .feedback.wrong { background: var(--error-bg); color: #7f1d1d; border: 1px solid #fca5a5; }
-    .feedback strong { display: block; margin-bottom: 4px; }
+.small {
+  font-size: 13px;
+}
 
-    /* Buttons */
-    .actions {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 24px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-    }
-    .btn {
-      padding: 10px 18px;
-      border: none;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .btn-success { background: var(--success); color: #fff; }
-    .btn-success:hover { background: #15803d; }
-    .btn-outline {
-      background: #fff;
-      color: var(--text);
-      border: 2px solid var(--border);
-    }
-    .btn-outline:hover { background: #f1f5f9; }
-    .btn-sm { padding: 6px 12px; font-size: 0.82rem; }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.lesson-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
 
-    /* Question List (Palette) */
-    .palette-box {
-      margin-top: 24px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-    }
-    .palette-title {
-      font-size: 0.95rem;
-      font-weight: 600;
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .palette-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
-      gap: 8px;
-    }
-    .palette-btn {
-      height: 38px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      color: var(--text);
-      font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .palette-btn:hover { border-color: var(--primary); }
-    .palette-btn.answered { background: #e0e7ff; border-color: #818cf8; color: #312e81; }
-    .palette-btn.correct { background: var(--success); border-color: var(--success); color: #fff; }
-    .palette-btn.wrong { background: var(--error); border-color: var(--error); color: #fff; }
-    .palette-btn.current { outline: 3px solid var(--primary); outline-offset: 1px; }
+.lesson {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 15px;
+  background: white;
+  text-align: left;
+  cursor: pointer;
+}
 
-    /* Result Screen */
-    .score-circle {
-      width: 140px;
-      height: 140px;
-      border-radius: 50%;
-      background: #eff6ff;
-      border: 8px solid var(--primary);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      margin: 20px auto;
-    }
-    .score-circle .num { font-size: 2rem; font-weight: 800; color: var(--primary-dark); }
-    .score-circle .lbl { font-size: 0.85rem; color: var(--muted); }
-    .result-stats {
-      text-align: center;
-      margin-bottom: 24px;
-      font-size: 1rem;
-    }
-    .result-actions {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-  </style>
+.lesson:hover {
+  border-color: #8bb5e5;
+  background: #f8fbff;
+}
+
+.lesson strong {
+  display: block;
+  color: var(--navy);
+}
+
+.lesson span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.btn {
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 16px;
+  font-weight: 650;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.primary {
+  background: var(--blue);
+  color: white;
+}
+
+.secondary {
+  background: #edf2f7;
+  color: #25364a;
+}
+
+.outline {
+  background: white;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.danger {
+  background: var(--redbg);
+  color: var(--red);
+}
+
+.topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+
+.progress {
+  height: 9px;
+  background: #e8eef6;
+  border-radius: 99px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+.progress > div {
+  height: 100%;
+  background: #2b72b8;
+  width: 0;
+  transition: width .2s;
+}
+
+.meta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.tag {
+  font-size: 12px;
+  background: #edf3fa;
+  color: #31577f;
+  padding: 4px 9px;
+  border-radius: 99px;
+  font-weight: 650;
+}
+
+.qtitle {
+  font-size: 19px;
+  line-height: 1.5;
+  margin: 16px 0;
+  color: #162c47;
+}
+
+.options {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.option {
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 12px;
+  cursor: pointer;
+  background: white;
+}
+
+.option:hover {
+  border-color: #a6c3e4;
+  background: #f9fbff;
+}
+
+.option input {
+  margin-top: 5px;
+  accent-color: var(--blue);
+}
+
+.feedback {
+  border-radius: 11px;
+  padding: 13px 15px;
+  margin: 16px 0;
+  font-weight: 600;
+}
+
+.feedback.ok {
+  background: var(--greenbg);
+  color: #12683c;
+}
+
+.feedback.no {
+  background: var(--redbg);
+  color: #a22e23;
+}
+
+.subitem {
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 13px;
+  margin: 10px 0;
+}
+
+.matchrow {
+  display: grid;
+  grid-template-columns: 1fr minmax(170px, .85fr);
+  gap: 12px;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+  margin: 9px 0;
+}
+
+.matchrow select,
+.fillinput {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+  font: inherit;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+}
+
+.resultgrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.stat {
+  background: #f7f9fc;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  text-align: center;
+}
+
+.stat b {
+  font-size: 24px;
+  display: block;
+  color: var(--navy);
+}
+
+.wronglist {
+  max-height: 300px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px;
+}
+
+/* DANH SÁCH CÂU HỎI */
+
+.qnav {
+  margin: 14px 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fbfdff;
+  overflow: hidden;
+}
+
+.qnav summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 12px 14px;
+  font-weight: 700;
+  color: var(--navy);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.qnav summary::-webkit-details-marker {
+  display: none;
+}
+
+.qnavbody {
+  padding: 0 12px 13px;
+}
+
+.qnavlegend {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--muted);
+  margin: 4px 0 12px;
+}
+
+.legenddot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 4px;
+  background: #dbe3ed;
+}
+
+.legenddot.current {
+  background: #2463a6;
+}
+
+.legenddot.right {
+  background: #16834a;
+}
+
+.legenddot.wrong {
+  background: #c0392b;
+}
+
+.qnavgroup {
+  margin: 10px 0;
+}
+
+.qnavgroup b {
+  font-size: 12px;
+  color: #64748b;
+  display: block;
+  margin-bottom: 7px;
+}
+
+.qnavgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+  gap: 6px;
+}
+
+.qnavbtn {
+  border: 1px solid #dbe3ed;
+  background: white;
+  color: #334155;
+  border-radius: 8px;
+  min-height: 36px;
+  padding: 5px 3px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.qnavbtn.current {
+  background: #2463a6;
+  border-color: #2463a6;
+  color: white;
+}
+
+.qnavbtn.right {
+  background: #eaf8f0;
+  border-color: #9bd5b1;
+  color: #12683c;
+}
+
+.qnavbtn.wrong {
+  background: #fff0ee;
+  border-color: #efb0a8;
+  color: #a22e23;
+}
+
+footer {
+  text-align: center;
+  color: #8290a2;
+  font-size: 12px;
+  padding: 20px;
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 20px 16px;
+  }
+
+  main {
+    margin: 14px auto;
+    padding: 0 11px 30px;
+  }
+
+  .panel {
+    padding: 15px;
+  }
+
+  .matchrow {
+    grid-template-columns: 1fr;
+  }
+
+  .qtitle {
+    font-size: 17px;
+  }
+
+  .nav .btn {
+    flex: 1;
+  }
+}
+</style>
 </head>
+
 <body>
-  <div class="container">
-    <header>
-      <h1>Ôn Tập Trắc Nghiệm: Pháp Luật TMĐT</h1>
-      <p>Ôn tập theo bài, tráo đổi thứ tự câu hỏi và danh sách câu hỏi trực quan</p>
-    </header>
 
-    <!-- HOME SCREEN -->
-    <div id="home-screen" class="screen active">
-      <div class="options-bar">
-        <input type="checkbox" id="shuffle-toggle" />
-        <label for="shuffle-toggle">Tráo đổi thứ tự câu hỏi khi bắt đầu</label>
-      </div>
+<header>
+  <div class="wrap">
+    <h1>Ôn tập Pháp luật Thương mại điện tử</h1>
+    <p>Hệ thống ôn tập theo nội dung file Word · 8 bài · 349 câu hỏi</p>
+  </div>
+</header>
 
-      <h2 style="font-size: 1.1rem; margin-bottom: 8px;">Chọn bài ôn tập:</h2>
-      <div class="mode-grid">
-        <div class="mode-card" onclick="startQuiz('all')">
-          <h3>Ôn tất cả (45 câu)</h3>
-          <p>Toàn bộ câu hỏi hiện có.</p>
-        </div>
-        <div class="mode-card" onclick="startQuiz('bai1')">
-          <h3>Bài 1 (45 câu)</h3>
-          <p>Ôn tập đầy đủ 45 câu hỏi của Bài 1.</p>
-        </div>
-      </div>
+<main>
+
+<section id="home" class="panel">
+  <h2>Chọn chế độ ôn tập</h2>
+
+  <button class="btn primary" id="allBtn">
+    Ôn tập tất cả 8 bài
+  </button>
+
+  <button class="btn secondary" id="shuffleAllBtn">
+    Ôn tất cả · Trộn câu hỏi
+  </button>
+
+  <h3>Ôn tập theo bài</h3>
+  <div id="lessonGrid" class="lesson-grid"></div>
+
+  <p class="small muted">
+    Tiến độ học tập được lưu tự động trên trình duyệt.
+  </p>
+
+  <button class="btn outline" id="clearProgress">
+    Xóa tiến độ đã lưu
+  </button>
+</section>
+
+<section id="quiz" class="panel hidden">
+
+  <div class="topline">
+    <div class="meta">
+      <span class="tag" id="modeTag"></span>
+      <span class="tag" id="typeTag"></span>
     </div>
 
-    <!-- QUIZ SCREEN -->
-    <div id="quiz-screen" class="screen">
-      <div class="quiz-meta">
-        <span id="progress-text">Câu 1 / 45</span>
-        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          <span class="badge" id="q-type-badge">Trắc nghiệm 1 đáp án</span>
-          <button class="btn btn-outline btn-sm" onclick="shuffleCurrentQuiz()">🔀 Tráo đổi câu hỏi</button>
-        </div>
+    <button class="btn outline" id="quitBtn">
+      Thoát
+    </button>
+  </div>
+
+  <div class="topline small muted">
+    <span id="counter"></span>
+    <span id="scoreMini"></span>
+  </div>
+
+  <div class="progress">
+    <div id="progressBar"></div>
+  </div>
+
+  <!-- DANH SÁCH CÂU HỎI -->
+  <details class="qnav" id="questionNavigator">
+    <summary>
+      <span>Danh sách câu hỏi</span>
+      <span id="qnavCount">0 câu</span>
+    </summary>
+
+    <div class="qnavbody">
+
+      <div class="qnavlegend">
+        <span>🔵 Đang xem</span>
+        <span>⚪ Chưa kiểm tra</span>
+        <span>🟢 Đúng</span>
+        <span>🔴 Sai</span>
       </div>
-      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
 
-      <div id="question-container"></div>
+      <div id="questionNavList"></div>
 
-      <div class="feedback" id="feedback-box"></div>
+      <p class="small muted">
+        Nhấn vào số câu để chuyển nhanh đến câu đó.
+      </p>
 
-      <div class="actions">
-        <div>
-          <button class="btn btn-outline" id="btn-prev" onclick="prevQuestion()">← Câu trước</button>
-          <button class="btn btn-outline" onclick="goHome()">Trang chủ</button>
-        </div>
-        <div style="display:flex; gap:8px;">
-          <button class="btn btn-success" id="btn-check" onclick="checkAnswer()">Kiểm tra đáp án</button>
-          <button class="btn btn-primary" id="btn-next" onclick="nextQuestion()">Câu tiếp →</button>
-        </div>
-      </div>
+    </div>
+  </details>
 
-      <!-- DANH SÁCH CÂU HỎI -->
-      <div class="palette-box">
-        <div class="palette-title">
-          <span>Danh sách câu hỏi</span>
-          <span style="font-size:0.8rem; color:var(--muted); font-weight:normal;">
-            Xanh lá: Đúng | Đỏ: Sai | Tím nhạt: Đã chọn
-          </span>
-        </div>
-        <div class="palette-grid" id="question-palette"></div>
-      </div>
+  <div class="qtitle" id="questionStem"></div>
+
+  <div id="instruction" class="instruction hidden"></div>
+
+  <div id="answerArea"></div>
+
+  <div id="feedback" class="feedback hidden"></div>
+
+  <div class="nav">
+
+    <button class="btn secondary" id="prevBtn">
+      ← Câu trước
+    </button>
+
+    <div>
+      <button class="btn primary" id="checkBtn">
+        Kiểm tra đáp án
+      </button>
+
+      <button class="btn primary hidden" id="nextBtn">
+        Câu tiếp theo →
+      </button>
+
+      <button class="btn secondary hidden" id="finishBtn">
+        Kết thúc
+      </button>
     </div>
 
-    <!-- RESULT SCREEN -->
-    <div id="result-screen" class="screen">
-      <h2 style="text-align:center;">Hoàn thành bài ôn tập!</h2>
-      <div class="score-circle">
-        <span class="num" id="final-score">0/0</span>
-        <span class="lbl">Số câu đúng</span>
-      </div>
-      <div class="result-stats" id="result-stats"></div>
-      <div class="result-actions">
-        <button class="btn btn-primary" id="btn-retry-wrong" onclick="retryWrong()">Làm lại các câu sai</button>
-        <button class="btn btn-outline" onclick="startQuiz(currentMode)">Làm lại từ đầu</button>
-        <button class="btn btn-outline" onclick="goHome()">Về trang chủ</button>
-      </div>
+  </div>
+</section>
+
+<section id="result" class="panel hidden">
+
+  <h2>Kết quả ôn tập</h2>
+
+  <div class="resultgrid">
+    <div class="stat">
+      <b id="correctCount">0</b>
+      <span>Câu đúng</span>
+    </div>
+
+    <div class="stat">
+      <b id="wrongCount">0</b>
+      <span>Câu sai</span>
+    </div>
+
+    <div class="stat">
+      <b id="percent">0%</b>
+      <span>Tỷ lệ đúng</span>
     </div>
   </div>
 
-  <script>
-    // Dữ liệu 45 câu hỏi Bài 1
-    // Sau này nếu có thêm Bài 2, bạn chỉ cần thêm câu hỏi với lesson: 'bai2'
-    const ALL_QUESTIONS = [
-      { id: 1, lesson: 'bai1', type: 'single', q: 'Câu 1: Pháp luật thương mại điện tử điều chỉnh hoạt động nào?', options: ['A. Hoạt động thương mại', 'B. Hoạt động mua bán hàng hóa điện tử', 'C. Hoạt động cung ứng dịch vụ', 'D. Hoạt động thương mại điện tử'], answer: [3] },
-      { id: 2, lesson: 'bai1', type: 'single', q: 'Câu 2: Đối chiếu đâu không phải là đặc điểm của pháp luật thương mại điện tử?', options: ['A. Điều chỉnh quan hệ xã hội liên quan', 'B. Do nhà nước ban hành hoặc thừa nhận', 'C. Có tính chất bắt buộc chung', 'D. Không được Nhà nước đảm bảo bằng sức mạnh cưỡng chế'], answer: [3] },
-      { id: 3, lesson: 'bai1', type: 'single', q: 'Câu 3: Xác định hoạt động không chịu sự điều chỉnh của pháp luật thương mại điện tử?', options: ['A. Khuyến mại trực tuyến', 'B. Mua bán hàng hóa online', 'C. Chuyển quyền sở hữu trí tuệ trực tuyến', 'D. Quảng cáo điện tử'], answer: [2] },
-      { id: 4, lesson: 'bai1', type: 'single', q: 'Câu 4: Xác định các yếu tố của quan hệ pháp luật về thương mại điện tử?', options: ['A. Chủ thể, nội dung quan hệ pháp luật, khách thể', 'B. Chủ thể, khách thể', 'C. Chủ thể', 'D. Chủ thể, nội dung quan hệ pháp luật'], answer: [0] },
-      { id: 5, lesson: 'bai1', type: 'single', q: 'Câu 5: Anh Bình đặt mua áo phông polo của shop anh Tuấn trên shopee. Lựa chọn đặc điểm không thể hiện bản chất của mối quan hệ pháp luật thương mại điện tử trên?', options: ['A. Thể hiện ý chí của giai cấp thống trị', 'B. Được Nhà nước đảm bảo thực hiện', 'C. Được Nhà nước điều chỉnh', 'D. Không thể hiện ý chí của các bên chủ thể'], answer: [3] },
-      { id: 6, lesson: 'bai1', type: 'single', q: 'Câu 6: Lựa chọn hoạt động mà các chủ thể quan hệ pháp luật không được thực hiện giao kết trên các Sàn giao dịch thương mại điện tử như Tiki, Lazada, Shopee...?', options: ['A. Mua bán bất động sản', 'B. Mua bán quần áo', 'C. Mua bán máy vi tính', 'D. Mua bán đồ second hand'], answer: [0] },
-      { id: 7, lesson: 'bai1', type: 'single', q: 'Câu 7: Chị Hoa (35 tuổi, Vĩnh Phúc) đặt một số đồ dùng học tập cho con gái trên Shopee của Shop Deli và đơn hàng đang được vận chuyển bởi đơn vị Shopee Express. Lựa chọn đối tượng không là khách thể của quan hệ pháp luật thương mại điện tử trên?', options: ['A. Lợi nhuận', 'B. Dịch vụ vận tải', 'C. Sách vở', 'D. Tài sản'], answer: [0] },
-      { id: 8, lesson: 'bai1', type: 'single', q: 'Câu 8: Lựa chọn chủ thể không là chủ thể của quan hệ pháp luật thương mại điện tử?', options: ['A. Công ty TNHH Sao Mai', 'B. Trường Đại học Công nghệ Thông tin và Truyền thông', 'C. Nguyễn Thanh Hoa (12 tuổi, Hà Nội)', 'D. Cao Tuấn (35 tuổi, quốc tịch Trung Quốc)'], answer: [2] },
-      { id: 9, lesson: 'bai1', type: 'single', q: 'Câu 9: Tháng 05 năm 2023, Công ty Cổ phần Bình Minh đã ký hợp đồng đặt hàng 500kg cam sành với anh Nguyễn Huy Hoàng. Hợp đồng quy định hàng sẽ được giao từng đợt từ tháng 5 đến tháng 8. Lựa chọn đối tượng của quan hệ pháp luật hợp đồng trên?', options: ['A. Nhà ở', 'B. Hàng hóa', 'C. Tài sản', 'D. Dịch vụ'], answer: [1] },
-      { id: 10, lesson: 'bai1', type: 'single', q: 'Câu 10: Công ty TNHH Ánh Sáng gửi công văn đề nghị giao kết hợp đồng với Doanh nghiệp tư nhân Hà Nam vào ngày 12/01/2023, theo đó Công ty TNHH Ánh Sáng đặt mua 100 tấn cà phê với giá 30 triệu đồng/tấn và thanh toán sau khi công ty Ánh Sáng nhận hàng. Doanh nghiệp tư nhân Hà Nam gửi công văn trả lời đồng ý vào ngày 20/01/2023. Lựa chọn chủ thể của quan hệ pháp luật thương mại điện tử trên?', options: ['A. Công ty TNHH Ánh Sáng', 'B. Doanh nghiệp tư nhân Hà Nam', 'C. Cả A và B đều đúng', 'D. Cả A và B đều sai'], answer: [2] },
-      { id: 11, lesson: 'bai1', type: 'single', q: 'Câu 11: Công ty TNHH Ánh Sáng gửi công văn đề nghị giao kết hợp đồng với Doanh nghiệp tư nhân Hà Nam vào ngày 12/01/2023... Lựa chọn khách thể của quan hệ pháp luật thương mại điện tử trên?', options: ['A. Khách thể: lợi nhuận', 'B. Khách thể: lợi nhuận, dịch vụ', 'C. Khách thể: hàng hóa, dịch vụ', 'D. Khách thể: lợi nhuận, hàng hóa'], answer: [3] },
-      { id: 12, lesson: 'bai1', type: 'single', q: 'Câu 12: Chọn văn bản quy phạm pháp luật nào không điều chỉnh hoạt động thương mại điện tử?', options: ['A. Luật Thương mại', 'B. Luật Giao dịch điện tử', 'C. Luật Hôn nhân và gia đình', 'D. Bộ luật Dân sự'], answer: [2] },
-      { id: 13, lesson: 'bai1', type: 'single', q: 'Câu 13: Xác định văn bản điều chỉnh hoạt động thương mại điện tử không trong hệ thống pháp luật quốc gia ban hành?', options: ['A. Hiệp định đối tác xuyên Thái Bình Dương', 'B. Luật Giao dịch điện tử', 'C. Luật Thương mại', 'D. Bộ luật Dân sự'], answer: [0] },
-      { id: 14, lesson: 'bai1', type: 'single', q: 'Câu 14: Xác định văn bản quy phạm pháp luật quốc tế điều chỉnh hoạt động thương mại điện tử?', options: ['A. Bộ luật Dân sự', 'B. Luật Thương mại', 'C. Luật Giao dịch điện tử', 'D. Hiệp định đối tác xuyên Thái Bình Dương'], answer: [3] },
-      { id: 15, lesson: 'bai1', type: 'single', q: 'Câu 15: Chỉ ra nguồn pháp luật nào mà Việt Nam không công nhận?', options: ['A. Điều ước quốc tế', 'B. Văn bản pháp luật do cơ quan có thẩm quyền ban hành', 'C. Tập quán quốc tế', 'D. Án lệ'], answer: [2] },
-      { id: 16, lesson: 'bai1', type: 'single', q: 'Câu 16: Xác định các đặc điểm của pháp luật thương mại điện tử?', options: ['A. Có tính bắt buộc chung, thể hiện ý chí của nhà nước', 'B. Có tính bắt buộc chung, thể hiện ý chí của nhà nước, điều chỉnh các quan hệ xã hội', 'C. Có tính bắt buộc chung, thể hiện ý chí của nhà nước, do nhà nước ban hành hoặc thừa nhận, đảm bảo thực hiện', 'D. Có tính bắt buộc chung, thể hiện ý chí của nhà nước, điều chỉnh các quan hệ xã hội, do nhà nước ban hành hoặc thừa nhận, đảm bảo thực hiện'], answer: [3] },
-      { id: 17, lesson: 'bai1', type: 'single', q: 'Câu 17: Xác định yếu tố nào không thuộc quan hệ pháp luật thương mại điện tử?', options: ['A. Chủ thể', 'B. Quyền và nghĩa vụ', 'C. Quy phạm pháp luật', 'D. Khách thể'], answer: [2] },
-      { id: 18, lesson: 'bai1', type: 'single', q: 'Câu 18: Anh Long mua máy tính qua website của Mediamart, khi nhận được hàng, máy tính bị lỗi, lựa chọn quyền chủ thể mà anh Long không có?', options: ['A. Yêu cầu bảo hành, hoặc đổi hàng', 'B. Yêu cầu cơ quan nhà nước áp dụng biện pháp cưỡng chế cần thiết', 'C. Yêu cầu bên Mediamart thực hiện đúng nghĩa vụ', 'D. Yêu cầu nhà nước áp dụng biện pháp hình sự cần thiết'], answer: [3] },
-      { id: 19, lesson: 'bai1', type: 'single', q: 'Câu 19: Chị Mười muốn tham gia vào quan hệ pháp luật thương mại điện tử thì cần có năng lực chủ thể, vậy năng lực chủ thể của chị Mười xuất hiện khi nào?', options: ['A. Năng lực pháp luật và năng lực hành vi xuất hiện khi chị Mười đáp ứng các điều kiện pháp luật quy định', 'B. Năng lực pháp luật xuất hiện khi chị Mười đó sinh ra, năng lực hành vi xuất hiện khi chị Mười trên 15 tuổi', 'C. Năng lực pháp luật xuất hiện khi chị Mười sinh ra, năng lực hành vi xuất hiện khi chị Mười đáp ứng các điều kiện pháp luật quy định', 'D. Năng lực pháp luật và năng lực hành vi xuất hiện khi chị Mười sinh ra'], answer: [2] },
-      { id: 20, lesson: 'bai1', type: 'single', q: 'Câu 20: Lựa chọn nội dung của pháp luật thương mại điện tử điều chỉnh hoạt động?', options: ['A. Phạm Quang Dương và Phan Xuân Hải mua bán hơn 193 gam ma túy', 'B. Nguyễn Thị Minh Phụng buôn lậu 6 tấn vàng', 'C. Trần Văn Vũ đặt cặp sách qua Shopee', 'D. Ngô Hải Thủy gửi tài liệu cho bạn qua email'], answer: [2] },
-      { id: 21, lesson: 'bai1', type: 'single', q: 'Câu 21: Xác định tập quán quốc tế nào điều chỉnh hoạt động thương mại điện tử?', options: ['A. Bộ quy tắc INCOTERMS', 'B. Hiệp định TPP', 'C. Công ước Liên hợp quốc về sử dụng chứng từ điện tử', 'D. Công ước Viên 1980 về mua bán hàng hóa quốc tế'], answer: [0] },
-      { id: 22, lesson: 'bai1', type: 'single', q: 'Câu 22: Chỉ ra câu trả lời nào thể hiện đầy đủ nhất đối tượng điều chỉnh của pháp luật thương mại điện tử?', options: ['A. Xúc tiến thương mại', 'B. Mua bán hàng hóa, cung ứng dịch vụ điện tử', 'C. Hoạt động thương mại bằng phương tiện điện tử', 'D. Mua bán hàng hóa điện tử'], answer: [2] },
-      { id: 23, lesson: 'bai1', type: 'single', q: 'Câu 23: Xác định các chủ thể của quan hệ pháp luật?', options: ['A. Tổ chức, cá nhân nước ngoài', 'B. Tổ chức, cá nhân có năng lực chủ thể', 'C. Mọi tổ chức, cá nhân', 'D. Tổ chức, cá nhân Việt Nam'], answer: [1] },
-      { id: 24, lesson: 'bai1', type: 'single', q: 'Câu 24: Anh Nam (14 tuổi, trí óc bình thường) đặt đơn hàng ba lô trên mạng nhưng người bán hàng từ chối đơn hàng của anh Nam với lý do: "Anh Nam không có đủ năng lực tham gia quan hệ pháp luật thương mại điện tử". Lựa chọn năng lực mà người bán hàng đề cập đến?', options: ['A. Năng lực pháp luật', 'B. Năng lực hành vi', 'C. Cả A và B', 'D. A hoặc B'], answer: [1] },
-      { id: 25, lesson: 'bai1', type: 'single', q: 'Câu 25: Công ty TNHH Việt Nam ký kết hợp đồng với Công ty Cổ phần S ngày 20/6/2024, theo đó công ty S sẽ làm các video giới thiệu sản phẩm và chạy quảng cáo trên các nền tảng mạng xã hội cho công ty Việt Nam. Lựa chọn đối tượng của quan hệ pháp luật hợp đồng trên?', options: ['A. Marketing', 'B. Hàng hóa', 'C. Dịch vụ', 'D. Quảng cáo'], answer: [2] },
-      { id: 26, lesson: 'bai1', type: 'single', q: 'Câu 26: Xác định văn bản quy phạm pháp luật điều chỉnh cả hoạt động thương mại truyền thống và thương mại điện tử?', options: ['A. Luật Công nghệ thông tin', 'B. Luật Dân sự', 'C. Luật Giao dịch điện tử', 'D. Nghị định 52/2013/NĐ-CP về thương mại điện tử'], answer: [1] },
-      { id: 27, lesson: 'bai1', type: 'single', q: 'Câu 27: Pháp luật thương mại điện tử được định nghĩa là gì?', options: ['A. Tổng thể các quy phạm xã hội điều chỉnh các quan hệ xã hội phát sinh trong quá trình tổ chức và hoạt động thương mại điện tử.', 'B. Tổng thể các quy phạm pháp luật điều chỉnh các quan hệ xã hội phát sinh trong quá trình mua bán hàng hóa.', 'C. Tổng thể các quy phạm xã hội điều chỉnh các quan hệ xã hội phát sinh trong quá trình mua bán hàng hóa, cung ứng dịch vụ.', 'D. Tổng thể các quy phạm pháp luật do Nhà nước ban hành hoặc thừa nhận, điều chỉnh các quan hệ xã hội phát sinh trong quá trình tổ chức và hoạt động thương mại điện tử.'], answer: [3] },
-      { id: 28, lesson: 'bai1', type: 'single', q: 'Câu 28: Nghĩa vụ của chủ thể khi tham gia quan hệ pháp luật thương mại điện tử được hiểu là gì?', options: ['A. Yêu cầu bên kia thực hiện công việc của mình', 'B. Khả năng xử sự của chủ thể trong khuôn khổ pháp luật', 'C. Cách xử sự bắt buộc mà chủ thể buộc phải thực hiện', 'D. Yêu cầu cơ quan nhà nước có thẩm quyền can thiệp khi có vi phạm'], answer: [2] },
-      { id: 29, lesson: 'bai1', type: 'single', q: 'Câu 29: Công ty TNHH Ánh Sáng đặt mua 100 tấn cà phê với giá 30 triệu đồng/tấn của Doanh nghiệp tư nhân Hà Nam... Lựa chọn đối tượng của quan hệ pháp luật thương mại điện tử trên?', options: ['A. Mối quan hệ làm ăn', 'B. Cà phê', 'C. Lợi nhuận', 'D. Ràng buộc giữa hai bên'], answer: [1] },
-      { id: 30, lesson: 'bai1', type: 'single', q: 'Câu 30: Lựa chọn đặc điểm của nội dung của mối quan hệ mua bán hàng hóa qua website thương mại điện tử: Shopee, Tiki, Lazada...?', options: ['A. Chỉ một bên mang quyền', 'B. Mua bán hàng hóa', 'C. Chỉ một bên mang nghĩa vụ', 'D. Các bên mang quyền và nghĩa vụ'], answer: [3] },
-      { id: 31, lesson: 'bai1', type: 'multi', q: 'Câu 31: Phân biệt phạm vi của pháp luật thương mại điện tử?', hint: 'Sinh viên chọn 2 phương án đúng nhất.', options: ['A. Điều chỉnh quan hệ phát sinh trong hoạt động thương mại bằng phương tiện điện tử.', 'B. Có liên hệ với quy định về hợp đồng và bảo vệ người tiêu dùng.', 'C. Chỉ áp dụng khi mọi bên đều là doanh nghiệp.', 'D. Chỉ điều chỉnh mua bán thiết bị điện tử.'], answer: [0, 1] },
-      { id: 32, lesson: 'bai1', type: 'multi', q: 'Câu 32: Trong đơn mua 2 máy in, bên bán phải giao đúng mẫu và bên mua phải trả tiền. Chọn các nhận định đúng.', hint: 'Sinh viên chọn 2 phương án đúng nhất.', options: ['A. Bản thân nút đặt hàng là một bên chủ thể.', 'B. Người mua là khách thể của quan hệ.', 'C. Nghĩa vụ trả tiền thuộc nội dung quan hệ pháp luật.', 'D. Quyền nhận đúng mẫu thuộc nội dung quan hệ pháp luật.'], answer: [2, 3] },
-      {
-        id: 33, lesson: 'bai1', type: 'matching',
-        q: 'Câu 33: Ghép khái niệm với nội dung phù hợp.',
-        hint: 'Chọn nội dung tương ứng cho từng khái niệm.',
-        pairs: [
-          { left: '1. Pháp luật thương mại điện tử', right: 'Tập hợp quy phạm điều chỉnh quan hệ thương mại điện tử.' },
-          { left: '2. Phương pháp điều chỉnh', right: 'Cách pháp luật tác động vào quan hệ.' },
-          { left: '3. Đối tượng điều chỉnh', right: 'Quan hệ xã hội được pháp luật tác động.' },
-          { left: '4. Nguồn của pháp luật thương mại điện tử', right: 'Các văn bản quy phạm pháp luật và nguồn pháp luật liên quan (quốc gia và quốc tế).' }
-        ]
-      },
-      { id: 34, lesson: 'bai1', type: 'multi', q: 'Câu 34: Lan cho rằng khi đã có Luật Thương mại điện tử thì không cần áp dụng Bộ luật Dân sự khi xem xét hiệu lực hợp đồng. Nhận định nào sau đây là đúng?', hint: 'Sinh viên chọn 2 phương án đúng nhất.', options: ['A. Cần kết hợp luật chuyên ngành với luật chung phù hợp.', 'B. Bộ luật Dân sự vẫn cung cấp căn cứ về đại diện và hiệu lực.', 'C. Chỉ quy định dùng để giải quyết hợp đồng.', 'D. Luật Thương mại điện tử loại bỏ mọi quy định về hợp đồng dân sự.'], answer: [0, 1] },
-      { id: 35, lesson: 'bai1', type: 'multi', q: 'Câu 35: Một bên khách hàng nước ngoài viện dẫn bản án tải trên mạng như án lệ để bỏ qua quy định trực tiếp áp dụng. Xác định các nhận định nào sau đây là đúng?', hint: 'Sinh viên chọn 2 phương án đúng nhất.', options: ['A. Án lệ được dùng để tùy ý bỏ qua quy định trực tiếp.', 'B. Bản án nào cũng có hiệu lực như luật ban hành.', 'C. Không phải mọi bản án đều là án lệ.', 'D. Cần kiểm tra điều kiện áp dụng án lệ.'], answer: [2, 3] },
-      { id: 36, lesson: 'bai1', type: 'multi', q: 'Câu 36: Mai là sinh viên năm thứ nhất, để phục vụ mục đích học tập, Mai lên mạng và mua laptop của shop ABC. Hãy chọn các nhận định đúng?', hint: 'Sinh viên chọn 2 phương án đúng nhất.', options: ['A. Mục đích của Mai nhằm phục vụ nhu cầu cá nhân.', 'B. Các bên tham gia hoạt động thương mại điện tử đều bắt buộc có mục đích sinh lợi.', 'C. Mục đích của shop ABC là kiếm lời.', 'D. Mai phải là thương nhân mới được đặt hàng.'], answer: [0, 2] },
-      { id: 37, lesson: 'bai1', type: 'multi', q: 'Câu 37: Một website được xác nhận đăng ký trước 01/07/2026 muốn mở rộng mô hình kinh doanh trong thời gian chuyển tiếp. Xác định nhận định nào sau đây là đúng?', hint: 'Sinh viên chọn 2 phương án đúng nhất.', options: ['A. Chuyển tiếp miễn toàn bộ nghĩa vụ pháp định mới.', 'B. Cần đối chiếu nội dung đã được xác nhận.', 'C. Chuyển tiếp không cho phép tùy ý mở rộng mô hình.', 'D. Đã được đăng ký thì không cần xét điều kiện hoạt động mới.'], answer: [1, 2] },
-      { id: 38, lesson: 'bai1', type: 'multi', q: 'Câu 38: Một nhân viên ký hợp đồng cho công ty bằng tài khoản được giao, nhưng chưa rõ phạm vi ủy quyền. Hãy chọn các nhận định đúng?', hint: 'Sinh viên chọn 2 phương án đúng nhất.', options: ['A. Hợp đồng điện tử không cần xét năng lực chủ thể.', 'B. Cần đối chiếu quy định về chủ thể và đại diện.', 'C. Cần kiểm tra căn cứ đại diện của nhân viên.', 'D. Có tài khoản là đủ chứng minh mọi thẩm quyền.'], answer: [1, 2] },
-      { id: 39, lesson: 'bai1', type: 'multi', q: 'Câu 39: Phân biệt đối tượng và phương pháp điều chỉnh và chọn các nhận định đúng dưới đây?', hint: 'Sinh viên chọn 2 phương án đúng nhất.', options: ['A. Phương pháp thể hiện cách pháp luật tác động lên quan hệ.', 'B. Mọi quan hệ thương mại điện tử đều chỉ dùng mệnh lệnh hành chính.', 'C. Đối tượng điều chỉnh đồng nhất với danh sách hàng hóa.', 'D. Đối tượng là các quan hệ xã hội thuộc phạm vi điều chỉnh.'], answer: [0, 3] },
-      {
-        id: 40, lesson: 'bai1', type: 'fill',
-        q: 'Câu 40: Thỏa thuận giữa các bên gắn với phương pháp (1) …; yêu cầu quản lý theo thẩm quyền gắn với phương pháp (2) …',
-        hint: 'Nhập cụm từ thích hợp vào 2 ô trống dưới đây.',
-        blanks: ['Bình đẳng, thỏa thuận', 'Quyền uy, bắt buộc']
-      },
-      {
-        id: 41, lesson: 'bai1', type: 'matching',
-        q: 'Câu 41: Ghép các đặc điểm phù hợp?',
-        hint: 'Chọn đáp án ghép tương ứng cho từng nội dung.',
-        pairs: [
-          { left: 'Điều kiện luật định giới hạn thỏa thuận', right: 'Giới hạn pháp lý của tự do thỏa thuận' },
-          { left: 'Thương lượng giá và thời hạn', right: 'Bình đẳng thỏa thuận' },
-          { left: 'Cơ quan kiểm tra theo luật', right: 'Quyền uy bắt buộc' }
-        ]
-      },
-      { id: 42, lesson: 'bai1', type: 'multi', q: 'Câu 42: Hai công ty ký hợp đồng xuất khẩu qua email và viện dẫn Hiệp định Đối tác Toàn diện và Tiến bộ xuyên Thái Bình Dương. Xác định các nhận định đúng?', hint: 'Sinh viên chọn 2 phương án đúng nhất.', options: ['A. Hợp đồng qua email tự động thuộc mọi điều khoản Hiệp định Đối tác Toàn diện và Tiến bộ xuyên Thái Bình Dương.', 'B. Cần kiểm tra phạm vi và điều kiện áp dụng cam kết.', 'C. Mọi điều ước được nhắc tên đều trực tiếp áp dụng.', 'D. Phương thức điện tử không tự quyết định pháp luật áp dụng.'], answer: [1, 3] },
-      { id: 43, lesson: 'bai1', type: 'multi', q: 'Câu 43: Một shop bán hàng đã viện dẫn điều khoản quy chế cho phép giao hàng khác mô tả và cho rằng quy chế có hiệu lực cao hơn luật bảo vệ người mua. Xác định các nhận định đúng?', hint: 'Sinh viên chọn 2 phương án đúng nhất.', options: ['A. Quy chế nền tảng luôn thay toàn bộ luật.', 'B. Không thể chỉ dựa vào việc khách bấm đồng ý để bỏ quyền luật định.', 'C. Phải kiểm tra quy chế theo quy định pháp luật bắt buộc.', 'D. Một điều khoản nội bộ tự trở thành điều ước quốc tế.'], answer: [1, 2] },
-      { id: 44, lesson: 'bai1', type: 'multi', q: 'Câu 44: Hai công ty dẫn chiếu Incoterms trong hợp đồng xuất khẩu qua email nhưng không ghi biên bản và điều kiện cụ thể, đang bất đồng chi phí vận chuyển. Hãy đánh giá và xác định các nhận định nào sau đây là đúng?', hint: 'Sinh viên chọn 2 phương án đúng nhất.', options: ['A. Cần kiểm tra dẫn chiếu và thỏa thuận cụ thể', 'B. Chỉ có email thì mọi tập quán thương mại đều bị loại', 'C. Không thể mặc định Incoterms điều chỉnh mọi vấn đề hiệu lực hợp đồng', 'D. Incoterms tự áp dụng giống nhau cho mọi giao dịch nội địa'], answer: [0, 2] },
-      { id: 45, lesson: 'bai1', type: 'multi', q: 'Câu 45: Công ty Minh An đặt mua 10 máy tính của Công ty Thành Đạt qua email để phục vụ kinh doanh. Khi nhận hàng, Minh An phát hiện 10 máy không đúng cấu hình đã thỏa thuận. Thành Đạt cho rằng giao dịch qua email nên chỉ áp dụng Luật Giao dịch điện tử để giải quyết. Minh An cần lựa chọn hai hướng đối chiếu pháp luật nào sau đây?', hint: 'Sinh viên chọn 2 phương án đúng nhất.', options: ['A. Đối chiếu Luật Thương mại và thỏa thuận hợp đồng để xác định nghĩa vụ giao hàng đúng cấu hình, trách nhiệm khi vi phạm', 'B. Đối chiếu Luật Giao dịch điện tử để xem xét giá trị pháp lý của email và dữ liệu giao dịch', 'C. Chỉ đối chiếu quy chế của nhà cung cấp email vì hợp đồng được giao kết trên hệ thống này', 'D. Chỉ đối chiếu Luật Giao dịch điện tử để xác định cả chất lượng hàng hóa và mọi chế tài do giao hàng sai'], answer: [0, 1] }
-    ];
+  <div id="resultMessage"></div>
 
-    let currentMode = 'all';
-    let quizList = [];
-    let currentIndex = 0;
-    let userAnswers = {};
-    let checkedStatus = {};
+  <div id="wrongSection" class="hidden">
+    <h3>Những câu cần ôn lại</h3>
+    <div id="wrongList" class="wronglist"></div>
 
-    function shuffleArray(arr) {
-      const a = [...arr];
-      for (let i = a.length - 1; i > 0; i--) {
+    <button class="btn primary" id="retryWrong">
+      Làm lại những câu sai
+    </button>
+  </div>
+
+  <button class="btn primary" id="retryAll">
+    Làm lại lượt này
+  </button>
+
+  <button class="btn secondary" id="backHome">
+    Về trang chọn bài
+  </button>
+
+</section>
+
+</main>
+
+<footer>
+  Ôn tập cá nhân · Pháp luật Thương mại điện tử
+</footer>
+
+<script>
+  // ==========================================
+// PHẦN 2: XỬ LÝ CHỨC NĂNG WEB ÔN TẬP
+// ==========================================
+
+// Dữ liệu câu hỏi sẽ được bổ sung ở phần dữ liệu riêng.
+const QUESTIONS = window.QUESTIONS || [];
+
+const $ = id => document.getElementById(id);
+
+const lessonCounts = QUESTIONS.reduce((a, q) => {
+    a[q.lesson] = (a[q.lesson] || 0) + 1;
+    return a;
+}, {});
+
+let queue = [];
+let index = 0;
+let mode = "";
+let checked = {};
+let userAnswers = {};
+let wrongIds = [];
+let lastResult = [];
+let shuffled = false;
+let activeSession = null;
+
+// Trộn ngẫu nhiên câu hỏi
+function shuffle(arr) {
+    const a = [...arr];
+
+    for (let i = a.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [a[i], a[j]] = [a[j], a[i]];
-      }
-      return a;
     }
 
-    function showScreen(id) {
-      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
+    return a;
+}
+
+// Chuẩn hóa văn bản để so sánh đáp án
+function normalize(s) {
+    return String(s ?? "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[.,;:!?]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+}
+
+// Chuyển giữa các màn hình
+function show(id) {
+    ["home", "quiz", "result"].forEach(x => {
+        $(x).classList.toggle("hidden", x !== id);
+    });
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+// Lưu tiến độ học tập
+function save() {
+    try {
+        localStorage.setItem(
+            "pltmdt-answers",
+            JSON.stringify({
+                checked,
+                userAnswers,
+                activeSession: activeSession
+                    ? {
+                        ids: queue.map(q => q.id),
+                        index,
+                        mode,
+                        shuffled
+                    }
+                    : null
+            })
+        );
+    } catch (e) {
+        console.warn("Không thể lưu tiến độ:", e);
     }
+}
 
-    function goHome() {
-      showScreen('home-screen');
+// Đọc tiến độ đã lưu
+function load() {
+    try {
+        const x = JSON.parse(
+            localStorage.getItem("pltmdt-answers") || "{}"
+        );
+
+        checked = x.checked || {};
+        userAnswers = x.userAnswers || {};
+        activeSession = x.activeSession || null;
+
+    } catch (e) {
+        checked = {};
+        userAnswers = {};
+        activeSession = null;
     }
+}
 
-    function startQuiz(mode, customList = null) {
-      currentMode = mode;
-      if (customList) {
-        quizList = [...customList];
-      } else {
-        if (mode === 'all') quizList = [...ALL_QUESTIONS];
-        else quizList = ALL_QUESTIONS.filter(q => q.lesson === mode);
-      }
+// Hiển thị danh sách các bài học
+function renderLessons() {
+    const grid = $("lessonGrid");
+    grid.innerHTML = "";
 
-      if (document.getElementById('shuffle-toggle').checked && !customList) {
-        quizList = shuffleArray(quizList);
-      }
+    Object.keys(lessonCounts)
+        .sort((a, b) =>
+            Number(a.replace(/\D/g, "")) -
+            Number(b.replace(/\D/g, ""))
+        )
+        .forEach(lesson => {
 
-      currentIndex = 0;
-      userAnswers = {};
-      checkedStatus = {};
-      showScreen('quiz-screen');
-      renderQuestion();
-    }
+            const button = document.createElement("button");
 
-    function shuffleCurrentQuiz() {
-      quizList = shuffleArray(quizList);
-      currentIndex = 0;
-      renderQuestion();
-    }
+            button.className = "lesson";
 
-    function jumpToQuestion(index) {
-      currentIndex = index;
-      renderQuestion();
-    }
+            button.innerHTML = `
+                <strong>${lesson}</strong>
+                <span>${lessonCounts[lesson]} câu hỏi</span>
+            `;
 
-    function getTypeLabel(type) {
-      if (type === 'single') return 'Trắc nghiệm 1 đáp án';
-      if (type === 'multi') return 'Trắc nghiệm nhiều đáp án';
-      if (type === 'matching') return 'Ghép nối';
-      if (type === 'fill') return 'Điền từ';
-      return 'Câu hỏi';
-    }
+            button.onclick = () => {
+                start(
+                    QUESTIONS.filter(q => q.lesson === lesson),
+                    lesson,
+                    false
+                );
+            };
 
-    function renderPalette() {
-      const palette = document.getElementById('question-palette');
-      let html = '';
-      quizList.forEach((q, idx) => {
-        let cls = 'palette-btn';
-        if (checkedStatus[q.id] === true) cls += ' correct';
-        else if (checkedStatus[q.id] === false) cls += ' wrong';
-        else if (hasUserAnswer(q.id)) cls += ' answered';
-
-        if (idx === currentIndex) cls += ' current';
-        html += `<button class="${cls}" onclick="jumpToQuestion(${idx})">${idx + 1}</button>`;
-      });
-      palette.innerHTML = html;
-    }
-
-    function hasUserAnswer(qId) {
-      const ans = userAnswers[qId];
-      if (!ans) return false;
-      if (Array.isArray(ans)) return ans.some(v => v !== '' && v !== null && v !== undefined);
-      return false;
-    }
-
-    function renderQuestion() {
-      const q = quizList[currentIndex];
-      document.getElementById('progress-text').textContent = `Câu ${currentIndex + 1} / ${quizList.length}`;
-      document.getElementById('q-type-badge').textContent = getTypeLabel(q.type);
-      document.getElementById('progress-fill').style.width = `${((currentIndex + 1) / quizList.length) * 100}%`;
-
-      document.getElementById('btn-prev').disabled = currentIndex === 0;
-      document.getElementById('btn-next').textContent = (currentIndex === quizList.length - 1) ? 'Xem kết quả →' : 'Câu tiếp →';
-
-      const container = document.getElementById('question-container');
-      let html = `<div class="question-text">${q.q}</div>`;
-      if (q.hint) html += `<div class="question-hint">${q.hint}</div>`;
-
-      const saved = userAnswers[q.id];
-
-      if (q.type === 'single' || q.type === 'multi') {
-        const inputType = q.type === 'single' ? 'radio' : 'checkbox';
-        html += `<div class="choices">`;
-        q.options.forEach((opt, idx) => {
-          const isChecked = Array.isArray(saved) && saved.includes(idx);
-          html += `
-            <label class="choice-item ${isChecked ? 'selected' : ''}" id="opt-label-${idx}">
-              <input type="${inputType}" name="qopt" value="${idx}" ${isChecked ? 'checked' : ''} onchange="onOptionChange(${q.id}, '${q.type}', ${idx})" />
-              <span>${opt}</span>
-            </label>`;
+            grid.appendChild(button);
         });
-        html += `</div>`;
-      } else if (q.type === 'matching') {
-        const allRights = q.pairs.map(p => p.right);
-        const currentVals = saved || q.pairs.map(() => '');
-        q.pairs.forEach((p, idx) => {
-          html += `<div class="match-row">
-            <div><strong>${p.left}</strong></div>
-            <div>
-              <select onchange="onMatchChange(${q.id}, ${idx}, this.value)">
-                <option value="">-- Chọn đáp án ghép --</option>
-                ${allRights.map(r => `<option value="${r.replace(/"/g, '&quot;')}" ${currentVals[idx] === r ? 'selected' : ''}>${r}</option>`).join('')}
-              </select>
-            </div>
-          </div>`;
-        });
-      } else if (q.type === 'fill') {
-        const currentVals = saved || q.blanks.map(() => '');
-        q.blanks.forEach((_, idx) => {
-          html += `<div class="fill-group">
-            <label>Vị trí (${idx + 1}):</label>
-            <input type="text" value="${currentVals[idx] || ''}" placeholder="Nhập đáp án..." oninput="onFillChange(${q.id}, ${idx}, this.value)" />
-          </div>`;
-        });
-      }
+}
 
-      container.innerHTML = html;
+// Bắt đầu lượt ôn tập
+function start(list, label, random) {
 
-      const fb = document.getElementById('feedback-box');
-      if (checkedStatus[q.id] !== undefined) {
-        showFeedback(q, checkedStatus[q.id]);
-      } else {
-        fb.className = 'feedback';
-        fb.innerHTML = '';
-      }
+    queue = random ? shuffle(list) : [...list];
 
-      renderPalette();
-    }
+    index = 0;
+    mode = label;
+    shuffled = random;
+    wrongIds = [];
+    lastResult = [];
 
-    function onOptionChange(qId, type, idx) {
-      if (type === 'single') {
-        userAnswers[qId] = [idx];
-        document.querySelectorAll('.choice-item').forEach(el => el.classList.remove('selected'));
-        document.getElementById(`opt-label-${idx}`).classList.add('selected');
-      } else {
-        let arr = Array.isArray(userAnswers[qId]) ? [...userAnswers[qId]] : [];
-        if (arr.includes(idx)) arr = arr.filter(i => i !== idx);
-        else arr.push(idx);
-        userAnswers[qId] = arr;
-        document.getElementById(`opt-label-${idx}`).classList.toggle('selected', arr.includes(idx));
-      }
-      renderPalette();
-    }
+    queue.forEach(q => {
+        delete checked[q.id];
+        delete userAnswers[q.id];
+    });
 
-    function onMatchChange(qId, idx, val) {
-      const q = quizList.find(x => x.id === qId);
-      let arr = Array.isArray(userAnswers[qId]) ? [...userAnswers[qId]] : q.pairs.map(() => '');
-      arr[idx] = val;
-      userAnswers[qId] = arr;
-      renderPalette();
-    }
+    activeSession = {
+        ids: queue.map(q => q.id),
+        index,
+        mode,
+        shuffled
+    };
 
-    function onFillChange(qId, idx, val) {
-      const q = quizList.find(x => x.id === qId);
-      let arr = Array.isArray(userAnswers[qId]) ? [...userAnswers[qId]] : q.blanks.map(() => '');
-      arr[idx] = val;
-      userAnswers[qId] = arr;
-      renderPalette();
-    }
+    save();
+    show("quiz");
+    renderQuestion();
+}
 
-    function normalizeText(str) {
-      return (str || '').toLowerCase().trim().replace(/\s+/g, ' ').replace(/,/g, '');
-    }
+// Lấy mã câu hỏi
+function qkey(q) {
+    return q.id;
+}
 
-    function checkAnswer() {
-      const q = quizList[currentIndex];
-      const ans = userAnswers[q.id];
-      let isCorrect = false;
+// Tên dạng câu hỏi
+function typeName(type) {
+    return {
+        single: "Một đáp án",
+        multi: "Nhiều đáp án",
+        truefalse: "Đúng / Sai",
+        matching: "Ghép nối",
+        fill: "Điền từ"
+    }[type] || "Câu hỏi";
+}
 
-      if (q.type === 'single' || q.type === 'multi') {
-        const userArr = Array.isArray(ans) ? [...ans].sort() : [];
-        const rightArr = [...q.answer].sort();
-        isCorrect = JSON.stringify(userArr) === JSON.stringify(rightArr);
-      } else if (q.type === 'matching') {
-        const userArr = Array.isArray(ans) ? ans : [];
-        isCorrect = q.pairs.every((p, idx) => userArr[idx] === p.right);
-      } else if (q.type === 'fill') {
-        const userArr = Array.isArray(ans) ? ans : [];
-        isCorrect = q.blanks.every((b, idx) => normalizeText(userArr[idx]) === normalizeText(b));
-      }
+// ==========================================
+// DANH SÁCH CÂU HỎI TRONG KHI LÀM BÀI
+// ==========================================
 
-      checkedStatus[q.id] = isCorrect;
-      showFeedback(q, isCorrect);
-      renderPalette();
-    }
+function renderQuestionNavigator() {
 
-    function showFeedback(q, isCorrect) {
-      const fb = document.getElementById('feedback-box');
-      if (isCorrect) {
-        fb.className = 'feedback show correct';
-        fb.innerHTML = `<strong>✅ Chính xác!</strong> Bạn đã trả lời đúng câu này.`;
-      } else {
-        let rightText = '';
-        if (q.type === 'single' || q.type === 'multi') {
-          rightText = q.answer.map(i => `<div>• ${q.options[i]}</div>`).join('');
-        } else if (q.type === 'matching') {
-          rightText = q.pairs.map(p => `<div>• ${p.left} → <em>${p.right}</em></div>`).join('');
-        } else if (q.type === 'fill') {
-          rightText = q.blanks.map((b, i) => `<div>• (${i + 1}) ${b}</div>`).join('');
+    const host = $("questionNavList");
+
+    if (!host) return;
+
+    const reviewed = queue.filter(
+        q => checked[qkey(q)] !== undefined
+    ).length;
+
+    $("qnavCount").textContent =
+        `${queue.length} câu · ${reviewed} đã kiểm tra`;
+
+    host.innerHTML = "";
+
+    const groups = new Map();
+
+    queue.forEach((q, i) => {
+
+        if (!groups.has(q.lesson)) {
+            groups.set(q.lesson, []);
         }
-        fb.className = 'feedback show wrong';
-        fb.innerHTML = `<strong>❌ Chưa chính xác!</strong>Đáp án đúng là:${rightText}`;
-      }
 
-      if (q.type === 'single' || q.type === 'multi') {
-        q.options.forEach((_, idx) => {
-          const el = document.getElementById(`opt-label-${idx}`);
-          if (!el) return;
-          el.classList.remove('correct', 'wrong');
-          if (q.answer.includes(idx)) el.classList.add('correct');
-          else if (Array.isArray(userAnswers[q.id]) && userAnswers[q.id].includes(idx)) el.classList.add('wrong');
+        groups.get(q.lesson).push({
+            q,
+            i
         });
-      }
+    });
+
+    for (const [lesson, items] of groups) {
+
+        const section = document.createElement("div");
+        section.className = "qnavgroup";
+
+        const heading = document.createElement("b");
+        heading.textContent = lesson;
+
+        section.appendChild(heading);
+
+        const grid = document.createElement("div");
+        grid.className = "qnavgrid";
+
+        items.forEach(({ q, i }) => {
+
+            const btn = document.createElement("button");
+
+            btn.type = "button";
+            btn.className = "qnavbtn";
+
+            const status = checked[qkey(q)];
+
+            // Đánh dấu câu hiện tại
+            if (i === index) {
+                btn.classList.add("current");
+            }
+
+            // Câu đã trả lời đúng
+            else if (status === true) {
+                btn.classList.add("right");
+            }
+
+            // Câu đã trả lời sai
+            else if (status === false) {
+                btn.classList.add("wrong");
+            }
+
+            btn.textContent = q.number || String(i + 1);
+
+            btn.title =
+                `${lesson} · Câu ${q.number || i + 1}`;
+
+            // Nhấn vào số câu để chuyển nhanh
+            btn.onclick = () => {
+
+                index = i;
+
+                if (activeSession) {
+                    activeSession.index = index;
+                }
+
+                save();
+                renderQuestion();
+            };
+
+            grid.appendChild(btn);
+        });
+
+        section.appendChild(grid);
+        host.appendChild(section);
+    }
+}
+
+// ==========================================
+// HIỂN THỊ CÂU HỎI
+// ==========================================
+
+function renderQuestion() {
+
+    const q = queue[index];
+
+    if (!q) {
+        finish();
+        return;
     }
 
-    function prevQuestion() {
-      if (currentIndex > 0) {
-        currentIndex--;
+    $("modeTag").textContent =
+        mode + (shuffled ? " · Đã trộn" : "");
+
+    $("typeTag").textContent = typeName(q.type);
+
+    $("counter").textContent =
+        `Câu ${index + 1} / ${queue.length} · ${q.lesson} · Câu ${q.number}`;
+
+    $("scoreMini").textContent =
+        `Đã kiểm tra: ${queue.filter(x =>
+            checked[qkey(x)] !== undefined
+        ).length}`;
+
+    $("progressBar").style.width =
+        ((index + 1) / queue.length * 100) + "%";
+
+    renderQuestionNavigator();
+
+    $("questionStem").textContent = q.stem || q.prompt;
+
+    $("instruction").classList.add("hidden");
+    $("instruction").textContent = "";
+
+    $("feedback").className = "feedback hidden";
+    $("feedback").innerHTML = "";
+
+    $("answerArea").innerHTML = "";
+
+    const saved = userAnswers[qkey(q)] || {};
+
+    // DẠNG 1: TRẮC NGHIỆM MỘT ĐÁP ÁN
+    // DẠNG 2: TRẮC NGHIỆM NHIỀU ĐÁP ÁN
+
+    if (q.type === "single" || q.type === "multi") {
+
+        $("instruction").textContent =
+            q.type === "multi"
+                ? "Chọn tất cả phương án đúng."
+                : "Chọn một phương án đúng.";
+
+        $("instruction").classList.remove("hidden");
+
+        const wrap = document.createElement("div");
+        wrap.className = "options";
+
+        q.options.forEach(o => {
+
+            const lab = document.createElement("label");
+            lab.className = "option";
+
+            const inp = document.createElement("input");
+
+            inp.type = q.type === "single"
+                ? "radio"
+                : "checkbox";
+
+            inp.name = "choice";
+            inp.value = o.id;
+
+            inp.checked = q.type === "single"
+                ? saved === o.id
+                : (saved || []).includes(o.id);
+
+            inp.addEventListener("change", () => {
+
+                if (q.type === "single") {
+
+                    userAnswers[qkey(q)] = o.id;
+
+                } else {
+
+                    userAnswers[qkey(q)] = [
+                        ...document.querySelectorAll(
+                            'input[name="choice"]:checked'
+                        )
+                    ].map(x => x.value);
+                }
+
+                save();
+            });
+
+            const letter = document.createElement("span");
+            letter.className = "letter";
+            letter.textContent = o.id + ".";
+
+            const txt = document.createElement("span");
+            txt.textContent = o.text;
+
+            lab.append(inp, letter, txt);
+            wrap.appendChild(lab);
+        });
+
+        $("answerArea").appendChild(wrap);
+    }
+
+    // DẠNG 3: ĐÚNG / SAI
+
+    else if (q.type === "truefalse") {
+
+        $("instruction").textContent =
+            "Chọn Đúng hoặc Sai cho từng nhận định.";
+
+        $("instruction").classList.remove("hidden");
+
+        q.sub.forEach((s, i) => {
+
+            const box = document.createElement("div");
+            box.className = "subitem";
+
+            const text = document.createElement("div");
+            text.textContent = (i + 1) + ". " + s.text;
+
+            box.appendChild(text);
+
+            const row = document.createElement("div");
+            row.className = "tfbuttons";
+
+            ["Đúng", "Sai"].forEach(v => {
+
+                const label = document.createElement("label");
+
+                const inp = document.createElement("input");
+
+                inp.type = "radio";
+                inp.name = "tf" + i;
+                inp.value = v;
+
+                inp.checked = saved[i] === v;
+
+                inp.onchange = () => {
+
+                    const a = userAnswers[qkey(q)] || {};
+
+                    a[i] = v;
+
+                    userAnswers[qkey(q)] = a;
+
+                    save();
+                };
+
+                label.append(inp, document.createTextNode(" " + v));
+
+                row.appendChild(label);
+            });
+
+            box.appendChild(row);
+
+            $("answerArea").appendChild(box);
+        });
+    }
+
+    // DẠNG 4: GHÉP NỐI
+
+    else if (q.type === "matching") {
+
+        $("instruction").textContent =
+            "Chọn nội dung ghép tương ứng ở danh sách bên phải.";
+
+        $("instruction").classList.remove("hidden");
+
+        const rights = shuffle([
+            ...new Set(
+                q.options && q.options.length
+                    ? q.options.map(o => o.text)
+                    : q.pairs.map(p => p.right)
+            )
+        ]);
+
+        q.pairs.forEach((p, i) => {
+
+            const row = document.createElement("div");
+            row.className = "matchrow";
+
+            const left = document.createElement("div");
+
+            left.textContent = (i + 1) + ". " + p.left;
+
+            const select = document.createElement("select");
+
+            select.innerHTML =
+                '<option value="">-- Chọn đáp án ghép --</option>';
+
+            rights.forEach(r => {
+
+                const option = document.createElement("option");
+
+                option.value = r;
+                option.textContent = r;
+
+                select.appendChild(option);
+            });
+
+            select.value = saved[i] || "";
+
+            select.onchange = () => {
+
+                const a = userAnswers[qkey(q)] || {};
+
+                a[i] = select.value;
+
+                userAnswers[qkey(q)] = a;
+
+                save();
+            };
+
+            row.append(left, select);
+
+            $("answerArea").appendChild(row);
+        });
+    }
+
+    // DẠNG 5: ĐIỀN KHUYẾT
+
+    else if (q.type === "fill") {
+
+        $("instruction").textContent =
+            "Điền từ hoặc cụm từ còn thiếu.";
+
+        $("instruction").classList.remove("hidden");
+
+        q.fillAnswers.forEach((answer, i) => {
+
+            const row = document.createElement("div");
+            row.className = "fillrow";
+
+            const label = document.createElement("label");
+
+            label.textContent = "Ô trống " + (i + 1);
+
+            const input = document.createElement("input");
+
+            input.className = "fillinput";
+            input.type = "text";
+            input.placeholder = "Nhập đáp án...";
+            input.value = saved[i] || "";
+
+            input.oninput = () => {
+
+                const v = userAnswers[qkey(q)] || {};
+
+                v[i] = input.value;
+
+                userAnswers[qkey(q)] = v;
+
+                save();
+            };
+
+            row.append(label, input);
+
+            $("answerArea").appendChild(row);
+        });
+    }
+
+    const wasChecked = checked[qkey(q)] !== undefined;
+
+    $("checkBtn").classList.toggle("hidden", wasChecked);
+
+    $("nextBtn").classList.toggle(
+        "hidden",
+        !wasChecked || index === queue.length - 1
+    );
+
+    $("finishBtn").classList.toggle(
+        "hidden",
+        !wasChecked || index !== queue.length - 1
+    );
+
+    if (wasChecked) {
+        showFeedback(q, checked[qkey(q)]);
+    }
+
+    $("prevBtn").disabled = index === 0;
+}
+
+// ==========================================
+// KIỂM TRA ĐÁP ÁN
+// ==========================================
+
+function evaluate(q) {
+
+    const a = userAnswers[qkey(q)] || {};
+
+    if (q.type === "single") {
+
+        return q.correct.length === 1 &&
+            a === q.correct[0];
+    }
+
+    if (q.type === "multi") {
+
+        const got = [...(a || [])].sort();
+
+        const want = [...q.correct].sort();
+
+        return got.length === want.length &&
+            got.every((v, i) => v === want[i]);
+    }
+
+    if (q.type === "truefalse") {
+
+        return q.sub.length > 0 &&
+            q.sub.every((s, i) => a[i] === s.answer);
+    }
+
+    if (q.type === "matching") {
+
+        return q.pairs.length > 0 &&
+            q.pairs.every((p, i) => a[i] === p.right);
+    }
+
+    if (q.type === "fill") {
+
+        return q.fillAnswers.length > 0 &&
+            q.fillAnswers.every((ans, i) =>
+                normalize(a[i]) === normalize(ans)
+            );
+    }
+
+    return false;
+}
+
+// Lấy đáp án đúng để hiển thị
+function correctText(q) {
+
+    if (q.type === "single" || q.type === "multi") {
+
+        return q.options
+            .filter(o => q.correct.includes(o.id))
+            .map(o => o.id + ". " + escapeHtml(o.text))
+            .join("<br>");
+    }
+
+    if (q.type === "truefalse") {
+
+        return q.sub.map((s, i) =>
+            (i + 1) + ". " +
+            escapeHtml(s.text) +
+            " — " + escapeHtml(s.answer)
+        ).join("<br>");
+    }
+
+    if (q.type === "matching") {
+
+        return q.pairs.map((p, i) =>
+            (i + 1) + ". " +
+            escapeHtml(p.left) +
+            " → " +
+            escapeHtml(p.right)
+        ).join("<br>");
+    }
+
+    if (q.type === "fill") {
+
+        return q.fillAnswers
+            .map(escapeHtml)
+            .join(" ; ");
+    }
+
+    return "Không tìm thấy đáp án.";
+}
+
+// Hiển thị thông báo đúng hoặc sai
+function showFeedback(q, isCorrect) {
+
+    const f = $("feedback");
+
+    f.className = "feedback " + (isCorrect ? "ok" : "no");
+
+    f.innerHTML = isCorrect
+        ? "✓ Chính xác! Bạn đã trả lời đúng."
+        : `
+            ✗ Chưa chính xác.
+            <div class="explain">
+                <b>Đáp án đúng:</b><br>
+                ${correctText(q)}
+            </div>
+        `;
+}
+
+// Xác nhận đáp án hiện tại
+function checkCurrent() {
+
+    const q = queue[index];
+
+    if (q.type === "multi") {
+
+        userAnswers[qkey(q)] = [
+            ...document.querySelectorAll(
+                'input[name="choice"]:checked'
+            )
+        ].map(x => x.value);
+    }
+
+    const valid = evaluate(q);
+
+    checked[qkey(q)] = valid;
+
+    if (!valid && !wrongIds.includes(qkey(q))) {
+        wrongIds.push(qkey(q));
+    }
+
+    save();
+
+    showFeedback(q, valid);
+
+    renderQuestionNavigator();
+
+    $("checkBtn").classList.add("hidden");
+
+    $("nextBtn").classList.toggle(
+        "hidden",
+        index === queue.length - 1
+    );
+
+    $("finishBtn").classList.toggle(
+        "hidden",
+        index !== queue.length - 1
+    );
+
+    $("scoreMini").textContent =
+        `Đã kiểm tra: ${queue.filter(
+            x => checked[qkey(x)] !== undefined
+        ).length}`;
+}
+
+// ==========================================
+// KẾT QUẢ VÀ LÀM LẠI CÂU SAI
+// ==========================================
+
+function finish() {
+
+    const reviewed = queue.filter(
+        q => checked[qkey(q)] !== undefined
+    );
+
+    activeSession = null;
+
+    save();
+
+    const wrong = reviewed.filter(
+        q => checked[qkey(q)] === false
+    );
+
+    const right = reviewed.filter(
+        q => checked[qkey(q)] === true
+    );
+
+    lastResult = wrong;
+
+    $("correctCount").textContent = right.length;
+
+    $("wrongCount").textContent = wrong.length;
+
+    $("percent").textContent =
+        (reviewed.length
+            ? Math.round(right.length / reviewed.length * 100)
+            : 0) + "%";
+
+    $("resultMessage").textContent =
+        `Bạn đã kiểm tra ${reviewed.length}/${queue.length} câu. ` +
+        (wrong.length
+            ? "Hãy làm lại các câu sai để củng cố kiến thức."
+            : "Tuyệt vời! Không có câu nào sai trong lượt đã kiểm tra.");
+
+    $("wrongSection").classList.toggle(
+        "hidden",
+        wrong.length === 0
+    );
+
+    $("wrongList").innerHTML = wrong.map(q => `
+        <div class="wrongitem">
+            <b>${escapeHtml(q.lesson)} · Câu ${escapeHtml(q.number)}</b>
+            <br>
+            ${escapeHtml(q.prompt)}
+        </div>
+    `).join("");
+
+    $("retryWrong").onclick = () => {
+        start(wrong, mode + " · Làm lại câu sai", false);
+    };
+
+    $("retryAll").onclick = () => {
+        start(queue, mode + " · Làm lại", shuffled);
+    };
+
+    show("result");
+}
+
+// Tránh lỗi khi hiển thị nội dung văn bản
+function escapeHtml(s) {
+
+    return String(s).replace(/[&<>"']/g, c => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    }[c]));
+}
+
+// ==========================================
+// CÁC NÚT ĐIỀU KHIỂN
+// ==========================================
+
+$("allBtn").onclick = () => {
+    start(QUESTIONS, "Tất cả 8 bài", false);
+};
+
+$("shuffleAllBtn").onclick = () => {
+    start(QUESTIONS, "Tất cả 8 bài", true);
+};
+
+$("prevBtn").onclick = () => {
+
+    if (index > 0) {
+
+        index--;
+
+        if (activeSession) {
+            activeSession.index = index;
+        }
+
+        save();
         renderQuestion();
-      }
     }
+};
 
-    function nextQuestion() {
-      if (currentIndex < quizList.length - 1) {
-        currentIndex++;
+$("nextBtn").onclick = () => {
+
+    if (index < queue.length - 1) {
+
+        index++;
+
+        if (activeSession) {
+            activeSession.index = index;
+        }
+
+        save();
         renderQuestion();
-      } else {
-        showResults();
-      }
+    }
+};
+
+$("checkBtn").onclick = checkCurrent;
+
+$("finishBtn").onclick = finish;
+
+$("quitBtn").onclick = () => {
+
+    activeSession = null;
+
+    save();
+
+    show("home");
+};
+
+$("backHome").onclick = () => show("home");
+
+// Xóa tiến độ
+$("clearProgress").onclick = () => {
+
+    if (confirm("Bạn có chắc muốn xóa toàn bộ tiến độ?")) {
+
+        checked = {};
+        userAnswers = {};
+        activeSession = null;
+
+        localStorage.removeItem("pltmdt-answers");
+
+        location.reload();
+    }
+};
+
+// ==========================================
+// KHỞI ĐỘNG ỨNG DỤNG
+// ==========================================
+
+load();
+
+renderLessons();
+
+if (activeSession && Array.isArray(activeSession.ids)) {
+
+    const byId = new Map(
+        QUESTIONS.map(q => [q.id, q])
+    );
+
+    const restored = activeSession.ids
+        .map(id => byId.get(id))
+        .filter(Boolean);
+
+    if (restored.length) {
+
+        queue = restored;
+
+        index = Math.min(
+            activeSession.index || 0,
+            queue.length - 1
+        );
+
+        mode = activeSession.mode || "Tiếp tục ôn tập";
+
+        shuffled = !!activeSession.shuffled;
+
+        show("quiz");
+
+        renderQuestion();
+
+    } else {
+
+        show("home");
     }
 
-    function showResults() {
-      let correctCount = 0;
-      quizList.forEach(q => {
-        if (checkedStatus[q.id] === true) correctCount++;
-      });
-      const total = quizList.length;
-      const wrongCount = total - correctCount;
+} else {
 
-      document.getElementById('final-score').textContent = `${correctCount}/${total}`;
-      document.getElementById('result-stats').innerHTML =
-        `Bạn trả lời đúng <strong>${correctCount}</strong> câu, sai hoặc chưa kiểm tra <strong>${wrongCount}</strong> câu.`;
-      document.getElementById('btn-retry-wrong').style.display = wrongCount > 0 ? 'inline-block' : 'none';
-      showScreen('result-screen');
-    }
-
-    function retryWrong() {
-      const wrongList = quizList.filter(q => checkedStatus[q.id] !== true);
-      if (wrongList.length > 0) {
-        startQuiz(currentMode, wrongList);
-      }
-    }
-  </script>
-</body>
-</html>
+    show("home");
+}
