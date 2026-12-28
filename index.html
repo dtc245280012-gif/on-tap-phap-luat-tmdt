@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Trắc Nghiệm - Pháp Luật Thương Mại Điện Tử</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; padding: 20px; }
+    .container { max-width: 850px; margin: 0 auto; }
+
+    .header { text-align: center; margin-bottom: 24px; }
+    .header h1 { color: var(--primary); font-size: 1.8rem; margin-bottom: 6px; }
+    .header p { color: var(--muted); font-size: 0.95rem; }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 24px 28px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      margin-bottom: 20px;
+    }
+
+    /* Setup Screen */
+    .lesson-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 16px 0 24px;
+    }
+    .lesson-btn {
+      padding: 14px 16px;
+      border: 2px solid var(--border);
+      background: #fff;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text);
+      transition: all 0.2s;
+      text-align: left;
+    }
+    .lesson-btn:hover { border-color: var(--primary); background: #eff6ff; }
+    .lesson-btn.active { border-color: var(--primary); background: var(--primary); color: #fff; }
+    .lesson-btn span { display: block; font-size: 0.8rem; font-weight: 400; opacity: 0.85; margin-top: 2px; }
+
+    .options-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .toggle-label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 500; }
+    .toggle-label input { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; }
+
+    /* Buttons */
+    .btn {
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline { background: #fff; border: 1.5px solid var(--border); color: var(--text); }
+    .btn-outline:hover { background: #f8fafc; border-color: #cbd5e1; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { opacity: 0.92; }
+    .btn-warning { background: #f59e0b; color: #fff; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* Quiz Screen */
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .progress-bar { height: 8px; background: var(--border); border-radius: 99px; overflow: hidden; margin-bottom: 20px; }
+    .progress-fill { height: 100%; background: var(--primary); transition: width 0.3s; }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: #e0e7ff;
+      color: #3730a3;
+      margin-bottom: 10px;
+      margin-right: 6px;
+    }
+    .badge-type { background: #fef3c7; color: #92400e; }
+
+    .q-title { font-size: 1.15rem; font-weight: 600; margin-bottom: 18px; white-space: pre-line; }
+
+    /* Single / Multi choice */
+    .choice-list { display: flex; flex-direction: column; gap: 10px; }
+    .choice-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 16px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .choice-item:hover { border-color: #93c5fd; background: #f8fafc; }
+    .choice-item.selected { border-color: var(--primary); background: #eff6ff; }
+    .choice-item.correct { border-color: var(--success); background: var(--success-bg); }
+    .choice-item.wrong { border-color: var(--danger); background: var(--danger-bg); }
+    .choice-item input { margin-top: 4px; width: 17px; height: 17px; accent-color: var(--primary); cursor: pointer; }
+
+    /* True/False table */
+    .tf-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .tf-text { flex: 1; min-width: 240px; }
+    .tf-btns { display: flex; gap: 8px; }
+    .tf-btn {
+      padding: 6px 14px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .tf-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .tf-row.correct { border-color: var(--success); background: var(--success-bg); }
+    .tf-row.wrong { border-color: var(--danger); background: var(--danger-bg); }
+
+    /* Matching */
+    .match-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: center;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 600px) { .match-row { grid-template-columns: 1fr; } }
+    .match-row select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 0.92rem;
+    }
+    .match-row.correct { border-color: var(--success); background: var(--success-bg); }
+    .match-row.wrong { border-color: var(--danger); background: var(--danger-bg); }
+
+    /* Fill blank */
+    .fill-group { margin-bottom: 14px; }
+    .fill-group label { display: block; font-weight: 600; margin-bottom: 6px; }
+    .fill-group input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .fill-group input.correct { border-color: var(--success); background: var(--success-bg); }
+    .fill-group input.wrong { border-color: var(--danger); background: var(--danger-bg); }
+
+    /* Feedback */
+    .feedback {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-weight: 500;
+      display: none;
+    }
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--success-bg); color: #166534; border: 1px solid #86efac; }
+    .feedback.err { background: var(--danger-bg); color: #991b1b; border: 1px solid #fca5a5; }
+    .feedback .ans-detail { margin-top: 6px; font-weight: 400; font-size: 0.95rem; color: #1e293b; }
+
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nav-group { display: flex; gap: 10px; }
+
+    /* Result screen */
+    .score-box { text-align: center; padding: 20px 0; }
+    .score-num { font-size: 3rem; font-weight: 800; color: var(--primary); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Ôn Tập Pháp Luật Thương Mại Điện Tử</h1>
+      <p>Hệ thống trắc nghiệm đầy đủ 5 dạng câu: 1 đáp án, nhiều đáp án, đúng/sai, ghép nối, điền từ</p>
+    </div>
+
+    <!-- Màn hình chọn bài -->
+    <div id="setupScreen" class="card">
+      <h2>Chọn phần ôn tập</h2>
+      <div class="lesson-grid" id="lessonGrid"></div>
+      <div class="options-bar">
+        <label class="toggle-label">
+          <input type="checkbox" id="shuffleToggle" checked />
+          Tráo đổi thứ tự câu hỏi
+        </label>
+        <button class="btn btn-primary" onclick="startQuiz()">Bắt đầu ôn tập</button>
+      </div>
+    </div>
+
+    <!-- Màn hình làm bài -->
+    <div id="quizScreen" class="card hidden">
+      <div class="progress-header">
+        <span id="progressText">Câu 1 / 10</span>
+        <button class="btn btn-outline" style="padding: 4px 12px; font-size: 0.85rem;" onclick="goHome()">← Chọn lại bài</button>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+      <div>
+        <span class="badge" id="qLesson">Bài 1</span>
+        <span class="badge badge-type" id="qType">Trắc nghiệm 1 đáp án</span>
+      </div>
+      <div class="q-title" id="qText"></div>
+      <div id="qBody"></div>
+      <div class="feedback" id="feedbackBox"></div>
+
+      <div class="nav-bar">
+        <div class="nav-group">
+          <button class="btn btn-outline" id="prevBtn" onclick="prevQuestion()">← Câu trước</button>
+          <button class="btn btn-success" id="checkBtn" onclick="checkCurrent()">Kiểm tra đáp án</button>
+        </div>
+        <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">Câu tiếp theo →</button>
+      </div>
+    </div>
+
+    <!-- Màn hình kết quả -->
+    <div id="resultScreen" class="card hidden">
+      <div class="score-box">
+        <h2>Hoàn thành bài ôn tập!</h2>
+        <div class="score-num" id="scoreNum">0 / 0</div>
+        <p id="scoreDesc" style="color: var(--muted); margin-bottom: 24px;"></p>
+        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+          <button class="btn btn-warning hidden" id="retryWrongBtn" onclick="retryWrong()">🔄 Làm lại những câu sai</button>
+          <button class="btn btn-primary" onclick="goHome()">Chọn bài khác</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Dữ liệu câu hỏi (bạn có thể bổ sung đầy đủ toàn bộ câu từ file docx vào mảng này theo đúng 5 cấu trúc type bên dưới)
+    const rawQuestions = [
+      // BÀI 1
+      {
+        lesson: "Bài 1",
+        type: "single",
+        question: "Câu 1: Pháp luật thương mại điện tử điều chỉnh hoạt động nào?",
+        options: ["A. Hoạt động thương mại", "B. Hoạt động mua bán hàng hóa điện tử", "C. Hoạt động cung ứng dịch vụ", "D. Hoạt động thương mại điện tử"],
+        answer: 3
+      },
+      {
+        lesson: "Bài 1",
+        type: "single",
+        question: "Câu 2: Đối chiếu đâu không phải là đặc điểm của pháp luật thương mại điện tử?",
+        options: ["A. Điều chỉnh quan hệ xã hội liên quan", "B. Do nhà nước ban hành hoặc thừa nhận", "C. Có tính chất bắt buộc chung", "D. Không được Nhà nước đảm bảo bằng sức mạnh cưỡng chế"],
+        answer: 3
+      },
+      {
+        lesson: "Bài 1",
+        type: "multi",
+        question: "Câu 31: Phân biệt phạm vi của pháp luật thương mại điện tử? (Chọn 2 phương án đúng nhất)",
+        options: [
+          "A. Điều chỉnh quan hệ phát sinh trong hoạt động thương mại bằng phương tiện điện tử.",
+          "B. Có liên hệ với quy định về hợp đồng và bảo vệ người tiêu dùng.",
+          "C. Chỉ áp dụng khi mọi bên đều là doanh nghiệp.",
+          "D. Chỉ điều chỉnh mua bán thiết bị điện tử."
+        ],
+        answer: [0, 1]
+      },
+      {
+        lesson: "Bài 1",
+        type: "matching",
+        question: "Câu 33: Ghép khái niệm với nội dung phù hợp.",
+        pairs: [
+          { left: "1. Pháp luật thương mại điện tử", right: "Tập hợp quy phạm điều chỉnh quan hệ thương mại điện tử." },
+          { left: "2. Phương pháp điều chỉnh", right: "Cách pháp luật tác động vào quan hệ." },
+          { left: "3. Đối tượng điều chỉnh", right: "Quan hệ xã hội được pháp luật tác động." },
+          { left: "4. Nguồn của pháp luật thương mại điện tử", right: "Các văn bản quy phạm pháp luật và nguồn pháp luật liên quan (quốc gia và quốc tế)." }
+        ]
+      },
+      {
+        lesson: "Bài 1",
+        type: "fill",
+        question: "Câu 40: Thỏa thuận giữa các bên gắn với phương pháp (1) …; yêu cầu quản lý theo thẩm quyền gắn với phương pháp (2) …",
+        blanks: [
+          { label: "Vị trí (1):", answer: "Bình đẳng, thỏa thuận" },
+          { label: "Vị trí (2):", answer: "Quyền uy, bắt buộc" }
+        ]
+      },
+
+      // BÀI 2
+      {
+        lesson: "Bài 2",
+        type: "tf",
+        question: "Câu 30: Nhung bán sản phẩm của mình và thuê Khánh livestream. Khánh không nhận chuyển quyền sở hữu hàng, chỉ giới thiệu theo hợp đồng riêng. Đánh giá từng nhận định sau đây đúng hay sai?",
+        statements: [
+          { text: "Khánh có vai trò livestream với nghĩa vụ tương ứng.", answer: true },
+          { text: "Thuê Khánh tự làm Nhung mất tư cách người bán.", answer: false },
+          { text: "Nhung vẫn là bên bán trong giao dịch hàng hóa đã mô tả.", answer: true },
+          { text: "Khánh luôn trở thành chủ quản nền tảng.", answer: false }
+        ]
+      },
+      {
+        lesson: "Bài 2",
+        type: "fill",
+        question: "Câu 41: Nền tảng chỉ bán hàng của chủ quản là nền tảng (1) ______, nền tảng cho người bán độc lập đăng ký tài khoản bán hàng là nền tảng (2) ______.",
+        blanks: [
+          { label: "Vị trí (1):", answer: "Kinh doanh trực tiếp" },
+          { label: "Vị trí (2):", answer: "Trung gian" }
+        ]
+      },
+      {
+        lesson: "Bài 2",
+        type: "matching",
+        question: "Câu 44: Tổ chức đúng thông tin theo từng loại nền tảng:",
+        pairs: [
+          { left: "Nền tảng tích hợp nhiều chức năng thương mại điện tử và dịch vụ khác", right: "Nền tảng tích hợp" },
+          { left: "Nền tảng bán hàng hóa của chủ quản", right: "Nền tảng kinh doanh trực tiếp" },
+          { left: "Nền tảng cho nhiều người bán", right: "Nền tảng trung gian" }
+        ]
+      },
+
+      // BÀI 3
+      {
+        lesson: "Bài 3",
+        type: "matching",
+        question: "Câu 25: Ghép yêu cầu vào loại giá trị pháp lý tương ứng?",
+        pairs: [
+          { left: "Đánh giá độ tin cậy nguồn và cách lưu dữ liệu", right: "Giá trị làm chứng cứ" },
+          { left: "Truy cập và sử dụng để tham chiếu", right: "Đáp ứng hình thức văn bản" },
+          { left: "Toàn vẹn và truy cập dạng hoàn chỉnh", right: "Giá trị như bản gốc" }
+        ]
+      },
+      {
+        lesson: "Bài 3",
+        type: "fill",
+        question: "Câu 26: Thông tin phải được bảo đảm (1) … từ lúc khởi tạo hoàn chỉnh và (2) … dưới dạng hoàn chỉnh.",
+        blanks: [
+          { label: "Vị trí (1):", answer: "Toàn vẹn" },
+          { label: "Vị trí (2):", answer: "Có thể truy cập và sử dụng" }
+        ]
+      },
+      {
+        lesson: "Bài 3",
+        type: "tf",
+        question: "Câu 28: Phân biệt tiêu chí lựa chọn dịch vụ chứng thực và đánh giá từng nhận định đúng hoặc sai?",
+        statements: [
+          { text: "Cần xem khả năng kiểm tra trạng thái chứng thư.", answer: true },
+          { text: "Chứng thư nước ngoài luôn được công nhận vô điều kiện.", answer: false },
+          { text: "Cần xem điều kiện cung cấp dịch vụ và phạm vi phù hợp nhu cầu.", answer: true },
+          { text: "Chỉ cần biết tên thương hiệu mà không cần xem chức năng.", answer: false }
+        ]
+      },
+
+      // BÀI 4
+      {
+        lesson: "Bài 4",
+        type: "tf",
+        question: "Câu 30: Hãy phân biệt tính chất thỏa thuận của hợp đồng mua bán và đánh giá từng nhận định sau đúng hoặc sai?",
+        statements: [
+          { text: "Quyền nghĩa vụ của bên bán và bên mua có quan hệ đối ứng", answer: true },
+          { text: "Một bên tự ghi điều kiện luôn làm bên kia bị ràng buộc", answer: false },
+          { text: "Tên gọi mua bán khiến mọi điều kiện hiệu lực không cần kiểm tra", answer: false },
+          { text: "Hợp đồng thể hiện sự thỏa thuận của các bên", answer: true }
+        ]
+      },
+      {
+        lesson: "Bài 4",
+        type: "fill",
+        question: "Câu 32: Trả lời đồng ý toàn bộ nội dung là (1) ______ ; trả lời sửa giá cần xem là (2) _______.",
+        blanks: [
+          { label: "Vị trí (1):", answer: "Chấp nhận đề nghị" },
+          { label: "Vị trí (2):", answer: "Đề nghị mới" }
+        ]
+      },
+
+      // BÀI 5
+      {
+        lesson: "Bài 5",
+        type: "matching",
+        question: "Câu 33: Ghép hoạt động vào hình thức xúc tiến phù hợp nhất.",
+        pairs: [
+          { left: "1. Video giới thiệu công dụng sản phẩm", right: "Quảng cáo thương mại" },
+          { left: "2. Tặng thêm hàng khi mua đủ lượng", right: "Khuyến mại" },
+          { left: "3. Tổ chức sự kiện nhiều gian hàng giới thiệu và tìm cơ hội giao dịch", right: "Hội chợ triển lãm thương mại" }
+        ]
+      },
+      {
+        lesson: "Bài 5",
+        type: "tf",
+        question: "Câu 34: Shop Sách X muốn tăng lượng mua và dự kiến chương trình \"mua 3 cuốn được tặng 1 túi vải\", lợi ích tặng thêm do shop tài trợ. Xác định đúng hoặc sai?",
+        statements: [
+          { text: "Việc tặng túi gắn với mua hàng có dấu hiệu của hình thức khuyến mại", answer: true },
+          { text: "Chương trình không thể là khuyến mại vì túi không cùng loại với sách", answer: false },
+          { text: "Shop cần xem quy định áp dụng cho hình thức tặng hàng hóa để xúc tiến mua bán trước khi triển khai", answer: true },
+          { text: "Chỉ cần không dùng từ khuyến mại trong bài đăng là shop không phải xem quy định về khuyến mại", answer: false }
+        ]
+      },
+
+      // BÀI 6
+      {
+        lesson: "Bài 6",
+        type: "tf",
+        question: "Câu 32: Đánh giá các nhận định sau đúng hay sai về sự phân biệt phương tiện giao kết và bản chất hợp đồng điện tử?",
+        statements: [
+          { text: "Phải xác định ý chí thỏa thuận từ nội dung dữ liệu.", answer: true },
+          { text: "Email có thể là phương tiện thể hiện đề nghị và chấp nhận.", answer: true },
+          { text: "Mọi bên cung cấp kết nối đều là bên mua trong hợp đồng.", answer: false },
+          { text: "Có đường truyền Internet là đủ chứng minh đã giao kết.", answer: false }
+        ]
+      },
+      {
+        lesson: "Bài 6",
+        type: "fill",
+        question: "Câu 42: Bấm gửi đơn có thể tạo (1) …..; phản hồi đồng ý toàn bộ còn hạn có thể là (2) …..",
+        blanks: [
+          { label: "Vị trí (1):", answer: "Đề nghị giao kết" },
+          { label: "Vị trí (2):", answer: "Chấp nhận đề nghị" }
+        ]
+      },
+
+      // BÀI 7
+      {
+        lesson: "Bài 7",
+        type: "matching",
+        question: "Câu 36: Ghép đối tượng và việc khai thác vào nhóm quyền phù hợp?",
+        pairs: [
+          { left: "Cho người khác dùng nhãn hiệu theo hợp đồng vẫn giữ sở hữu", right: "Chuyển quyền sử dụng nhãn hiệu" },
+          { left: "Sử dụng dấu hiệu đã được bảo hộ để phân biệt hàng", right: "Quyền đối với nhãn hiệu" },
+          { left: "Sao chép ảnh sáng tạo được bảo hộ", right: "Quyền tài sản thuộc quyền tác giả" }
+        ]
+      },
+      {
+        lesson: "Bài 7",
+        type: "fill",
+        question: "Câu 42 (Tuần 7): Quyền đứng tên thuộc nhóm (1) ...; quyền sao chép thuộc nhóm (2) ...",
+        blanks: [
+          { label: "Vị trí (1):", answer: "Quyền nhân thân" },
+          { label: "Vị trí (2):", answer: "Quyền tài sản" }
+        ]
+      },
+
+      // TUẦN 8
+      {
+        lesson: "Bài 8",
+        type: "single",
+        question: "Câu 1 (Tuần 8): Tội phạm được biết là hành vi vi phạm quy định pháp luật nào?",
+        options: ["A. Lao động", "B. Hành chính", "C. Dân sự", "D. Hình sự"],
+        answer: 3
+      }
+    ];
+
+    const typeLabels = {
+      single: "Trắc nghiệm 1 đáp án",
+      multi: "Trắc nghiệm nhiều đáp án",
+      tf: "Trắc nghiệm Đúng / Sai",
+      matching: "Ghép nối",
+      fill: "Điền từ"
+    };
+
+    let selectedLesson = "ALL";
+    let quizList = [];
+    let currentIndex = 0;
+    let userAnswers = {};
+    let checkedState = {};
+    let wrongIndices = new Set();
+
+    function initLessons() {
+      const grid = document.getElementById("lessonGrid");
+      const lessons = [...new Set(rawQuestions.map(q => q.lesson))];
+      grid.innerHTML = "";
+
+      const allBtn = document.createElement("button");
+      allBtn.className = "lesson-btn active";
+      allBtn.innerHTML = `Tất cả các bài<span>${rawQuestions.length} câu hỏi</span>`;
+      allBtn.onclick = () => selectLesson("ALL", allBtn);
+      grid.appendChild(allBtn);
+
+      lessons.forEach(lesson => {
+        const count = rawQuestions.filter(q => q.lesson === lesson).length;
+        const btn = document.createElement("button");
+        btn.className = "lesson-btn";
+        btn.innerHTML = `${lesson}<span>${count} câu hỏi</span>`;
+        btn.onclick = () => selectLesson(lesson, btn);
+        grid.appendChild(btn);
+      });
+    }
+
+    function selectLesson(lesson, el) {
+      selectedLesson = lesson;
+      document.querySelectorAll(".lesson-btn").forEach(b => b.classList.remove("active"));
+      el.classList.add("active");
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function startQuiz(customList = null) {
+      const doShuffle = document.getElementById("shuffleToggle").checked;
+      if (customList) {
+        quizList = doShuffle ? shuffle(customList) : [...customList];
+      } else {
+        const base = selectedLesson === "ALL" ? rawQuestions : rawQuestions.filter(q => q.lesson === selectedLesson);
+        quizList = doShuffle ? shuffle(base) : [...base];
+      }
+
+      currentIndex = 0;
+      userAnswers = {};
+      checkedState = {};
+      wrongIndices.clear();
+
+      document.getElementById("setupScreen").classList.add("hidden");
+      document.getElementById("resultScreen").classList.add("hidden");
+      document.getElementById("quizScreen").classList.remove("hidden");
+      renderQuestion();
+    }
+
+    function goHome() {
+      document.getElementById("quizScreen").classList.add("hidden");
+      document.getElementById("resultScreen").classList.add("hidden");
+      document.getElementById("setupScreen").classList.remove("hidden");
+    }
+
+    function normalizeText(str) {
+      return (str || "").trim().toLowerCase().replace(/\s+/g, " ").replace(/[.,;]+$/g, "");
+    }
+
+    function renderQuestion() {
+      const q = quizList[currentIndex];
+      document.getElementById("progressText").textContent = `Câu ${currentIndex + 1} / ${quizList.length}`;
+      document.getElementById("progressFill").style.width = `${((currentIndex + 1) / quizList.length) * 100}%`;
+      document.getElementById("qLesson").textContent = q.lesson;
+      document.getElementById("qType").textContent = typeLabels[q.type];
+      document.getElementById("qText").textContent = q.question;
+
+      document.getElementById("prevBtn").disabled = currentIndex === 0;
+      document.getElementById("nextBtn").textContent = currentIndex === quizList.length - 1 ? "Xem kết quả →" : "Câu tiếp theo →";
+
+      const body = document.getElementById("qBody");
+      body.innerHTML = "";
+      const isChecked = !!checkedState[currentIndex];
+      const saved = userAnswers[currentIndex];
+
+      if (q.type === "single" || q.type === "multi") {
+        const list = document.createElement("div");
+        list.className = "choice-list";
+        const inputType = q.type === "single" ? "radio" : "checkbox";
+        q.options.forEach((opt, idx) => {
+          const item = document.createElement("label");
+          item.className = "choice-item";
+          const isSelected = q.type === "single" ? saved === idx : (Array.isArray(saved) && saved.includes(idx));
+          if (isSelected) item.classList.add("selected");
+
+          if (isChecked) {
+            const isCorrectOpt = q.type === "single" ? q.answer === idx : q.answer.includes(idx);
+            if (isCorrectOpt) item.classList.add("correct");
+            else if (isSelected) item.classList.add("wrong");
+          }
+
+          const inp = document.createElement("input");
+          inp.type = inputType;
+          inp.name = "choice";
+          inp.checked = isSelected;
+          inp.disabled = isChecked;
+          inp.onchange = () => {
+            if (q.type === "single") {
+              userAnswers[currentIndex] = idx;
+              list.querySelectorAll(".choice-item").forEach(el => el.classList.remove("selected"));
+              item.classList.add("selected");
+            } else {
+              const cur = Array.isArray(userAnswers[currentIndex]) ? userAnswers[currentIndex] : [];
+              if (inp.checked) {
+                if (!cur.includes(idx)) cur.push(idx);
+                item.classList.add("selected");
+              } else {
+                const pos = cur.indexOf(idx);
+                if (pos > -1) cur.splice(pos, 1);
+                item.classList.remove("selected");
+              }
+              userAnswers[currentIndex] = cur;
+            }
+          };
+
+          const span = document.createElement("span");
+          span.textContent = opt;
+          item.appendChild(inp);
+          item.appendChild(span);
+          list.appendChild(item);
+        });
+        body.appendChild(list);
+      } else if (q.type === "tf") {
+        const curAns = Array.isArray(saved) ? saved : Array(q.statements.length).fill(null);
+        userAnswers[currentIndex] = curAns;
+
+        q.statements.forEach((st, idx) => {
+          const row = document.createElement("div");
+          row.className = "tf-row";
+          if (isChecked) {
+            row.classList.add(curAns[idx] === st.answer ? "correct" : "wrong");
+          }
+
+          const text = document.createElement("div");
+          text.className = "tf-text";
+          text.textContent = `${idx + 1}. ${st.text}`;
+
+          const btns = document.createElement("div");
+          btns.className = "tf-btns";
+          [true, false].forEach(val => {
+            const b = document.createElement("button");
+            b.className = "tf-btn" + (curAns[idx] === val ? " active" : "");
+            b.textContent = val ? "Đúng" : "Sai";
+            b.disabled = isChecked;
+            b.onclick = () => {
+              curAns[idx] = val;
+              userAnswers[currentIndex] = curAns;
+              btns.querySelectorAll(".tf-btn").forEach(x => x.classList.remove("active"));
+              b.classList.add("active");
+            };
+            btns.appendChild(b);
+          });
+
+          row.appendChild(text);
+          row.appendChild(btns);
+          body.appendChild(row);
+        });
+      } else if (q.type === "matching") {
+        if (!q._rightOptions) q._rightOptions = shuffle(q.pairs.map(p => p.right));
+        const curAns = Array.isArray(saved) ? saved : Array(q.pairs.length).fill("");
+        userAnswers[currentIndex] = curAns;
+
+        q.pairs.forEach((p, idx) => {
+          const row = document.createElement("div");
+          row.className = "match-row";
+          if (isChecked) {
+            row.classList.add(curAns[idx] === p.right ? "correct" : "wrong");
+          }
+
+          const left = document.createElement("div");
+          left.textContent = p.left;
+
+          const sel = document.createElement("select");
+          sel.disabled = isChecked;
+          const empty = document.createElement("option");
+          empty.value = "";
+          empty.textContent = "-- Chọn đáp án ghép --";
+          sel.appendChild(empty);
+
+          q._rightOptions.forEach(opt => {
+            const o = document.createElement("option");
+            o.value = opt;
+            o.textContent = opt;
+            if (curAns[idx] === opt) o.selected = true;
+            sel.appendChild(o);
+          });
+
+          sel.onchange = () => {
+            curAns[idx] = sel.value;
+            userAnswers[currentIndex] = curAns;
+          };
+
+          row.appendChild(left);
+          row.appendChild(sel);
+          body.appendChild(row);
+        });
+      } else if (q.type === "fill") {
+        const curAns = Array.isArray(saved) ? saved : Array(q.blanks.length).fill("");
+        userAnswers[currentIndex] = curAns;
+
+        q.blanks.forEach((bl, idx) => {
+          const grp = document.createElement("div");
+          grp.className = "fill-group";
+          const lbl = document.createElement("label");
+          lbl.textContent = bl.label;
+          const inp = document.createElement("input");
+          inp.type = "text";
+          inp.placeholder = "Nhập câu trả lời...";
+          inp.value = curAns[idx] || "";
+          inp.disabled = isChecked;
+          if (isChecked) {
+            const ok = normalizeText(curAns[idx]) === normalizeText(bl.answer);
+            inp.classList.add(ok ? "correct" : "wrong");
+          }
+          inp.oninput = () => {
+            curAns[idx] = inp.value;
+            userAnswers[currentIndex] = curAns;
+          };
+          grp.appendChild(lbl);
+          grp.appendChild(inp);
+          body.appendChild(grp);
+        });
+      }
+
+      const fb = document.getElementById("feedbackBox");
+      if (isChecked) {
+        showFeedback(q, checkedState[currentIndex]);
+      } else {
+        fb.className = "feedback";
+        fb.innerHTML = "";
+      }
+      document.getElementById("checkBtn").disabled = isChecked;
+    }
+
+    function evaluateQuestion(q, ans) {
+      if (q.type === "single") return ans === q.answer;
+      if (q.type === "multi") {
+        if (!Array.isArray(ans)) return false;
+        const a = [...ans].sort().join(",");
+        const b = [...q.answer].sort().join(",");
+        return a === b;
+      }
+      if (q.type === "tf") {
+        if (!Array.isArray(ans)) return false;
+        return q.statements.every((st, i) => ans[i] === st.answer);
+      }
+      if (q.type === "matching") {
+        if (!Array.isArray(ans)) return false;
+        return q.pairs.every((p, i) => ans[i] === p.right);
+      }
+      if (q.type === "fill") {
+        if (!Array.isArray(ans)) return false;
+        return q.blanks.every((b, i) => normalizeText(ans[i]) === normalizeText(b.answer));
+      }
+      return false;
+    }
+
+    function getCorrectAnswerText(q) {
+      if (q.type === "single") return q.options[q.answer];
+      if (q.type === "multi") return q.answer.map(i => q.options[i]).join("<br>");
+      if (q.type === "tf") return q.statements.map((st, i) => `${i + 1}. ${st.answer ? "Đúng" : "Sai"}`).join(" | ");
+      if (q.type === "matching") return q.pairs.map(p => `• ${p.left} → <b>${p.right}</b>`).join("<br>");
+      if (q.type === "fill") return q.blanks.map((b, i) => `(${i + 1}) <b>${b.answer}</b>`).join(" | ");
+      return "";
+    }
+
+    function checkCurrent() {
+      const q = quizList[currentIndex];
+      const ok = evaluateQuestion(q, userAnswers[currentIndex]);
+      checkedState[currentIndex] = ok ? "correct" : "wrong";
+      if (!ok) wrongIndices.add(currentIndex);
+      else wrongIndices.delete(currentIndex);
+      renderQuestion();
+    }
+
+    function showFeedback(q, status) {
+      const fb = document.getElementById("feedbackBox");
+      if (status === "correct") {
+        fb.className = "feedback show ok";
+        fb.innerHTML = "✅ Chính xác! Bạn đã làm đúng câu này.";
+      } else {
+        fb.className = "feedback show err";
+        fb.innerHTML = `❌ Chưa chính xác.<div class="ans-detail"><strong>Đáp án đúng:</strong><br>${getCorrectAnswerText(q)}</div>`;
+      }
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIndex < quizList.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      quizList.forEach((q, idx) => {
+        if (!checkedState[idx]) {
+          const ok = evaluateQuestion(q, userAnswers[idx]);
+          checkedState[idx] = ok ? "correct" : "wrong";
+          if (!ok) wrongIndices.add(idx);
+        }
+      });
+
+      const total = quizList.length;
+      const correctCount = Object.values(checkedState).filter(v => v === "correct").length;
+      document.getElementById("scoreNum").textContent = `${correctCount} / ${total}`;
+      document.getElementById("scoreDesc").textContent = `Bạn đã trả lời đúng ${Math.round((correctCount / total) * 100)}% số câu hỏi.`;
+
+      const retryBtn = document.getElementById("retryWrongBtn");
+      if (wrongIndices.size > 0) {
+        retryBtn.classList.remove("hidden");
+        retryBtn.textContent = `🔄 Làm lại ${wrongIndices.size} câu đã sai`;
+      } else {
+        retryBtn.classList.add("hidden");
+      }
+
+      document.getElementById("quizScreen").classList.add("hidden");
+      document.getElementById("resultScreen").classList.remove("hidden");
+    }
+
+    function retryWrong() {
+      const wrongList = [...wrongIndices].map(i => quizList[i]);
+      startQuiz(wrongList);
+    }
+
+    initLessons();
+  </script>
+</body>
+</html>
