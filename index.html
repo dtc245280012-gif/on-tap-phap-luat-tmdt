@@ -2148,6 +2148,110 @@
 
  
 
+  
+
+    /* GIAO DIỆN ĐÁP ÁN GỌN: giữ nguyên thứ tự và cấu trúc A/B/C/D */
+
+    #answerArea > label.option-item {
+
+      display: flex !important;
+
+      flex-direction: row !important;
+
+      align-items: center !important;
+
+      justify-content: flex-start !important;
+
+      gap: 8px !important;
+
+      width: 100% !important;
+
+      height: auto !important;
+
+      min-height: 0 !important;
+
+      padding: 10px 12px !important;
+
+      margin: 0 0 7px 0 !important;
+
+      text-align: left !important;
+
+      line-height: 1.4 !important;
+
+      box-sizing: border-box !important;
+
+    }
+
+ 
+
+    #answerArea > label.option-item > input {
+
+      flex: 0 0 16px !important;
+
+      width: 16px !important;
+
+      height: 16px !important;
+
+      margin: 0 !important;
+
+      padding: 0 !important;
+
+    }
+
+ 
+
+    #answerArea > label.option-item > .option-label {
+
+      flex: 0 0 24px !important;
+
+      min-width: 24px !important;
+
+      margin: 0 !important;
+
+      padding: 0 !important;
+
+      text-align: left !important;
+
+      line-height: 1.4 !important;
+
+    }
+
+ 
+
+    #answerArea > label.option-item > .option-text {
+
+      display: block !important;
+
+      flex: 0 1 auto !important;
+
+      width: auto !important;
+
+      min-width: 0 !important;
+
+      margin: 0 !important;
+
+      padding: 0 !important;
+
+      text-align: left !important;
+
+      white-space: normal !important;
+
+      line-height: 1.4 !important;
+
+    }
+
+ 
+
+    #answerArea > label.option-item,
+
+    #answerArea > label.option-item * {
+
+      vertical-align: middle !important;
+
+    }
+
+ 
+
   </style>
 
 </head>
@@ -3782,11 +3886,7 @@ function renderChoiceQuestion(question, isMultiple) {
 
       <label class="option-item ${selected ? "selected" : ""}">
 
- 
-
-        <input
-
-          type="${isMultiple ? "checkbox" : "radio"}"
+        <input type="${isMultiple ? "checkbox" : "radio"}"
 
           name="choice-${escapeHTML(question.id)}"
 
@@ -3794,35 +3894,9 @@ function renderChoiceQuestion(question, isMultiple) {
 
           ${selected ? "checked" : ""}
 
-          onchange="selectChoice(
+          onchange="selectChoice('${escapeHTML(question.id)}', '${escapeHTML(option.id)}', ${isMultiple})">
 
-            '${escapeHTML(question.id)}',
-
-            '${escapeHTML(option.id)}',
-
-            ${isMultiple}
-
-          )"
-
-        >
-
- 
-
-        <span class="option-label">
-
-          ${escapeHTML(option.id)}.
-
-        </span>
-
- 
-
-        <span class="option-text">
-
-          ${escapeHTML(option.text)}
-
-        </span>
-
- 
+        <span class="option-label">${escapeHTML(option.id)}.</span><span class="option-text">${escapeHTML(option.text)}</span>
 
       </label>
 
